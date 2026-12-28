@@ -14,10 +14,6 @@ export default function CountUp({ to }: { to: number }) {
     });
     return () => cancelAnimationFrame(frame);
   }, [to]);
-  return (
-    <>
-      <span aria-hidden="true">{value}</span>
-      <span className="sr-only">{to}</span>
-    </>
-  );
+  // 숫자를 한 번만 넣어야 검색엔진과 화면 낭독기가 겹쳐 읽지 않는다
+  return <span>{value}</span>;
 }
