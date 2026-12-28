@@ -3,8 +3,10 @@ import photo from "@/assets/lee-haewon.webp";
 import Accordion from "@/components/Accordion";
 import BottomCta from "@/components/BottomCta";
 import CountUp from "@/components/CountUp";
+import HeroPhone from "@/components/HeroPhone";
 import InquiryForm from "@/components/InquiryForm";
 import RiseOnView from "@/components/RiseOnView";
+import { solutionIcons } from "@/components/icons";
 import { career, cases, faqs, PHONE, PRIVACY_URL, situations, solutions } from "@/lib/content";
 
 export default function Page() {
@@ -21,6 +23,7 @@ export default function Page() {
             <h1><em>원금 최대 <CountUp to={90} />% 탕감,</em><br />합법적으로 빚을 <span className="nowrap">없앨 수 있습니다.</span></h1>
             <p className="lead">합리적이고 전문적인 회생파산 도움,<br />접수되는 즉시 추심 전화가 멈춥니다.</p>
           </div>
+          <HeroPhone />
           <a className="button press" href="#form" data-hide-cta>문의 남기기</a>
         </section>
 
@@ -64,7 +67,10 @@ export default function Page() {
           <h2 data-rise>의뢰인을 위한 최적의 솔루션</h2>
           <ol className="solutions">
             {solutions.map((s, i) => (
-              <li key={s} data-rise><strong>{`0${i + 1}`}</strong><p>{s}</p></li>
+              <li key={s} data-rise>
+                <div><strong>{`0${i + 1}`}</strong><span className="solution-icon">{solutionIcons[i]}</span></div>
+                <p>{s}</p>
+              </li>
             ))}
           </ol>
         </section>

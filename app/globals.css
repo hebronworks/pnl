@@ -83,6 +83,23 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 700; letter-spacing: -.01e
 .hero em { font-style: normal; color: var(--accent); font-variant-numeric: tabular-nums; }
 .hero .lead { margin-top: 16px; }
 
+.hero-phone { display: block; width: 100%; height: auto; }
+.hp-bg { fill: var(--accent-weak); }
+.hp-body { fill: var(--grey900); }
+.hp-line { fill: var(--grey200); }
+.hp-red { fill: var(--red500); }
+.hp-red-line { stroke: var(--red500); }
+.hp-accent { fill: var(--accent); }
+.hp-check { stroke: var(--on-accent); }
+.hp-phone { transform-origin: 171px 140px; animation: hp-shake .5s linear .4s 3; }
+.hp-ringing { opacity: 0; animation: hp-ringing 2.1s linear; }
+.hp-done { transform-box: fill-box; transform-origin: center; animation: hp-done .5s var(--ease) 2s backwards; }
+.hp-bubble { opacity: 0; transform-box: fill-box; transform-origin: center; animation: hp-bubble 2.1s var(--ease) backwards; }
+@keyframes hp-shake { 0%, 60%, 100% { transform: none; } 10%, 30%, 50% { transform: rotate(-3deg); } 20%, 40% { transform: rotate(3deg); } }
+@keyframes hp-ringing { 0%, 94% { opacity: 1; } }
+@keyframes hp-done { from { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.12); } }
+@keyframes hp-bubble { 0%, 100% { opacity: 0; transform: scale(.4); } 18%, 84% { opacity: 1; transform: none; } }
+
 .accordion { padding: 8px 12px; border-radius: 16px; background: #fff; }
 .accordion .row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -182,6 +199,8 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 700; letter-spacing: -.01e
 .solutions { display: flex; flex-direction: column; gap: 12px; }
 .solutions li { padding: 24px; border-radius: 16px; background: var(--grey50); }
 .solutions strong { font-size: 22px; line-height: 31px; color: var(--accent); }
+.solutions li > div { display: flex; align-items: center; justify-content: space-between; }
+.solution-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent-weak); color: var(--accent-strong); }
 .solutions p { margin-top: 8px; font-size: 17px; line-height: 25.5px; color: var(--grey800); }
 
 .closing { padding: 72px 24px; background: var(--accent); color: var(--on-accent); font-size: 26px; line-height: 37px; font-weight: 700; letter-spacing: -.01em; }
