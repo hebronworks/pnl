@@ -47,6 +47,10 @@ svg { flex: none; }
 
 /* PC에서도 모바일 폭 */
 .page { max-width: var(--width); margin: 0 auto; background: #fff; }
+/* 배경이 보이는 넓은 화면에서만 그림자로 경계를 구분 */
+@media (min-width: 481px) {
+  .page { box-shadow: 0 0 0 1px rgb(25 31 40 / .04), 0 0 48px rgb(25 31 40 / .16); }
+}
 
 .press { transition: transform .16s var(--ease), background-color .16s, border-color .16s; }
 .press:active:not(:disabled) { transform: scale(.96); }
