@@ -6,7 +6,7 @@ import CountUp from "@/components/CountUp";
 import HeroPhone from "@/components/HeroPhone";
 import InquiryForm from "@/components/InquiryForm";
 import RiseOnView from "@/components/RiseOnView";
-import { solutionIcons } from "@/components/icons";
+import SolutionArt from "@/components/SolutionArt";
 import { career, cases, faqs, PHONE, PRIVACY_URL, situations, solutions } from "@/lib/content";
 
 export default function Page() {
@@ -23,8 +23,8 @@ export default function Page() {
             <h1><em>원금 최대 <CountUp to={90} />% 탕감,</em><br />합법적으로 빚을 <span className="nowrap">없앨 수 있습니다.</span></h1>
             <p className="lead">합리적이고 전문적인 회생파산 도움,<br />접수되는 즉시 추심 전화가 멈춥니다.</p>
           </div>
-          <HeroPhone />
           <a className="button press" href="#form" data-hide-cta>문의 남기기</a>
+          <HeroPhone />
         </section>
 
         <section className="section grey">
@@ -54,12 +54,12 @@ export default function Page() {
 
         <section className="section profile">
           <h2 data-rise>회생파산 파트너<br />법무법인 피앤엘</h2>
-          <div className="photo">
-            <Image src={photo} alt="이해원 대표 변호사" data-rise />
-          </div>
           <div className="profile-card" data-rise>
-            <h3>이 해 원 <span>대표 변호사</span></h3>
-            <ul>{career.map((c) => <li key={c}>{c}</li>)}</ul>
+            <div className="photo"><Image src={photo} alt="이해원 대표 변호사" /></div>
+            <div className="profile-info">
+              <h3>이 해 원 <span>대표 변호사</span></h3>
+              <ul>{career.map((c) => <li key={c}>{c}</li>)}</ul>
+            </div>
           </div>
         </section>
 
@@ -68,8 +68,9 @@ export default function Page() {
           <ol className="solutions">
             {solutions.map((s, i) => (
               <li key={s} data-rise>
-                <div><strong>{`0${i + 1}`}</strong><span className="solution-icon">{solutionIcons[i]}</span></div>
+                <strong>{`0${i + 1}`}</strong>
                 <p>{s}</p>
+                <SolutionArt index={i} />
               </li>
             ))}
           </ol>

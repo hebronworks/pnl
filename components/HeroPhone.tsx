@@ -6,7 +6,6 @@ const Call = () => (
 export default function HeroPhone() {
   return (
     <svg className="hero-phone" aria-hidden="true" viewBox="0 0 342 220" fill="none">
-      <rect className="hp-bg" width="342" height="220" rx="24" />
       <g className="hp-phone">
         <rect className="hp-body" x="111" y="28" width="120" height="220" rx="24" />
         <rect x="118" y="35" width="106" height="220" rx="18" fill="#fff" />
