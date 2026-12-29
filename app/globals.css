@@ -6,7 +6,6 @@
   --header: #293731; /* 기존 페이지 헤더 색 */
   --accent-weak: color-mix(in srgb, var(--accent) 10%, white);
   --accent-strong: var(--accent);
-  --accent-dark: color-mix(in srgb, var(--accent) 30%, black);
 
   --grey50: #f9fafb;
   --grey100: #f2f4f6;
@@ -213,12 +212,17 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .solutions strong { display: flex; align-items: center; justify-content: center; flex: none; width: 47px; background: #212b25; color: #fff; font-size: 23px; font-weight: 700; }
 .solutions p { align-self: center; padding: 16px 8px 16px 19px; font-size: 16.5px; line-height: 21px; font-weight: 700; }
 
-.closing { background: radial-gradient(120% 90% at 50% 100%, var(--accent), var(--accent-dark)); color: #fff; text-align: center; padding: 88px 24px; font-size: 26px; line-height: 37px; font-weight: 800; letter-spacing: -.02em; }
+/* 크기와 간격은 기존 페이지 기준 */
+.closing { padding: 61px 16px; border-bottom: 2px solid #35403b; background: #212b26; color: #fff; text-align: center; font-size: clamp(22px, 7.6vw, 28.5px); line-height: 36px; font-weight: 700; letter-spacing: -.02em; }
 
-.footer { display: flex; flex-direction: column; gap: 24px; padding: 40px 24px 128px; background: var(--grey100); font-size: 14px; line-height: 21px; color: var(--grey600); }
-.footer div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.footer strong { font-size: 16px; line-height: 24px; color: var(--grey700); }
-.footer-link { line-height: 44px; }
+/* 아래 여백은 떠 있는 문의 버튼이 마지막 줄을 가리지 않을 만큼 둔다 */
+.footer { padding: 50px 24px calc(120px + env(safe-area-inset-bottom)); background: #212b26; color: #c1c1c1; font-size: 14px; line-height: 18px; letter-spacing: -.03em; }
+.footer strong { display: block; margin-bottom: 14px; color: #fff; font-size: 17.5px; line-height: 24px; letter-spacing: -.02em; }
+.footer strong:not(:first-child) { margin: 24px 0 10px; font-size: 14.5px; }
+.footer p + p { margin-top: 4px; }
+.footer a { display: inline-block; margin: -11px 0; padding: 11px 0; text-decoration: none; }
+.footer .footer-link { text-decoration: underline; text-underline-offset: 3px; }
+.footer :focus-visible { outline-color: #fff; }
 
 .bottom-cta {
   position: fixed; inset: auto 0 0; z-index: 10;
