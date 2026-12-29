@@ -62,10 +62,10 @@
 .t-hero h1 { font-size: clamp(27px, 8.8vw, 41px); line-height: 1.25; font-weight: 800; letter-spacing: -.035em; white-space: nowrap; }
 .t-hero em { font-style: normal; color: #9cc0ff; font-variant-numeric: tabular-nums; }
 .t-hero-sub { margin-top: 4px; font-size: clamp(17px, 5.5vw, 25.6px); line-height: 1.4; font-weight: 700; letter-spacing: -.02em; }
-.t-hero-lead { margin-top: 14px; font-size: 16px; line-height: 25px; color: #d5deec; }
+.t-hero-lead { margin-top: 14px; font-size: clamp(16px, 4.9vw, 21px); line-height: 1.5; letter-spacing: -.02em; color: #e3eaf5; }
 /* 스타일 3, 4: 문장이 길어 제목을 한 단계 작게 */
 .t-hero h1.t-long { font-size: clamp(22px, 7vw, 33px); line-height: 1.36; font-weight: 700; }
-.t-long + .t-hero-lead { font-size: clamp(14px, 4.1vw, 16px); }
+.t-long:has(small) + .t-hero-lead { font-size: clamp(14px, 4.5vw, 20px); } /* 스타일 4는 둘째 줄이 길다 */
 .t-long small { display: block; margin: 0 0 6px; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; color: #b9c4d8; }
 .t-hero .button { margin-top: 24px; background: var(--cta); color: #fff; font-size: 18px; font-weight: 700; box-shadow: 0 8px 24px rgb(0 0 0 / .32); }
 .t-hero :focus-visible { outline-color: #fff; }
@@ -95,7 +95,7 @@
 .t-ticker strong { display: block; margin-top: 4px; font-size: 24px; line-height: 33px; letter-spacing: -.02em; }
 
 /* 문의 폼: 입력 방식은 스타일 1과 같고, 회색 바탕에 흰 칸으로 보인다 */
-.modern .form .head { margin-bottom: 8px; text-align: left; }
+.modern .form .head { margin-bottom: 0; text-align: left; }
 .modern .form .head p { font-size: 17px; line-height: 25.5px; font-weight: 600; color: var(--accent); }
 .modern .form .head h2 { margin-top: 8px; font-size: 30px; line-height: 40px; }
 .modern .field input, .modern .field button, .modern .field input:placeholder-shown:not(:focus), .modern .field button[data-empty="true"] { border-color: #fff; border-radius: 16px; background: #fff; }
@@ -112,7 +112,7 @@
 .t-photo::after { content: ""; position: absolute; inset: 48% 0 -1px; background: linear-gradient(rgb(16 27 48 / 0), rgb(16 27 48 / .82) 68%, var(--navy)); }
 .t-bio { position: relative; margin-top: -72px; padding: 0 24px 16px; }
 .t-bio span { font-size: 17px; line-height: 25.5px; font-weight: 600; color: #c9d7f0; }
-.t-bio h3 { display: flex; align-items: center; gap: 12px; font-size: 36px; line-height: 46px; font-weight: 800; letter-spacing: -.02em; }
+.t-bio h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 36px; line-height: 46px; font-weight: 800; letter-spacing: -.02em; }
 .t-bio ul { margin-top: 20px; border-top: 1px solid rgb(255 255 255 / .16); padding-top: 8px; }
 .t-bio li { padding: 11px 0; font-size: 16px; line-height: 24px; font-weight: 500; color: #e3e9f4; letter-spacing: -.02em; }
 

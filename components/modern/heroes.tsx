@@ -11,7 +11,7 @@ export const heroes = {
   ),
   "3": (
     <>
-      <h1 className="t-long">저도 큰 빚을 져본 적 있습니다.<br />그 마음을 알기에,<br />도산전문변호사가 되었습니다.</h1>
+      <h1 className="t-long">저도 큰 빚을 가져본 적 있습니다.<br />그 마음을 알기에,<br />도산전문변호사가 되었습니다.</h1>
       <p className="t-hero-lead">전국 단 2%, 도산전문변호사.<br />당신의 채무 해결을 돕겠습니다.</p>
     </>
   ),
