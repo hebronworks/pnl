@@ -35,10 +35,14 @@
 .modern h2 { font-size: 30px; line-height: 40px; font-weight: 700; letter-spacing: -.03em; text-align: left; }
 .modern .t-header {
   position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
-  height: 64px; padding: 0 16px 0 24px; background: rgb(255 255 255 / .92); backdrop-filter: blur(12px);
+  height: 64px; padding: 0 16px 0 24px; color: #fff;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
 }
-.t-header .logo { color: var(--navy); letter-spacing: -.02em; }
-.t-header a { display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--accent-weak); color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: none; }
+.modern .t-header[data-solid="true"] { background: rgb(255 255 255 / .94); color: var(--navy); backdrop-filter: blur(12px); }
+.t-header .logo { letter-spacing: -.02em; }
+.t-header a { display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 12px; background: rgb(255 255 255 / .18); font-size: 15px; font-weight: 600; text-decoration: none; }
+.t-header[data-solid="true"] a { background: var(--accent-weak); color: var(--accent); }
+.t-header[data-solid="false"] :focus-visible { outline-color: #fff; }
 
 .t-section { padding: 88px 24px; }
 .t-grey { background: var(--grey100); }
@@ -46,17 +50,25 @@
 .t-eyebrow { margin-bottom: 8px; font-size: 17px; line-height: 25.5px; font-weight: 600; color: var(--accent); }
 .t-dark .t-eyebrow { color: #9dbcf2; }
 
-.t-hero { padding: 40px 24px 0; }
-.t-hero h1 { font-size: clamp(38px, 12.4vw, 54px); line-height: 1.22; font-weight: 800; letter-spacing: -.04em; color: var(--navy); }
-.t-hero em { font-style: normal; color: var(--accent); font-variant-numeric: tabular-nums; }
-.t-hero-sub { margin-top: 16px; font-size: 20px; line-height: 29px; font-weight: 600; color: var(--grey700); letter-spacing: -.02em; }
-.t-video { position: relative; isolation: isolate; height: 340px; margin: 32px 0 16px; overflow: hidden; border-radius: 24px; background: var(--navy); }
-.t-video::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 30%, rgb(16 27 48 / .88)); }
-.t-video p { position: absolute; inset: auto 24px 24px; color: #fff; font-size: 17px; line-height: 25.5px; font-weight: 600; }
-.t-hero h1, .t-hero-sub, .t-video, .t-hero .button { animation: rise .7s var(--ease) backwards; }
-.t-hero-sub { animation-delay: .1s; }
-.t-video { animation-delay: .2s; }
-.t-hero .button { animation-delay: .3s; }
+/* 첫 화면: 영상이 헤더 뒤까지 화면을 가득 채운다 */
+.t-hero {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  height: 100svh; min-height: 560px; max-height: 960px; margin-top: -64px; padding: 96px 24px calc(32px + env(safe-area-inset-bottom));
+  overflow: hidden; background: var(--navy); color: #fff;
+}
+.t-hero .hero-video { object-position: 62% 50%; animation: t-zoom 2.4s var(--ease) backwards; }
+.t-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(16 27 48 / .5), rgb(16 27 48 / 0) 26%, rgb(16 27 48 / .12) 42%, rgb(16 27 48 / .94) 88%); }
+.t-hero h1 { font-size: clamp(42px, 14.4vw, 66px); line-height: 1.16; font-weight: 800; letter-spacing: -.045em; }
+.t-hero em { font-style: normal; color: #9cc0ff; font-variant-numeric: tabular-nums; }
+.t-hero-sub { margin-top: 16px; font-size: 21px; line-height: 30px; font-weight: 700; letter-spacing: -.02em; }
+.t-hero-lead { margin-top: 10px; font-size: 16px; line-height: 25px; color: #d5deec; }
+.t-hero .button { margin-top: 28px; background: #fff; color: var(--navy); }
+.t-hero :focus-visible { outline-color: #fff; }
+.t-hero h1, .t-hero-sub, .t-hero-lead, .t-hero .button { animation: rise .8s var(--ease) .15s backwards; }
+.t-hero-sub { animation-delay: .27s; }
+.t-hero-lead { animation-delay: .36s; }
+.t-hero .button { animation-delay: .46s; }
+@keyframes t-zoom { from { transform: scale(1.1); } }
 
 /* 상황, 질문 목록 */
 .modern .accordion { gap: 0; margin: 28px -12px 0; }
