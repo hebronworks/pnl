@@ -144,16 +144,18 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .form .head { margin-bottom: 12px; }
 .notice { margin-top: 12px; color: #666; font-size: 16px; line-height: 20px; text-align: center; }
 .notice h3 { font-size: inherit; font-weight: 700; color: #a11212; }
-.field { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 22.5px; font-weight: 600; color: var(--grey700); }
+.field { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 22.5px; font-weight: 600; }
 .field input, .field button {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   width: 100%; height: 56px; padding: 0 16px; border: 2px solid var(--grey200); border-radius: 14px;
   background: #fff; color: var(--grey900); font-size: 17px; font-weight: 500; text-align: left;
 }
-.field input::placeholder { color: var(--grey600); font-weight: 500; opacity: 1; }
-.field input { outline: none; transition: border-color .16s; }
+/* 입력 전에는 살짝 어둡게, 입력 중이거나 채워지면 흰색 */
+.field input:placeholder-shown:not(:focus), .field button[data-empty="true"] { background: var(--grey100); }
+.field input::placeholder { color: #5f6b7a; font-weight: 500; opacity: 1; }
+.field input { outline: none; transition: border-color .16s, background-color .16s; }
 .field input:focus { border-color: var(--accent); }
-.field button[data-empty="true"] { color: var(--grey600); }
+.field button[data-empty="true"] { color: #5f6b7a; }
 .field button[data-error="true"] { border-color: var(--red500); }
 .error { font-size: 14px; line-height: 21px; font-weight: 500; color: var(--red700); }
 
@@ -161,7 +163,7 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .agree label { display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--grey800); cursor: pointer; }
 .agree input { position: absolute; opacity: 0; }
 .agree a { line-height: 48px; white-space: nowrap; color: var(--grey600); }
-.check { display: flex; border-radius: 50%; background: var(--grey300); color: #fff; transition: background-color .16s, transform .16s var(--ease); }
+.check { display: flex; border-radius: 6px; background: var(--grey300); color: #fff; transition: background-color .16s, transform .16s var(--ease); }
 .agree input:checked + .check { background: var(--accent); color: var(--on-accent); }
 .agree input:focus-visible + .check { outline: 3px solid var(--grey900); outline-offset: 2px; }
 .agree label:active .check { transform: scale(.88); }

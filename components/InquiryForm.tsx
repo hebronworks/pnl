@@ -72,7 +72,7 @@ export default function InquiryForm() {
     <>
       <form className="form" onSubmit={submit}>
         <div className="head">
-          <p>법원 접수만 되어도 추심이 중단됩니다.</p>
+          <p>신속한 대응이 필요합니다.</p>
           <h2>문의를 남겨주시면<br />빠르게 연락드리겠습니다.</h2>
         </div>
         <div className="agree">
