@@ -54,13 +54,9 @@ export default function Page() {
 
         <section className="section profile">
           <h2 data-rise>회생파산 파트너<br />법무법인 피앤엘</h2>
-          <div className="profile-card" data-rise>
-            <div className="photo"><Image src={photo} alt="이해원 대표 변호사" /></div>
-            <div className="profile-info">
-              <h3>이 해 원 <span>대표 변호사</span></h3>
-              <ul>{career.map((c) => <li key={c}>{c}</li>)}</ul>
-            </div>
-          </div>
+          <div className="photo" data-rise><Image src={photo} alt="이해원 대표 변호사" /></div>
+          <h3>이 해 원 <span>대표 변호사</span></h3>
+          <ul>{career.map((c) => <li key={c}>-{c}</li>)}</ul>
         </section>
 
         <section className="section">
