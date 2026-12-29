@@ -5,7 +5,6 @@
   --on-accent: #ffffff;
   --accent-weak: color-mix(in srgb, var(--accent) 10%, white);
   --accent-strong: var(--accent);
-  --accent-light: color-mix(in srgb, var(--accent) 45%, white);
   --accent-dark: color-mix(in srgb, var(--accent) 30%, black);
 
   --grey50: #f9fafb;
@@ -43,7 +42,6 @@ button { border: 0; background: none; cursor: pointer; }
 a { color: inherit; }
 svg { flex: none; }
 :focus-visible { outline: 3px solid var(--grey900); outline-offset: 2px; }
-.nowrap { white-space: nowrap; }
 
 /* PC에서도 모바일 폭 */
 .page { max-width: var(--width); margin: 0 auto; background: #fff; }
@@ -83,30 +81,17 @@ svg { flex: none; }
 h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02em; text-align: center; }
 .lead { margin-top: 8px; font-size: 17px; line-height: 25.5px; color: var(--grey700); text-align: center; }
 
-/* 어두운 배경: 첫 화면과 마무리 배너 */
-.hero, .closing { background: radial-gradient(120% 90% at 50% 100%, var(--accent), var(--accent-dark)); color: #fff; text-align: center; }
-.hero { gap: 32px; padding-bottom: 0; }
-.hero h1 { font-size: 36px; line-height: 48px; font-weight: 800; letter-spacing: -.03em; }
-.hero em { font-style: normal; color: var(--accent-light); color: oklch(from var(--accent) .87 .15 h); font-variant-numeric: tabular-nums; }
-.hero .lead { margin-top: 16px; color: rgb(255 255 255 / .8); }
+/* 비디오 배너 */
+.hero { position: relative; isolation: isolate; container-type: inline-size; justify-content: center; gap: 32px; min-height: 560px; overflow: hidden; background: #2b2b2b; color: #fff; text-align: center; }
+.hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+/* 영상이 이미 어두워서, 흰 커튼 위 글자가 읽힐 만큼만 살짝 더 덮는다 */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / .24); }
+/* 기존 페이지처럼 두 문장이 각각 한 줄에 들어가는 크기 */
+.hero h1 { font-size: clamp(20px, 7.6cqi, 32px); line-height: 1.4; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+.hero em { font-style: normal; color: #9fe0c0; color: oklch(from var(--accent) .87 .15 h); font-variant-numeric: tabular-nums; }
+.hero .lead { margin-top: 16px; color: rgb(255 255 255 / .92); }
 .hero .button { background: #fff; color: var(--accent-strong); }
 .hero :focus-visible { outline-color: #fff; }
-
-.hero-phone { display: block; width: 100%; height: auto; }
-.hp-body { fill: var(--accent-light); }
-.hp-line { fill: var(--grey200); }
-.hp-red { fill: var(--red500); }
-.hp-red-line { stroke: var(--red500); }
-.hp-accent { fill: var(--accent); }
-.hp-check { stroke: var(--on-accent); }
-.hp-phone { transform-origin: 171px 140px; animation: hp-shake .5s linear .4s 3; }
-.hp-ringing { opacity: 0; animation: hp-ringing 2.1s linear; }
-.hp-done { transform-box: fill-box; transform-origin: center; animation: hp-done .5s var(--ease) 2s backwards; }
-.hp-bubble { opacity: 0; transform-box: fill-box; transform-origin: center; animation: hp-bubble 2.1s var(--ease) backwards; }
-@keyframes hp-shake { 0%, 60%, 100% { transform: none; } 10%, 30%, 50% { transform: rotate(-3deg); } 20%, 40% { transform: rotate(3deg); } }
-@keyframes hp-ringing { 0%, 94% { opacity: 1; } }
-@keyframes hp-done { from { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.12); } }
-@keyframes hp-bubble { 0%, 100% { opacity: 0; transform: scale(.4); } 18%, 84% { opacity: 1; transform: none; } }
 
 .accordion { padding: 8px 12px; border-radius: 20px; background: #fff; }
 .accordion .row {
@@ -215,7 +200,7 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .tone-white { fill: var(--grey50); }
 .on-tone { stroke: var(--on-accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 
-.closing { padding: 88px 24px; font-size: 26px; line-height: 37px; font-weight: 800; letter-spacing: -.02em; }
+.closing { background: radial-gradient(120% 90% at 50% 100%, var(--accent), var(--accent-dark)); color: #fff; text-align: center; padding: 88px 24px; font-size: 26px; line-height: 37px; font-weight: 800; letter-spacing: -.02em; }
 
 .footer { display: flex; flex-direction: column; gap: 24px; padding: 40px 24px 128px; background: var(--grey100); font-size: 14px; line-height: 21px; color: var(--grey600); }
 .footer div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }

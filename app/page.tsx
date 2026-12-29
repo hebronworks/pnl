@@ -3,7 +3,7 @@ import photo from "@/assets/lee-haewon.webp";
 import Accordion from "@/components/Accordion";
 import BottomCta from "@/components/BottomCta";
 import CountUp from "@/components/CountUp";
-import HeroPhone from "@/components/HeroPhone";
+import HeroVideo from "@/components/HeroVideo";
 import InquiryForm from "@/components/InquiryForm";
 import RiseOnView from "@/components/RiseOnView";
 import SolutionArt from "@/components/SolutionArt";
@@ -19,12 +19,12 @@ export default function Page() {
 
       <main>
         <section className="section hero">
+          <HeroVideo />
           <div>
-            <h1><em>원금 최대 <CountUp to={90} />% 탕감,</em><br />합법적으로 빚을 <span className="nowrap">없앨 수 있습니다.</span></h1>
+            <h1><em>원금 최대 <CountUp to={90} />% 탕감,</em><br />합법적으로 빚을 없앨 수 있습니다.</h1>
             <p className="lead">합리적이고 전문적인 회생파산 도움,<br />접수되는 즉시 추심 전화가 멈춥니다.</p>
           </div>
           <a className="button press" href="#form" data-hide-cta>문의 남기기</a>
-          <HeroPhone />
         </section>
 
         <section className="section grey">
