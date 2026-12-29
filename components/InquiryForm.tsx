@@ -4,71 +4,18 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PHONE, selects } from "@/lib/content";
 import { Check, Chevron } from "./icons";
+import { type Key, keys, useInquiry } from "./useInquiry";
 
-type Key = keyof typeof selects;
-type Phase = "idle" | "loading" | "sent" | "failed";
-
-const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT;
-const keys = Object.keys(selects) as Key[];
-
-// 처리방침을 보고 돌아와도 적은 내용이 남도록 메모리에만 둔다. 새로고침하거나 창을 닫으면 사라진다.
-type Draft = { name: string; phone: string; picked: Record<Key, string>; agree: boolean };
-const drafts = new Map<string, Draft>();
-
-function formatPhone(input: string) {
-  const d = input.replace(/\D/g, "").slice(0, 11);
-  if (d.startsWith("02")) {
-    if (d.length <= 2) return d;
-    const s = d.slice(0, 10);
-    return s.length <= 6 ? `02-${s.slice(2)}` : `02-${s.slice(2, -4)}-${s.slice(-4)}`;
-  }
-  if (d.length <= 3) return d;
-  return d.length <= 7 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, -4)}-${d.slice(-4)}`;
-}
-
-export default function InquiryForm({ subtitle }: { subtitle: string }) {
-  const [draft] = useState(() => drafts.get(subtitle));
-  const [name, setName] = useState(draft?.name ?? "");
-  const [phone, setPhone] = useState(draft?.phone ?? "");
-  const [picked, setPicked] = useState<Record<Key, string>>(draft?.picked ?? { asset: "", debt: "", income: "" });
-  const [agree, setAgree] = useState(draft?.agree ?? false);
-  const [phase, setPhase] = useState<Phase>("idle");
+export default function InquiryForm({ id, subtitle }: { id: string; subtitle: string }) {
+  const { name, setName, phone, setPhone, picked, pick, agree, setAgree, phase, tooManyAssets, loading, ready, submit } = useInquiry(id);
   const [sheet, setSheet] = useState<Key>("asset");
   const dialog = useRef<HTMLDialogElement>(null);
-
   const done = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (phase === "sent") drafts.delete(subtitle);
-    else drafts.set(subtitle, { name, phone, picked, agree });
-  }, [subtitle, name, phone, picked, agree, phase]);
 
   // 접수되면 폼이 짧아져 완료 문구가 화면 밖으로 밀리므로 다시 맞춘다
   useEffect(() => {
     if (phase === "sent") done.current?.scrollIntoView({ behavior: "instant", block: "center" });
   }, [phase]);
-
-  const tooManyAssets = picked.asset.startsWith("네");
-  const loading = phase === "loading";
-  const ready = Boolean(name.trim()) && phone.replace(/\D/g, "").length >= 9 && !tooManyAssets && agree;
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!ready || loading) return;
-    if (!ENDPOINT) return setPhase("failed");
-    setPhase("loading");
-    try {
-      const res = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), phone, ...picked, agree }),
-        signal: AbortSignal.timeout(15000),
-      });
-      setPhase(res.ok ? "sent" : "failed");
-    } catch {
-      setPhase("failed");
-    }
-  }
 
   if (phase === "sent") {
     return (
@@ -94,7 +41,7 @@ export default function InquiryForm({ subtitle }: { subtitle: string }) {
           <input required autoComplete="name" placeholder="성함을 입력해주세요" value={name} onChange={(e) => setName(e.target.value)} />
         </label>
         <label className="field">연락처 *
-          <input required type="tel" placeholder="전화번호를 입력해주세요" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} />
+          <input required type="tel" placeholder="전화번호를 입력해주세요" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
         </label>
         {keys.map((key) => {
           const error = key === "asset" && tooManyAssets;
@@ -129,7 +76,7 @@ export default function InquiryForm({ subtitle }: { subtitle: string }) {
           <h3>{selects[sheet].label}</h3>
           {selects[sheet].options.map((option) => (
             <button key={option} type="button" className="row" aria-pressed={picked[sheet] === option}
-              onClick={() => { setPicked({ ...picked, [sheet]: option }); dialog.current?.close(); }}>
+              onClick={() => { pick(sheet, option); dialog.current?.close(); }}>
               {option}<Check />
             </button>
           ))}

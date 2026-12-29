@@ -6,7 +6,7 @@ import { markVisited } from "@/lib/visited";
 // 화면에 들어올 때 하나씩 떠오를 요소. 첫 화면은 globals.css의 .hero가 맡는다.
 const TARGETS = [
   ".head p", "main h2", ".accordion > div", ".ticker", ".form > :not(.head)",
-  ".photo", ".profile h3", ".profile li", ".solutions li", ".closing p", ".footer > *",
+  "[data-rise]", ".photo", ".profile h3", ".profile li", ".solutions li", ".closing p", ".footer > *",
 ].join(",");
 
 // 하단 문의 카드에 가려지지 않게 카드 위로 올라온 뒤에 시작한다

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
+import "./toss.css";
 
 export const metadata: Metadata = {
   title: "법무법인 피앤엘 회생·파산",
