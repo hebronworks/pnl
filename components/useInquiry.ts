@@ -1,68 +1,78 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 
-import { useEffect, useState } from "react";
-import { selects } from "@/lib/content";
-
-export type Key = keyof typeof selects;
-export const keys = Object.keys(selects) as Key[];
-type Phase = "idle" | "loading" | "sent" | "failed";
-
-const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT;
-
-// 처리방침을 보고 돌아오거나 스타일을 바꿔도 적은 내용이 남도록 메모리에만 둔다. 새로고침하거나 창을 닫으면 사라진다.
-type Draft = { name: string; phone: string; picked: Record<Key, string>; agree: boolean };
-const drafts = new Map<string, Draft>();
-
-function formatPhone(input: string) {
-  const d = input.replace(/\D/g, "").slice(0, 11);
-  if (d.startsWith("02")) {
-    if (d.length <= 2) return d;
-    const s = d.slice(0, 10);
-    return s.length <= 6 ? `02-${s.slice(2)}` : `02-${s.slice(2, -4)}-${s.slice(-4)}`;
-  }
+/* 문의 폼 로직 — 히어로/하단 폼 공용.
+ * 엔드포인트: NEXT_PUBLIC_INQUIRY_ENDPOINT 환경변수, 없으면 Apps Script 웹 앱 기본값 사용.
+ */
+export type InquiryFields = {
+  name: string;
+  phone: string;
+  agree: boolean;
+  asset: string;
+  debt: string;
+  income: string;
+};
+const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || "https://script.google.com/macros/s/AKfycbxQl19Dwfx-9tk1sNHM2rgmXC9zjtWzY04qN81wBPIYRKZEDRiftL3zQKeh_ap1yypS/exec";
+const OPTIONS: Record<string, string[]> = {
+  asset: ["예", "아니오", "잘 모르겠습니다"],
+  debt: ["1천만 원 미만", "1천만~3천만 원", "3천만~5천만 원", "5천만~1억 원", "1억 원 이상"],
+  income: ["직장인", "자영업자", "프리랜서", "무직", "기타"],
+};
+export function formatPhone(v: string) {
+  const d = v.replace(/[^0-9]/g, "").slice(0, 11);
   if (d.length <= 3) return d;
-  return d.length <= 7 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, -4)}-${d.slice(-4)}`;
+  if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+  return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
 }
-
-/** 두 스타일의 문의 폼이 함께 쓰는 입력값과 접수 동작 */
-export function useInquiry(id: string) {
-  const [draft] = useState(() => drafts.get(id));
-  const [name, setName] = useState(draft?.name ?? "");
-  const [phone, setPhone] = useState(draft?.phone ?? "");
-  const [picked, setPicked] = useState<Record<Key, string>>(draft?.picked ?? { asset: "", debt: "", income: "" });
-  const [agree, setAgree] = useState(draft?.agree ?? false);
-  const [phase, setPhase] = useState<Phase>("idle");
-
-  useEffect(() => {
-    if (phase === "sent") drafts.delete(id);
-    else drafts.set(id, { name, phone, picked, agree });
-  }, [id, name, phone, picked, agree, phase]);
-
-  const tooManyAssets = picked.asset.startsWith("네");
-  const loading = phase === "loading";
-  const ready = Boolean(name.trim()) && phone.replace(/\D/g, "").length >= 9 && !tooManyAssets && agree;
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!ready || loading) return;
-    if (!ENDPOINT) return setPhase("failed");
-    setPhase("loading");
+export function useInquiry() {
+  const [fields, setFields] = useState<InquiryFields>({ name: "", phone: "", agree: false, asset: "", debt: "", income: "" });
+  const [phase, setPhase] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [attempts, setAttempts] = useState(0);
+  const submittedAt = useRef(0);
+  const set = (k: keyof InquiryFields, v: string | boolean) =>
+    setFields((f) => ({ ...f, [k]: k === "phone" && typeof v === "string" ? formatPhone(v) : v }));
+  const tooMany = attempts >= 5;
+  const ready =
+    fields.name.trim().length >= 2 &&
+    fields.phone.replace(/[^0-9]/g, "").length >= 10 &&
+    fields.agree &&
+    fields.asset && fields.debt && fields.income;
+  async function submit() {
+    if (!ready || phase === "sending" || tooMany) return;
+    if (Date.now() - submittedAt.current < 3000) return;
+    submittedAt.current = Date.now();
+    setAttempts((a) => a + 1);
+    if (!ENDPOINT) {
+      console.warn("[inquiry] 엔드포인트가 아직 설정되지 않았습니다.", fields);
+      setPhase("error");
+      return;
+    }
+    setPhase("sending");
+    let ip = "";
     try {
-      const res = await fetch(ENDPOINT, {
+      const r = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(3000) });
+      ip = (await r.json()).ip || "";
+    } catch {}
+    const params = new URLSearchParams(window.location.search);
+    const page = params.get("utm_source") || document.referrer || "알 수 없음";
+    const gclid = params.get("gclid") || "";
+    try {
+      await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), phone, ...picked, agree }),
-        signal: AbortSignal.timeout(15000),
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...fields, ip, page, gclid }),
       });
-      setPhase(res.ok ? "sent" : "failed");
+      setPhase("sent");
     } catch {
-      setPhase("failed");
+      setPhase("error");
     }
   }
-
-  return {
-    name, setName, phone, setPhone: (v: string) => setPhone(formatPhone(v)),
-    picked, pick: (key: Key, value: string) => setPicked((p) => ({ ...p, [key]: value })),
-    agree, setAgree, phase, tooManyAssets, loading, ready, submit,
-  };
+  useEffect(() => {
+    if (phase !== "sent") return;
+    const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ event: "inquiry_submit" });
+  }, [phase]);
+  return { fields, set, phase, submit, ready, tooMany, OPTIONS };
 }
