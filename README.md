@@ -19,6 +19,7 @@ npm run preview  # 빌드 결과 확인
 | 강조 컬러 | `app/globals.css`의 `--accent` (밝은 색이면 `--on-accent`, `--accent-strong`도) |
 | 상황별 답변, 사례, 약력, 자주 묻는 질문 | `lib/content.ts` |
 | 로고, 제목, 푸터 | `app/page.tsx` |
+| 개인정보 처리방침·면책약관 | `lib/privacy.ts` (주소는 `/privacy`) |
 | 폼 항목 | `components/InquiryForm.tsx`, 선택지는 `lib/content.ts` |
 
 ## 문의 폼 연결

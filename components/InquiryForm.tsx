@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PHONE, PRIVACY_URL, selects } from "@/lib/content";
+import { PHONE, selects } from "@/lib/content";
 import { Check, Chevron } from "./icons";
 
 type Key = keyof typeof selects;
@@ -9,6 +10,10 @@ type Phase = "idle" | "loading" | "sent" | "failed";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT;
 const keys = Object.keys(selects) as Key[];
+
+// 처리방침을 보고 돌아와도 적은 내용이 남도록 메모리에만 둔다. 새로고침하거나 창을 닫으면 사라진다.
+type Draft = { name: string; phone: string; picked: Record<Key, string>; agree: boolean };
+const drafts = new Map<string, Draft>();
 
 function formatPhone(input: string) {
   const d = input.replace(/\D/g, "").slice(0, 11);
@@ -22,15 +27,21 @@ function formatPhone(input: string) {
 }
 
 export default function InquiryForm({ subtitle }: { subtitle: string }) {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [picked, setPicked] = useState<Record<Key, string>>({ asset: "", debt: "", income: "" });
-  const [agree, setAgree] = useState(false);
+  const [draft] = useState(() => drafts.get(subtitle));
+  const [name, setName] = useState(draft?.name ?? "");
+  const [phone, setPhone] = useState(draft?.phone ?? "");
+  const [picked, setPicked] = useState<Record<Key, string>>(draft?.picked ?? { asset: "", debt: "", income: "" });
+  const [agree, setAgree] = useState(draft?.agree ?? false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [sheet, setSheet] = useState<Key>("asset");
   const dialog = useRef<HTMLDialogElement>(null);
 
   const done = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (phase === "sent") drafts.delete(subtitle);
+    else drafts.set(subtitle, { name, phone, picked, agree });
+  }, [subtitle, name, phone, picked, agree, phase]);
 
   // 접수되면 폼이 짧아져 완료 문구가 화면 밖으로 밀리므로 다시 맞춘다
   useEffect(() => {
@@ -77,7 +88,7 @@ export default function InquiryForm({ subtitle }: { subtitle: string }) {
         </div>
         <div className="agree">
           <label><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /><span className="check"><Check /></span>개인정보 처리방침에 동의합니다.</label>
-          <a href={PRIVACY_URL} target="_blank" rel="noreferrer">[자세히 보기]</a>
+          <Link href="/privacy">[자세히 보기]</Link>
         </div>
         <label className="field">성함 *
           <input required autoComplete="name" placeholder="성함을 입력해주세요" value={name} onChange={(e) => setName(e.target.value)} />

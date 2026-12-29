@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import { markVisited } from "@/lib/visited";
 
 /** data-rise 요소가 화면에 처음 들어올 때 아래에서 떠오르게 한다. */
 export default function RiseOnView() {
+  useEffect(markVisited, []);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const seen = new IntersectionObserver((entries) => {

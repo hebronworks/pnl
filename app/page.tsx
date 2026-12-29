@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import photo from "@/assets/lee-haewon.webp";
 import Accordion from "@/components/Accordion";
 import BottomCta from "@/components/BottomCta";
@@ -6,7 +7,7 @@ import CountUp from "@/components/CountUp";
 import HeroVideo from "@/components/HeroVideo";
 import InquiryForm from "@/components/InquiryForm";
 import RiseOnView from "@/components/RiseOnView";
-import { career, cases, faqs, PHONE, PRIVACY_URL, situations, solutions } from "@/lib/content";
+import { career, cases, faqs, PHONE, situations, solutions } from "@/lib/content";
 
 export default function Page() {
   return (
@@ -28,7 +29,7 @@ export default function Page() {
 
         <section className="section qa">
           <h2 data-rise>지금, 어떤 상황에 처해 계신가요?</h2>
-          <Accordion items={situations} />
+          <Accordion name="situations" items={situations} />
         </section>
 
         <section className="section cases">
@@ -72,7 +73,7 @@ export default function Page() {
 
         <section className="section qa">
           <h2 data-rise>자주 묻는 질문</h2>
-          <Accordion items={faqs} />
+          <Accordion name="faqs" items={faqs} />
         </section>
 
         <section className="section" data-hide-cta>
@@ -87,7 +88,7 @@ export default function Page() {
       <footer className="footer">
         <strong>법무법인 피앤앨</strong>
         <p>대표변호사 이재윤 | 서울 서초구 반포대로26길 15 3층(리우빌딩) | 광고책임변호사 이재윤 | 사업자등록번호 651-86-03279</p>
-        <p><a className="footer-link" href={PRIVACY_URL}>개인정보 처리방침 | 면책약관</a></p>
+        <p><Link className="footer-link" href="/privacy">개인정보 처리방침 | 면책약관</Link></p>
         <p>© 2024. P&amp;L LAW. All rights reserved.</p>
         <strong>피앤앨 문의방법</strong>
         <p>평일: 10:00- 18:00 점심: 12:00 - 13:00</p>

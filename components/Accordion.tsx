@@ -1,12 +1,16 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { QA } from "@/lib/content";
 import { Chevron } from "./icons";
 
+// 다른 페이지에 다녀와도 열어 둔 항목과 화면 높이가 그대로 남는다
+const lastOpen = new Map<string, number>();
+
 /** 하나를 열면 나머지는 접힌다. */
-export default function Accordion({ items }: { items: QA[] }) {
-  const [open, setOpen] = useState(0);
+export default function Accordion({ name, items }: { name: string; items: QA[] }) {
+  const [open, setOpen] = useState(() => lastOpen.get(name) ?? 0);
+  useEffect(() => { lastOpen.set(name, open); }, [name, open]);
   const id = useId();
   return (
     <div className="accordion" data-rise>
