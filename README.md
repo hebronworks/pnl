@@ -33,11 +33,14 @@ npm run preview  # 빌드 결과 확인
 
 ## 문의 폼 연결
 
-`.env.example`을 `.env.local`로 복사해 `NEXT_PUBLIC_INQUIRY_ENDPOINT`에 받을 주소를 넣고 다시 빌드합니다.
-폼은 아래 JSON을 POST로 보내고, 2xx 응답일 때만 접수 완료를 보여 줍니다.
+문의는 Google Apps Script 웹 앱을 거쳐 시트에 쌓입니다. 주소는 `components/useInquiry.ts`의 `ENDPOINT`이고, `NEXT_PUBLIC_INQUIRY_ENDPOINT`를 넣고 빌드하면 그 주소를 대신 씁니다.
+
+보내는 값(JSON, `text/plain`):
 
 ```json
-{ "name": "", "phone": "", "asset": "", "debt": "", "income": "", "agree": true }
+{ "name": "", "phone": "", "agree": true, "asset": "", "debt": "", "income": "", "ip": "", "page": "", "gclid": "" }
 ```
 
-주소가 없으면 접수하지 않고 전화 안내를 보여 줍니다. 이 값은 브라우저에 공개되므로 비밀 키를 넣지 마세요.
+- `asset`, `debt`, `income`은 `lib/content.ts`의 선택지 문구 그대로이고, 고르지 않으면 빈 값입니다.
+- `page`는 `utm_source`, 없으면 들어온 주소입니다.
+- 응답을 읽을 수 없는 방식(no-cors)이라 스크립트 안에서 난 오류는 사이트에 보이지 않습니다. 스크립트를 고치면 시트에 실제로 들어오는지 꼭 확인하세요.
