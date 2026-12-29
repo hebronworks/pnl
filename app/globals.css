@@ -108,7 +108,6 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 }
 .accordion .row:focus-visible { outline-offset: -3px; border-radius: 10px; }
 .chevron { color: var(--grey600); transition: transform .32s var(--ease); }
-[data-open="true"] .row { color: var(--accent-strong); }
 [data-open="true"] .chevron { transform: rotate(180deg); }
 .fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .32s var(--ease), visibility .32s; }
 [data-open="true"] .fold { grid-template-rows: 1fr; visibility: visible; }
@@ -180,10 +179,9 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .sheet .row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   width: 100%; min-height: 56px; padding: 12px; border-radius: 14px;
-  text-align: left; font-size: 17px; line-height: 25.5px; font-weight: 600; color: var(--grey800);
+  text-align: left; font-size: 17px; line-height: 25.5px; font-weight: 600;
 }
-.sheet .row svg { visibility: hidden; }
-.sheet .row[aria-pressed="true"] { color: var(--accent-strong); }
+.sheet .row svg { visibility: hidden; color: var(--accent); }
 .sheet .row[aria-pressed="true"] svg { visibility: visible; }
 @keyframes sheet { from { transform: translateY(100%); } }
 @keyframes fade { from { opacity: 0; } }
