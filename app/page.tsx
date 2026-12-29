@@ -34,8 +34,8 @@ export default function Page() {
 
         <section className="section cases">
           <div className="cases-head">
-            <h2 data-rise>의뢰인을 위한 최적의 솔루션</h2>
-            <p className="lead">수 많은 사례를 보유하고 있습니다.</p>
+            <p>의뢰인을 위한 최적의 솔루션</p>
+            <h2 data-rise>수 많은 사례를 보유하고 있습니다.</h2>
           </div>
           <div className="ticker">
             {[false, true].map((copy) => (

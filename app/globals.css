@@ -92,7 +92,7 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .hero h1 { font-size: clamp(20px, 7.6cqi, 30px); line-height: 1.25; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
 .hero em { font-style: normal; font-variant-numeric: tabular-nums; }
 .hero .lead { margin-top: 28px; font-size: clamp(16px, 5.4cqi, 22px); line-height: 1.25; color: #fff; }
-.hero .button { align-self: center; width: 200px; height: 48px; border-radius: 14px; font-size: 16px; background: #fff; color: var(--accent-strong); }
+.hero .button { align-self: center; width: 200px; height: 48px; border-radius: 14px; font-size: 16px; background: #fff; color: var(--grey900); }
 .hero :focus-visible { outline-color: #fff; }
 
 /* 크기와 간격은 기존 페이지 기준 */
@@ -104,7 +104,7 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .accordion .row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   width: 100%; min-height: 60px; padding: 12px 24px;
-  text-align: left; font-size: 20px; line-height: 28px; font-weight: 600;
+  text-align: left; font-size: 20px; line-height: 28px; font-weight: 500;
 }
 .accordion .row:focus-visible { outline-offset: -3px; border-radius: 10px; }
 .chevron { color: var(--grey600); transition: transform .32s var(--ease); }
@@ -114,18 +114,28 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .fold > div { min-height: 0; overflow: hidden; }
 .fold p { padding: 10px 24px 18px; font-size: 18px; line-height: 28.5px; color: #666; }
 
-.cases { padding-inline: 0; }
-.cases-head { padding: 0 24px; }
+/* 크기와 간격은 기존 페이지 기준 */
+.cases { gap: 36px; padding: 60px 0 67px; background: #fafafa; }
+.cases-head { container-type: inline-size; margin: 0 16px; text-align: center; }
+.cases-head p { font-size: 23px; line-height: 32px; }
+.cases-head h2 { margin-top: 7px; font-size: clamp(20px, 7.5cqi, 28.5px); line-height: 36px; font-weight: 700; white-space: nowrap; }
 .ticker { display: flex; overflow: hidden; }
-.ticker ul { display: flex; flex: none; animation: ticker 36s linear infinite; }
+.ticker ul { display: flex; flex: none; animation: ticker 44s linear infinite; }
 .ticker:hover ul { animation-play-state: paused; }
 .ticker li {
-  display: flex; flex-direction: column; gap: 8px; flex: none;
-  width: 172px; margin-right: 12px; padding: 20px; border-radius: 16px;
-  background: var(--accent-weak); white-space: nowrap;
+  flex: none; width: 217px; height: 186px; margin-right: 10px; padding: 0 17px;
+  border: 1px solid #e1e1e1; border-radius: 6px; background: #fff; text-align: center; white-space: nowrap;
 }
-.ticker span { font-size: 15px; line-height: 22.5px; color: var(--grey700); }
-.ticker strong { font-size: 22px; line-height: 31px; color: var(--accent-strong); }
+.ticker span {
+  display: flex; align-items: center; justify-content: center; height: 84px; padding-top: 13px;
+  border-bottom: 1px solid #d5d5d5; font-size: 22.5px; font-weight: 700;
+}
+/* 도장처럼 기울어진 성과 */
+.ticker strong {
+  display: flex; align-items: center; justify-content: center; height: 45px; margin-top: 22px;
+  border: 1px solid #f00; border-radius: 4px; color: #f00; font-size: 28px; font-weight: 700;
+  transform: rotate(-6.7deg);
+}
 @keyframes ticker { to { transform: translateX(-100%); } }
 
 #form { scroll-margin-top: 24px; }
