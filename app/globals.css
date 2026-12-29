@@ -3,6 +3,7 @@
 :root {
   --accent: #0e5c40;
   --on-accent: #ffffff;
+  --header: #293731; /* 기존 페이지 헤더 색 */
   --accent-weak: color-mix(in srgb, var(--accent) 10%, white);
   --accent-strong: var(--accent);
   --accent-dark: color-mix(in srgb, var(--accent) 30%, black);
@@ -67,13 +68,14 @@ svg { flex: none; }
 .header {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; justify-content: space-between;
-  height: 64px; padding: 0 24px; background: #fff;
+  height: 64px; padding: 0 24px; background: var(--header); color: #fff;
 }
-.logo { font-size: 18px; font-weight: 700; color: var(--accent); }
+.logo { font-size: 18px; font-weight: 700; }
+.header :focus-visible { outline-color: #fff; }
 .header-cta { display: flex; align-items: center; height: 44px; text-decoration: none; }
 .header-cta span {
   display: flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px;
-  background: var(--accent-weak); color: var(--accent-strong); font-size: 15px; font-weight: 600;
+  background: rgb(255 255 255 / .16); color: #fff; font-size: 15px; font-weight: 600;
 }
 
 .section { display: flex; flex-direction: column; gap: 24px; padding: 56px 24px; }
@@ -87,10 +89,10 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 /* 영상이 이미 어두워서, 흰 커튼 위 글자가 읽힐 만큼만 살짝 더 덮는다 */
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / .24); }
 /* 기존 페이지처럼 두 문장이 각각 한 줄에 들어가는 크기 */
-.hero h1 { font-size: clamp(20px, 7.6cqi, 32px); line-height: 1.4; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
-.hero em { font-style: normal; color: #9fe0c0; color: oklch(from var(--accent) .87 .15 h); font-variant-numeric: tabular-nums; }
-.hero .lead { margin-top: 16px; color: rgb(255 255 255 / .92); }
-.hero .button { background: #fff; color: var(--accent-strong); }
+.hero h1 { font-size: clamp(20px, 7.6cqi, 30px); line-height: 1.25; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+.hero em { font-style: normal; font-variant-numeric: tabular-nums; }
+.hero .lead { margin-top: 28px; font-size: clamp(16px, 5.4cqi, 22px); line-height: 1.25; color: #fff; }
+.hero .button { align-self: center; width: 200px; height: 48px; border-radius: 14px; font-size: 16px; background: #fff; color: var(--accent-strong); }
 .hero :focus-visible { outline-color: #fff; }
 
 .accordion { padding: 8px 12px; border-radius: 20px; background: #fff; }
