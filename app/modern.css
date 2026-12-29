@@ -110,11 +110,11 @@
 .t-photo { position: relative; height: 380px; overflow: hidden; background: linear-gradient(160deg, #eef2f8, #b9c7de); }
 .t-photo img { position: absolute; top: 24px; left: 50%; width: 400px; max-width: none; height: auto; margin-left: -236px; }
 .t-photo::after { content: ""; position: absolute; inset: 48% 0 -1px; background: linear-gradient(rgb(16 27 48 / 0), rgb(16 27 48 / .82) 68%, var(--navy)); }
-.t-bio { position: relative; margin-top: -72px; padding: 0 24px 16px; }
+.t-bio { position: relative; margin-top: -72px; padding: 0 24px 26px; }
 .t-bio span { font-size: 17px; line-height: 25.5px; font-weight: 600; color: #c9d7f0; }
 .t-bio h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 36px; line-height: 46px; font-weight: 800; letter-spacing: -.02em; }
-.t-bio ul { margin-top: 20px; border-top: 1px solid rgb(255 255 255 / .16); padding-top: 8px; }
-.t-bio li { padding: 11px 0; font-size: 16px; line-height: 24px; font-weight: 500; color: #e3e9f4; letter-spacing: -.02em; }
+.t-bio ul { margin-top: 16px; border-top: 1px solid rgb(255 255 255 / .16); padding-top: 14px; }
+.t-bio li { padding: 2px 0; font-size: 16px; line-height: 24px; font-weight: 500; color: #e3e9f4; letter-spacing: -.02em; }
 
 /* 솔루션 */
 .t-solution { padding-top: 0; }
