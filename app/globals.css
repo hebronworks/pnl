@@ -4,7 +4,7 @@
   --accent: #0e5c40;
   --on-accent: #ffffff;
   --header: #293731; /* 기존 페이지 헤더 색 */
-  --cta: #0f7b54; /* 가장 눈에 띄어야 하는 문의 버튼 */
+  --cta: var(--accent); /* 가장 눈에 띄어야 하는 문의 버튼 */
   --accent-weak: color-mix(in srgb, var(--accent) 10%, white);
   --accent-strong: var(--accent);
 

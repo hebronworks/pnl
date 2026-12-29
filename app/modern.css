@@ -29,7 +29,7 @@
 .modern {
   --accent: #194aa6;
   --navy: #101b30;
-  --cta: #1d62e0;
+  --cta: var(--accent);
   --accent-weak: #e8f0fd;
   --accent-strong: var(--accent);
 }
