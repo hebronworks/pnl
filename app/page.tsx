@@ -26,7 +26,7 @@ export default function Page() {
           <a className="button press" href="#form" data-hide-cta>문의 남기기</a>
         </section>
 
-        <section className="section situation">
+        <section className="section qa">
           <h2 data-rise>지금, 어떤 상황에 처해 계신가요?</h2>
           <Accordion items={situations} />
         </section>
@@ -70,7 +70,7 @@ export default function Page() {
           </ol>
         </section>
 
-        <section className="section grey">
+        <section className="section qa">
           <h2 data-rise>자주 묻는 질문</h2>
           <Accordion items={faqs} />
         </section>

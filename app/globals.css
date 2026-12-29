@@ -79,7 +79,6 @@ svg { flex: none; }
 }
 
 .section { display: flex; flex-direction: column; gap: 24px; padding: 56px 24px; }
-.grey { background: var(--grey100); }
 h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02em; text-align: center; }
 .lead { margin-top: 8px; font-size: 17px; line-height: 25.5px; color: var(--grey700); text-align: center; }
 
@@ -96,11 +95,10 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .hero :focus-visible { outline-color: #fff; }
 
 /* 크기와 간격은 기존 페이지 기준 */
-.situation { container-type: inline-size; gap: 30px; padding: 60px 16px 56px; }
-.situation h2 { font-size: clamp(20px, 7.8cqi, 28.5px); line-height: 36px; font-weight: 700; white-space: nowrap; }
+.qa { container-type: inline-size; gap: 30px; padding: 60px 16px 56px; }
+.qa h2 { font-size: clamp(20px, 7.8cqi, 28.5px); line-height: 36px; font-weight: 700; white-space: nowrap; }
 .accordion { display: flex; flex-direction: column; gap: 8px; }
 .accordion > div { overflow: hidden; border-radius: 10px; background: #fbfbfb; }
-.grey .accordion > div { background: #fff; }
 .accordion .row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   width: 100%; min-height: 60px; padding: 12px 24px;
