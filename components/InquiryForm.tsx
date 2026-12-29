@@ -21,7 +21,7 @@ function formatPhone(input: string) {
   return d.length <= 7 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, -4)}-${d.slice(-4)}`;
 }
 
-export default function InquiryForm() {
+export default function InquiryForm({ subtitle }: { subtitle: string }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [picked, setPicked] = useState<Record<Key, string>>({ asset: "", debt: "", income: "" });
@@ -72,7 +72,7 @@ export default function InquiryForm() {
     <>
       <form className="form" onSubmit={submit}>
         <div className="head">
-          <p>신속한 대응이 필요합니다.</p>
+          <p>{subtitle}</p>
           <h2>문의를 남겨주시면<br />빠르게 연락드리겠습니다.</h2>
         </div>
         <div className="agree">

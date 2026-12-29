@@ -49,7 +49,7 @@ export default function Page() {
         </section>
 
         <section className="section" id="form" data-hide-cta>
-          <InquiryForm />
+          <InquiryForm subtitle="법원 접수만 되어도 추심이 중단됩니다." />
         </section>
 
         <section className="section profile">
@@ -82,7 +82,7 @@ export default function Page() {
         </section>
 
         <section className="section" data-hide-cta>
-          <InquiryForm />
+          <InquiryForm subtitle="신속한 대응이 필요합니다." />
         </section>
 
         <section className="closing">
