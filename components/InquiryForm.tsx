@@ -9,8 +9,24 @@ import { type Key, keys, useInquiry } from "./useInquiry";
 export default function InquiryForm({ id, subtitle }: { id: string; subtitle: string }) {
   const { name, setName, phone, setPhone, picked, pick, agree, setAgree, phase, tooManyAssets, loading, ready, submit } = useInquiry(id);
   const [sheet, setSheet] = useState<Key>("asset");
+  const [tried, setTried] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const done = useRef<HTMLDivElement>(null);
+
+  // 제출 버튼은 늘 켜 두고, 빠진 칸이 있으면 그 칸으로 데려가 알려 준다
+  const missing = {
+    agree: !agree && "개인정보 처리방침에 동의해주세요",
+    name: !name.trim() && "성함을 입력해주세요",
+    phone: phone.replace(/\D/g, "").length < 9 && "연락처를 끝까지 입력해주세요",
+  };
+  function onSubmit(e: React.FormEvent) {
+    if (ready) return submit(e);
+    e.preventDefault();
+    setTried(true);
+    const first = missing.agree ? "agree" : missing.name ? "name" : missing.phone ? "phone" : "asset";
+    form.current?.querySelector<HTMLElement>(`[data-key="${first}"]`)?.focus();
+  }
 
   // 접수되면 폼이 짧아져 완료 문구가 화면 밖으로 밀리므로 다시 맞춘다
   useEffect(() => {
@@ -28,27 +44,30 @@ export default function InquiryForm({ id, subtitle }: { id: string; subtitle: st
 
   return (
     <>
-      <form className="form" onSubmit={submit}>
+      <form className="form" ref={form} onSubmit={onSubmit} noValidate>
         <div className="head">
           <p>{subtitle}</p>
           <h2>문의를 남겨주시면<br />빠르게 연락드리겠습니다.</h2>
         </div>
         <div className="agree">
-          <label><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /><span className="check"><Check /></span>개인정보 처리방침에 동의합니다.</label>
+          <label><input type="checkbox" data-key="agree" checked={agree} onChange={(e) => setAgree(e.target.checked)} /><span className="check"><Check /></span>개인정보 처리방침에 동의합니다.</label>
           <Link href="/privacy">[자세히 보기]</Link>
+          {tried && missing.agree && <p className="error" role="alert">{missing.agree}</p>}
         </div>
         <label className="field">성함 *
-          <input required autoComplete="name" placeholder="성함을 입력해주세요" value={name} onChange={(e) => setName(e.target.value)} />
+          <input required data-key="name" data-error={tried && Boolean(missing.name)} autoComplete="name" placeholder="성함을 입력해주세요" value={name} onChange={(e) => setName(e.target.value)} />
+          {tried && missing.name && <span className="error" role="alert">{missing.name}</span>}
         </label>
         <label className="field">연락처 *
-          <input required type="tel" placeholder="전화번호를 입력해주세요" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          <input required data-key="phone" data-error={tried && Boolean(missing.phone)} type="tel" placeholder="전화번호를 입력해주세요" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          {tried && missing.phone && <span className="error" role="alert">{missing.phone}</span>}
         </label>
         {keys.map((key) => {
           const error = key === "asset" && tooManyAssets;
           const value = error ? "네" : picked[key] || "선택해주세요";
           return (
             <div className="field" key={key}>{selects[key].label}
-              <button type="button" className="press" data-empty={!picked[key]} data-error={error} aria-haspopup="dialog" aria-label={`${selects[key].label}, ${value}`}
+              <button type="button" className="press" data-key={key} data-empty={!picked[key]} data-error={error} aria-haspopup="dialog" aria-label={`${selects[key].label}, ${value}`}
                 onClick={() => { setSheet(key); dialog.current?.showModal(); }}>
                 {value}<Chevron />
               </button>
@@ -59,7 +78,7 @@ export default function InquiryForm({ id, subtitle }: { id: string; subtitle: st
         {phase === "failed" && (
           <p className="error" role="alert">지금은 온라인으로 접수할 수 없습니다. <a href={`tel:${PHONE}`}>{PHONE}</a>로 전화해 주세요.</p>
         )}
-        <button type="submit" className="button press" disabled={!ready || loading} data-loading={loading} aria-label="문의 제출" aria-busy={loading}>
+        <button type="submit" className="button press" disabled={loading} data-loading={loading} aria-label="문의 제출" aria-busy={loading}>
           {loading ? <span className="dots"><i /><i /><i /></span> : "문의 제출"}
         </button>
         <div className="notice">

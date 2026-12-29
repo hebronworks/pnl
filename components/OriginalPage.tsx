@@ -4,6 +4,7 @@ import photo from "@/assets/lee-haewon.webp";
 import Accordion from "@/components/Accordion";
 import BottomCta from "@/components/BottomCta";
 import CountUp from "@/components/CountUp";
+import ExpertBadge from "@/components/ExpertBadge";
 import HeroVideo from "@/components/HeroVideo";
 import InquiryForm from "@/components/InquiryForm";
 import RiseOnView from "@/components/RiseOnView";
@@ -56,7 +57,7 @@ export default function OriginalPage() {
         <section className="section profile">
           <h2>회생파산 파트너<br />법무법인 피앤엘</h2>
           <div className="photo"><Image src={photo} alt="이해원 대표 변호사" /></div>
-          <h3>이 해 원 <span>대표 변호사</span></h3>
+          <h3>이 해 원 <span>대표 변호사</span> <ExpertBadge /></h3>
           <ul>{career.map((c) => <li key={c}>-{c}</li>)}</ul>
         </section>
 

@@ -5,6 +5,7 @@ import { career, cases, faqs, PHONE, situations, solutions } from "@/lib/content
 import Accordion from "../Accordion";
 import BottomCta from "../BottomCta";
 import CountUp from "../CountUp";
+import ExpertBadge from "../ExpertBadge";
 import HeroVideo from "../HeroVideo";
 import InquiryForm from "../InquiryForm";
 import RiseOnView from "../RiseOnView";
@@ -59,7 +60,7 @@ export default function ModernPage() {
             <div className="t-photo"><Image src={photo} alt="이해원 대표 변호사" /></div>
             <div className="t-bio">
               <span>대표 변호사</span>
-              <h3>이해원</h3>
+              <h3>이해원 <ExpertBadge /></h3>
               <ul>{career.map((c) => <li key={c}>{c}</li>)}</ul>
             </div>
           </div>

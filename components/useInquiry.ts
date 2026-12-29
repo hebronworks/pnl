@@ -6,6 +6,9 @@ import { selects } from "@/lib/content";
 export type Key = keyof typeof selects;
 export const keys = Object.keys(selects) as Key[];
 
+/** 개인정보 동의를 미리 체크해 둘지. 개인정보위 안내서는 기본 체크를 피하라고 하므로 false로 되돌릴 수 있게 둔다. */
+const AGREE_BY_DEFAULT = true;
+
 type Phase = "idle" | "loading" | "sent" | "failed";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || "https://script.google.com/macros/s/AKfycbxQl19Dwfx-9tk1sNHM2rgmXC9zjtWzY04qN81wBPIYRKZEDRiftL3zQKeh_ap1yypS/exec";
@@ -31,7 +34,7 @@ export function useInquiry(id: string) {
   const [name, setName] = useState(draft?.name ?? "");
   const [phone, setPhone] = useState(draft?.phone ?? "");
   const [picked, setPicked] = useState<Record<Key, string>>(draft?.picked ?? { asset: "", debt: "", income: "" });
-  const [agree, setAgree] = useState(draft?.agree ?? false);
+  const [agree, setAgree] = useState(draft?.agree ?? AGREE_BY_DEFAULT);
   const [phase, setPhase] = useState<Phase>("idle");
 
   useEffect(() => {
