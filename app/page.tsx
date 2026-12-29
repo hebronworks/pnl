@@ -14,7 +14,7 @@ export default function Page() {
     <div className="page">
       <header className="header">
         <div className="logo">법무법인 피앤엘</div>
-        <a className="header-cta press" href="#form"><span>문의</span></a>
+        <a className="header-cta press" href="#form"><span>문의하기</span></a>
       </header>
 
       <main>
@@ -27,8 +27,8 @@ export default function Page() {
           <a className="button press" href="#form" data-hide-cta>문의 남기기</a>
         </section>
 
-        <section className="section grey">
-          <h2 data-rise>지금, 어떤 상황에<br />처해 계신가요?</h2>
+        <section className="section situation">
+          <h2 data-rise>지금, 어떤 상황에 처해 계신가요?</h2>
           <Accordion items={situations} />
         </section>
 
