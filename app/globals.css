@@ -24,7 +24,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-bottom: 168px; -webkit-text-size-adjust: 100%; }
+html:has(.bottom-cta) { scroll-padding-bottom: 168px; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 html:has(dialog[open]) { overflow: hidden; }
 body {
   margin: 0;
@@ -215,8 +216,8 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 /* 크기와 간격은 기존 페이지 기준 */
 .closing { padding: 61px 16px; border-bottom: 2px solid #35403b; background: #212b26; color: #fff; text-align: center; font-size: clamp(22px, 7.6vw, 28.5px); line-height: 36px; font-weight: 700; letter-spacing: -.02em; }
 
-/* 아래 여백은 떠 있는 문의 버튼이 마지막 줄을 가리지 않을 만큼 둔다 */
-.footer { padding: 50px 24px calc(184px + env(safe-area-inset-bottom)); background: #212b26; color: #c1c1c1; font-size: 14px; line-height: 18px; letter-spacing: -.03em; }
+.footer { padding: 50px 24px calc(56px + env(safe-area-inset-bottom)); background: #212b26; color: #c1c1c1; font-size: 14px; line-height: 18px; letter-spacing: -.03em; }
+.page:has(.bottom-cta) :is(.footer, .t-footer) { padding-bottom: calc(184px + env(safe-area-inset-bottom)); }
 .footer strong { display: block; margin-bottom: 14px; color: #fff; font-size: 17.5px; line-height: 24px; letter-spacing: -.02em; }
 .footer strong:not(:first-child) { margin: 24px 0 10px; font-size: 14.5px; }
 .footer p + p { margin-top: 4px; }

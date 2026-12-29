@@ -22,6 +22,8 @@ npm run preview  # 빌드 결과 확인
 | 개인정보 처리방침·면책약관 | `lib/privacy.ts` (주소는 `/privacy`) |
 | 폼 항목 | `components/InquiryForm.tsx`, 선택지는 `lib/content.ts` |
 
+하단에 떠 있는 문의 카드는 숨겨 둔 상태입니다. `components/BottomCta.tsx`의 `SHOW`를 `true`로 바꾸면 다시 나타납니다.
+
 ## 스타일 비교
 
 같은 내용을 두 가지 모양으로 볼 수 있습니다. PC에서는 프레임 옆 버튼으로 바꾸고, 휴대폰에서는 주소 뒤에 `?style=2`를 붙입니다.

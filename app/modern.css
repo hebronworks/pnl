@@ -122,7 +122,7 @@
 .t-faq { padding-top: 0; }
 
 .t-closing { padding: 112px 24px; font-size: 34px; line-height: 46px; font-weight: 700; letter-spacing: -.03em; }
-.t-footer { padding: 48px 24px calc(188px + env(safe-area-inset-bottom)); background: var(--navy); border-top: 1px solid rgb(255 255 255 / .12); color: #a9b4c7; font-size: 14px; line-height: 23px; }
+.t-footer { padding: 48px 24px calc(56px + env(safe-area-inset-bottom)); background: var(--navy); border-top: 1px solid rgb(255 255 255 / .12); color: #a9b4c7; font-size: 14px; line-height: 23px; }
 .t-footer strong { display: block; margin-bottom: 8px; font-size: 15px; color: #fff; }
 .t-footer p + strong { margin-top: 28px; }
 .t-footer p + p { margin-top: 20px; }
