@@ -30,10 +30,10 @@ function Inquiry({ id, subtitle }: { id: string; subtitle: string }) {
   );
 }
 
-/** 스타일 2: 토스 디자인 시스템으로 다시 짠 모양. 내용과 섹션 순서는 스타일 1과 같다. */
-export default function TossPage() {
+/** 스타일 2: 새로운 스타일. 내용과 섹션 순서는 스타일 1과 같다. */
+export default function ModernPage() {
   return (
-    <div className="page toss">
+    <div className="page modern">
       <header className="t-header">
         <div className="logo">법무법인 피앤엘</div>
         <a className="press" href="#form">문의하기</a>

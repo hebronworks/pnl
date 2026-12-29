@@ -1,4 +1,4 @@
-/* 토스 디자인 시스템(TDS Mobile) 기준 토큰.
+/* 공통 디자인 토큰.
    강조 컬러는 --accent 한 줄만 바꾸면 전체에 반영된다. */
 :root {
   --accent: #0e5c40;
@@ -18,7 +18,7 @@
   --red500: #f04452;
   --red700: #d22030;
 
-  /* TDS는 모션 수치를 공개하지 않아 이 프로젝트에서 정한 값 */
+  /* 공통 움직임 */
   --ease: cubic-bezier(.2, .8, .2, 1);
   --width: 480px;
 }
@@ -30,7 +30,7 @@ body {
   margin: 0;
   background: var(--grey100);
   color: var(--grey900);
-  font: 400 16px/24px "Toss Product Sans", "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font: 400 16px/24px "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   word-break: keep-all;
   overflow-wrap: anywhere;
   -webkit-tap-highlight-color: transparent;

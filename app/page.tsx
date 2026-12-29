@@ -1,7 +1,7 @@
 import OriginalPage from "@/components/OriginalPage";
 import StyleSwitch from "@/components/StyleSwitch";
-import TossPage from "@/components/toss/TossPage";
+import ModernPage from "@/components/modern/ModernPage";
 
 export default function Page() {
-  return <StyleSwitch original={<OriginalPage />} toss={<TossPage />} />;
+  return <StyleSwitch original={<OriginalPage />} modern={<ModernPage />} />;
 }
