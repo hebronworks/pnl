@@ -64,7 +64,7 @@
 .t-hero em { font-style: normal; color: #9cc0ff; font-variant-numeric: tabular-nums; }
 .t-hero-sub { margin-top: 4px; font-size: clamp(17px, 5.5vw, 25.6px); line-height: 1.4; font-weight: 700; letter-spacing: -.02em; }
 .t-hero-lead { margin-top: 14px; font-size: 16px; line-height: 25px; color: #d5deec; }
-.t-hero .button { margin-top: 24px; background: var(--cta); color: #fff; font-size: 18px; font-weight: 700; box-shadow: 0 8px 24px rgb(0 0 0 / .32); }
+.t-hero .button { margin-top: 24px; background: #fff; color: var(--navy); font-size: 18px; font-weight: 700; box-shadow: 0 8px 24px rgb(0 0 0 / .32); }
 .t-hero :focus-visible { outline-color: #fff; }
 .t-hero h1, .t-hero-sub, .t-hero-lead, .t-hero .button { animation: rise .8s var(--ease) .15s backwards; }
 .t-hero-sub { animation-delay: .27s; }
