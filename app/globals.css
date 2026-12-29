@@ -24,7 +24,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-bottom: 168px; -webkit-text-size-adjust: 100%; }
 html:has(dialog[open]) { overflow: hidden; }
 body {
   margin: 0;
@@ -136,7 +136,7 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 }
 @keyframes ticker { to { transform: translateX(-100%); } }
 
-#form { scroll-margin-top: 24px; }
+[data-form] { scroll-margin-top: 24px; }
 .form { display: flex; flex-direction: column; gap: 20px; }
 .form .head { margin-bottom: 12px; }
 .notice { margin-top: 12px; color: #666; font-size: 16px; line-height: 20px; text-align: center; }
@@ -216,7 +216,7 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .closing { padding: 61px 16px; border-bottom: 2px solid #35403b; background: #212b26; color: #fff; text-align: center; font-size: clamp(22px, 7.6vw, 28.5px); line-height: 36px; font-weight: 700; letter-spacing: -.02em; }
 
 /* 아래 여백은 떠 있는 문의 버튼이 마지막 줄을 가리지 않을 만큼 둔다 */
-.footer { padding: 50px 24px calc(120px + env(safe-area-inset-bottom)); background: #212b26; color: #c1c1c1; font-size: 14px; line-height: 18px; letter-spacing: -.03em; }
+.footer { padding: 50px 24px calc(184px + env(safe-area-inset-bottom)); background: #212b26; color: #c1c1c1; font-size: 14px; line-height: 18px; letter-spacing: -.03em; }
 .footer strong { display: block; margin-bottom: 14px; color: #fff; font-size: 17.5px; line-height: 24px; letter-spacing: -.02em; }
 .footer strong:not(:first-child) { margin: 24px 0 10px; font-size: 14.5px; }
 .footer p + p { margin-top: 4px; }
@@ -227,12 +227,21 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 .bottom-cta {
   position: fixed; inset: auto 0 0; z-index: 10;
   max-width: calc(var(--width) - 24px); width: calc(100% - 24px);
-  margin: 0 auto calc(12px + env(safe-area-inset-bottom)); padding: 12px; border-radius: 24px;
-  background: #fff; box-shadow: 0 8px 32px rgb(0 0 0 / .16);
-  transform: translateY(150%); visibility: hidden;
-  transition: transform .36s var(--ease), visibility .36s;
+  margin: 0 auto calc(12px + env(safe-area-inset-bottom)); padding: 16px 16px 14px; border-radius: 20px;
+  background: #fff; box-shadow: 0 8px 32px rgb(0 0 0 / .18); text-align: center;
+  transition: transform .36s var(--ease), visibility .36s; animation: cta-in .6s var(--ease) .5s backwards;
 }
-.bottom-cta[data-shown="true"] { transform: none; visibility: visible; }
+.bottom-cta strong { display: block; font-size: 16px; line-height: 22px; letter-spacing: -.02em; }
+.bottom-cta p { margin: 2px 0 10px; font-size: 13px; line-height: 19px; color: var(--grey600); letter-spacing: -.02em; }
+.bottom-cta .button { height: 48px; border-radius: 14px; font-size: 16px; }
+body:has(.form input:not([type="checkbox"]):focus) .bottom-cta { transform: translateY(150%); visibility: hidden; }
+@keyframes cta-in { from { transform: translateY(150%); } }
+
+/* 첫 화면은 열리자마자 차례로 떠오른다 */
+.hero h1, .hero .lead, .hero .button { animation: rise .7s var(--ease) backwards; }
+.hero .lead { animation-delay: .12s; }
+.hero .button { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

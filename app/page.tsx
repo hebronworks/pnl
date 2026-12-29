@@ -24,18 +24,18 @@ export default function Page() {
             <h1><em>원금 최대 <CountUp to={90} />% 탕감,</em><br />합법적으로 빚을 없앨 수 있습니다.</h1>
             <p className="lead">합리적이고 전문적인 회생파산 도움,<br />접수되는 즉시 추심 전화가 멈춥니다.</p>
           </div>
-          <a className="button press" href="#form" data-hide-cta>문의 남기기</a>
+          <a className="button press" href="#form">문의 남기기</a>
         </section>
 
         <section className="section qa">
-          <h2 data-rise>지금, 어떤 상황에 처해 계신가요?</h2>
+          <h2>지금, 어떤 상황에 처해 계신가요?</h2>
           <Accordion name="situations" items={situations} />
         </section>
 
         <section className="section cases">
           <div className="head">
             <p>의뢰인을 위한 최적의 솔루션</p>
-            <h2 data-rise>수 많은 사례를 보유하고 있습니다.</h2>
+            <h2>수 많은 사례를 보유하고 있습니다.</h2>
           </div>
           <div className="ticker">
             {[false, true].map((copy) => (
@@ -48,22 +48,22 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="section" id="form" data-hide-cta>
+        <section className="section" id="form" data-form>
           <InquiryForm subtitle="법원 접수만 되어도 추심이 중단됩니다." />
         </section>
 
         <section className="section profile">
-          <h2 data-rise>회생파산 파트너<br />법무법인 피앤엘</h2>
-          <div className="photo" data-rise><Image src={photo} alt="이해원 대표 변호사" /></div>
+          <h2>회생파산 파트너<br />법무법인 피앤엘</h2>
+          <div className="photo"><Image src={photo} alt="이해원 대표 변호사" /></div>
           <h3>이 해 원 <span>대표 변호사</span></h3>
           <ul>{career.map((c) => <li key={c}>-{c}</li>)}</ul>
         </section>
 
         <section className="section solution">
-          <h2 data-rise>의뢰인을 위한 최적의 솔루션</h2>
+          <h2>의뢰인을 위한 최적의 솔루션</h2>
           <ol className="solutions">
             {solutions.map((s, i) => (
-              <li key={s} data-rise>
+              <li key={s}>
                 <strong>{`0${i + 1}`}</strong>
                 <p>{s}</p>
               </li>
@@ -72,16 +72,16 @@ export default function Page() {
         </section>
 
         <section className="section qa">
-          <h2 data-rise>자주 묻는 질문</h2>
+          <h2>자주 묻는 질문</h2>
           <Accordion name="faqs" items={faqs} />
         </section>
 
-        <section className="section" data-hide-cta>
+        <section className="section" data-form>
           <InquiryForm subtitle="신속한 대응이 필요합니다." />
         </section>
 
         <section className="closing">
-          <p data-rise>의뢰인의 새로운 시작을 위해<br />최선을 다하겠습니다.</p>
+          <p>의뢰인의 새로운 시작을 위해<br />최선을 다하겠습니다.</p>
         </section>
       </main>
 

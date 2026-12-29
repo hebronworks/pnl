@@ -13,7 +13,7 @@ export default function Accordion({ name, items }: { name: string; items: QA[] }
   useEffect(() => { lastOpen.set(name, open); }, [name, open]);
   const id = useId();
   return (
-    <div className="accordion" data-rise>
+    <div className="accordion">
       {items.map((item, i) => (
         <div key={item.q} data-open={open === i}>
           <h3>

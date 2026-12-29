@@ -1,22 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-/** 문의 버튼이나 폼이 화면에 보이는 동안에는 내려간다. */
+/** 항상 떠 있는 문의 카드. 누르면 가까운 쪽 문의 폼으로 간다. 글자를 입력하는 동안만 키보드 자리를 비켜 준다. */
 export default function BottomCta() {
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const visible = new Set<Element>();
-    const watch = new IntersectionObserver((entries) => {
-      for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
-      setShown(visible.size === 0);
-    });
-    document.querySelectorAll("[data-hide-cta]").forEach((el) => watch.observe(el));
-    return () => watch.disconnect();
-  }, []);
   return (
-    <div className="bottom-cta" data-shown={shown} inert={!shown}>
-      <a className="button press" href="#form">문의 남기기</a>
-    </div>
+    <aside className="bottom-cta" aria-label="문의 안내">
+      <strong>빚 고민, 혼자 버티지 마세요</strong>
+      <p>성함과 연락처만 남기시면 빠르게 연락드리겠습니다.</p>
+      <a className="button press" href="#form" onClick={(e) => {
+        const distance = (el: Element) => Math.abs(el.getBoundingClientRect().top);
+        const [nearest] = [...document.querySelectorAll("[data-form]")].sort((a, b) => distance(a) - distance(b));
+        if (!nearest) return;
+        e.preventDefault();
+        nearest.scrollIntoView();
+      }}>문의 남기기</a>
+    </aside>
   );
 }
