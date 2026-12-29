@@ -4,18 +4,18 @@ import photo from "@/assets/lee-haewon.webp";
 import { career, cases, faqs, PHONE, situations, solutions } from "@/lib/content";
 import Accordion from "../Accordion";
 import BottomCta from "../BottomCta";
-import CountUp from "../CountUp";
 import ExpertBadge from "../ExpertBadge";
 import HeroVideo from "../HeroVideo";
 import InquiryForm from "../InquiryForm";
 import RiseOnView from "../RiseOnView";
+import { heroes } from "./heroes";
 import ModernHeader from "./ModernHeader";
 
 const half = Math.ceil(cases.length / 2);
 const rows = [cases.slice(0, half), cases.slice(half)];
 
-/** 스타일 2: 새로운 스타일. 내용과 섹션 순서는 스타일 1과 같다. */
-export default function ModernPage() {
+/** 스타일 2~4: 새로운 스타일. 내용과 섹션 순서는 스타일 1과 같고, 2~4는 첫 화면 문구만 다르다. */
+export default function ModernPage({ copy }: { copy: keyof typeof heroes }) {
   return (
     <div className="page modern">
       <ModernHeader />
@@ -23,9 +23,7 @@ export default function ModernPage() {
       <main>
         <section className="t-hero">
           <HeroVideo />
-          <h1>원금 최대 <em><CountUp to={90} />%</em> 탕감,</h1>
-          <p className="t-hero-sub">합법적으로 빚을 없앨 수 있습니다.</p>
-          <p className="t-hero-lead">합리적이고 전문적인 회생파산 도움,<br />접수되는 즉시 추심 전화가 멈춥니다.</p>
+          {heroes[copy]}
           <a className="button press" href="#form">문의 남기기</a>
         </section>
 
