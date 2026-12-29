@@ -6,7 +6,6 @@ import CountUp from "@/components/CountUp";
 import HeroVideo from "@/components/HeroVideo";
 import InquiryForm from "@/components/InquiryForm";
 import RiseOnView from "@/components/RiseOnView";
-import SolutionArt from "@/components/SolutionArt";
 import { career, cases, faqs, PHONE, PRIVACY_URL, situations, solutions } from "@/lib/content";
 
 export default function Page() {
@@ -59,14 +58,13 @@ export default function Page() {
           <ul>{career.map((c) => <li key={c}>-{c}</li>)}</ul>
         </section>
 
-        <section className="section">
+        <section className="section solution">
           <h2 data-rise>의뢰인을 위한 최적의 솔루션</h2>
           <ol className="solutions">
             {solutions.map((s, i) => (
               <li key={s} data-rise>
                 <strong>{`0${i + 1}`}</strong>
                 <p>{s}</p>
-                <SolutionArt index={i} />
               </li>
             ))}
           </ol>
