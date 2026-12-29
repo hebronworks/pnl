@@ -34,8 +34,10 @@ export default function RiseOnView() {
         );
       }
     }, { rootMargin: `0px 0px -${CARD}px` });
+    // 하단 카드가 아직 없으면 처음 화면에 보이는 요소는 바로 보여 준다
+    const covered = document.querySelector('.bottom-cta[data-shown="false"]') ? 0 : CARD;
     document.querySelectorAll<HTMLElement>(TARGETS).forEach((el) => {
-      if (el.getBoundingClientRect().top < innerHeight - CARD) return;
+      if (el.getBoundingClientRect().top < innerHeight - covered) return;
       el.style.opacity = "0";
       waiting.add(el);
       watch.observe(el);

@@ -50,19 +50,19 @@
 .t-eyebrow { margin-bottom: 8px; font-size: 17px; line-height: 25.5px; font-weight: 600; color: var(--accent); }
 .t-dark .t-eyebrow { color: #9dbcf2; }
 
-/* 첫 화면: 영상이 헤더 뒤까지 화면을 가득 채운다 */
+/* 첫 화면: 헤더 뒤까지 포함해 3:4 비율로 영상이 채운다 */
 .t-hero {
   position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
-  height: 100svh; min-height: 560px; max-height: 960px; margin-top: -64px; padding: 96px 24px calc(32px + env(safe-area-inset-bottom));
+  width: 100%; aspect-ratio: 3 / 4; min-height: 448px; margin-top: -64px; padding: 80px 24px 28px;
   overflow: hidden; background: var(--navy); color: #fff;
 }
 .t-hero .hero-video { object-position: 62% 50%; animation: t-zoom 2.4s var(--ease) backwards; }
 .t-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(16 27 48 / .5), rgb(16 27 48 / 0) 26%, rgb(16 27 48 / .12) 42%, rgb(16 27 48 / .94) 88%); }
-.t-hero h1 { font-size: clamp(42px, 14.4vw, 66px); line-height: 1.16; font-weight: 800; letter-spacing: -.045em; }
+.t-hero h1 { font-size: clamp(38px, 12.8vw, 60px); line-height: 1.16; font-weight: 800; letter-spacing: -.045em; }
 .t-hero em { font-style: normal; color: #9cc0ff; font-variant-numeric: tabular-nums; }
-.t-hero-sub { margin-top: 16px; font-size: 21px; line-height: 30px; font-weight: 700; letter-spacing: -.02em; }
-.t-hero-lead { margin-top: 10px; font-size: 16px; line-height: 25px; color: #d5deec; }
-.t-hero .button { margin-top: 28px; background: #fff; color: var(--navy); }
+.t-hero-sub { margin-top: 12px; font-size: 20px; line-height: 30px; font-weight: 700; letter-spacing: -.02em; }
+.t-hero-lead { margin-top: 6px; font-size: 16px; line-height: 25px; color: #d5deec; }
+.t-hero .button { margin-top: 22px; background: #fff; color: var(--navy); }
 .t-hero :focus-visible { outline-color: #fff; }
 .t-hero h1, .t-hero-sub, .t-hero-lead, .t-hero .button { animation: rise .8s var(--ease) .15s backwards; }
 .t-hero-sub { animation-delay: .27s; }
