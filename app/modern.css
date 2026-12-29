@@ -58,11 +58,12 @@
 }
 .t-hero .hero-video { object-position: 62% 50%; animation: t-zoom 2.4s var(--ease) backwards; }
 .t-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(16 27 48 / .5), rgb(16 27 48 / 0) 26%, rgb(16 27 48 / .12) 42%, rgb(16 27 48 / .94) 88%); }
-.t-hero h1 { font-size: clamp(38px, 12.8vw, 60px); line-height: 1.16; font-weight: 800; letter-spacing: -.045em; }
+/* 두 문장의 너비가 같아 보이는 크기 비율 */
+.t-hero h1 { font-size: clamp(27px, 8.8vw, 41px); line-height: 1.25; font-weight: 800; letter-spacing: -.035em; white-space: nowrap; }
 .t-hero em { font-style: normal; color: #9cc0ff; font-variant-numeric: tabular-nums; }
-.t-hero-sub { margin-top: 12px; font-size: 20px; line-height: 30px; font-weight: 700; letter-spacing: -.02em; }
-.t-hero-lead { margin-top: 6px; font-size: 16px; line-height: 25px; color: #d5deec; }
-.t-hero .button { margin-top: 22px; background: #fff; color: var(--navy); }
+.t-hero-sub { margin-top: 4px; font-size: clamp(17px, 5.5vw, 25.6px); line-height: 1.4; font-weight: 700; letter-spacing: -.02em; }
+.t-hero-lead { margin-top: 14px; font-size: 16px; line-height: 25px; color: #d5deec; }
+.t-hero .button { margin-top: 24px; background: #fff; color: var(--navy); }
 .t-hero :focus-visible { outline-color: #fff; }
 .t-hero h1, .t-hero-sub, .t-hero-lead, .t-hero .button { animation: rise .8s var(--ease) .15s backwards; }
 .t-hero-sub { animation-delay: .27s; }

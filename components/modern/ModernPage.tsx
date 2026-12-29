@@ -22,7 +22,7 @@ export default function ModernPage() {
       <main>
         <section className="t-hero">
           <HeroVideo />
-          <h1>원금<br />최대 <em><CountUp to={90} />%</em> 탕감,</h1>
+          <h1>원금 최대 <em><CountUp to={90} />%</em> 탕감,</h1>
           <p className="t-hero-sub">합법적으로 빚을 없앨 수 있습니다.</p>
           <p className="t-hero-lead">합리적이고 전문적인 회생파산 도움,<br />접수되는 즉시 추심 전화가 멈춥니다.</p>
           <a className="button press" href="#form">문의 남기기</a>
