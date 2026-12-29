@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 
 /** selector 요소가 위로 올라가 헤더(64px) 뒤로 가려지면 true */
-export function usePassed(selector: string | undefined, whole: boolean) {
+export function usePassed(selector: string, whole: boolean) {
   const [passed, setPassed] = useState(false);
   useEffect(() => {
-    const el = selector && document.querySelector(selector);
+    const el = document.querySelector(selector);
     if (!el) return;
     const watch = new IntersectionObserver(([e]) => {
       const { top, bottom } = e.boundingClientRect;

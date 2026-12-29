@@ -229,15 +229,13 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
   max-width: calc(var(--width) - 24px); width: calc(100% - 24px);
   margin: 0 auto calc(12px + env(safe-area-inset-bottom)); padding: 16px 16px 14px; border-radius: 20px;
   background: #fff; box-shadow: 0 8px 32px rgb(0 0 0 / .18); text-align: center;
-  transition: transform .36s var(--ease), visibility .36s; animation: cta-in .6s var(--ease) .5s backwards;
+  transition: transform .36s var(--ease), visibility .36s;
 }
 .bottom-cta strong { display: block; font-size: 16px; line-height: 22px; letter-spacing: -.02em; }
 .bottom-cta p { margin: 2px 0 10px; font-size: 13px; line-height: 19px; color: var(--grey600); letter-spacing: -.02em; }
 .bottom-cta .button { height: 48px; border-radius: 14px; background: #212b26; color: #fff; font-size: 16px; }
 body:has(.form input:not([type="checkbox"]):focus) .bottom-cta { transform: translateY(150%); visibility: hidden; }
-.bottom-cta[data-after="true"] { animation: none; }
 .bottom-cta[data-shown="false"] { transform: translateY(150%); visibility: hidden; }
-@keyframes cta-in { from { transform: translateY(150%); } }
 
 /* 첫 화면은 열리자마자 차례로 떠오른다 */
 .hero h1, .hero .lead, .hero .button { animation: rise .7s var(--ease) backwards; }

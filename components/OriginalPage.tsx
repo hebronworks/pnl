@@ -97,7 +97,7 @@ export default function OriginalPage() {
         <p>E-MAIL: <a href="mailto:pnl@lawfirmpnl.co.kr">pnl@lawfirmpnl.co.kr</a></p>
       </footer>
 
-      <BottomCta />
+      <BottomCta after=".hero .button" />
       <RiseOnView />
     </div>
   );
