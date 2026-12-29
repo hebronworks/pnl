@@ -6,30 +6,12 @@ import Accordion from "../Accordion";
 import BottomCta from "../BottomCta";
 import CountUp from "../CountUp";
 import HeroVideo from "../HeroVideo";
+import InquiryForm from "../InquiryForm";
 import RiseOnView from "../RiseOnView";
-import Funnel from "./Funnel";
 import ModernHeader from "./ModernHeader";
 
 const half = Math.ceil(cases.length / 2);
 const rows = [cases.slice(0, half), cases.slice(half)];
-
-function Inquiry({ id, subtitle }: { id: string; subtitle: string }) {
-  return (
-    <>
-      <p className="t-eyebrow" data-rise>{subtitle}</p>
-      <h2>문의를 남겨주시면<br />빠르게 연락드리겠습니다.</h2>
-      <div className="t-form" data-rise><Funnel id={id} /></div>
-      <div className="t-notice" data-rise>
-        <h3>유의사항</h3>
-        <ul>
-          <li>2,000만원 미만 채무액 불가</li>
-          <li>채무보다 재산이 많으면 불가</li>
-          <li>개인회생 월소득 150만원 이상부터 가능<br />(150만원 미만도 파산은 가능)</li>
-        </ul>
-      </div>
-    </>
-  );
-}
 
 /** 스타일 2: 새로운 스타일. 내용과 섹션 순서는 스타일 1과 같다. */
 export default function ModernPage() {
@@ -68,16 +50,19 @@ export default function ModernPage() {
         </section>
 
         <section className="t-section t-grey" id="form" data-form>
-          <Inquiry id="first" subtitle="법원 접수만 되어도 추심이 중단됩니다." />
+          <InquiryForm id="first" subtitle="법원 접수만 되어도 추심이 중단됩니다." />
         </section>
 
         <section className="t-section t-profile">
           <h2>회생파산 파트너<br />법무법인 피앤엘</h2>
           <div className="t-card" data-rise>
             <div className="t-photo"><Image src={photo} alt="이해원 대표 변호사" /></div>
-            <div className="t-name"><span>대표 변호사</span><h3>이해원</h3></div>
+            <div className="t-bio">
+              <span>대표 변호사</span>
+              <h3>이해원</h3>
+              <ul>{career.map((c) => <li key={c}>{c}</li>)}</ul>
+            </div>
           </div>
-          <ul className="t-career">{career.map((c) => <li key={c} data-rise>{c}</li>)}</ul>
         </section>
 
         <section className="t-section t-solution">
@@ -93,7 +78,7 @@ export default function ModernPage() {
         </section>
 
         <section className="t-section t-grey" data-form>
-          <Inquiry id="second" subtitle="신속한 대응이 필요합니다." />
+          <InquiryForm id="second" subtitle="신속한 대응이 필요합니다." />
         </section>
 
         <section className="t-section t-dark t-closing">
