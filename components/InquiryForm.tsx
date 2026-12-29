@@ -71,25 +71,23 @@ export default function InquiryForm() {
   return (
     <>
       <form className="form" onSubmit={submit}>
-        <div>
+        <div className="head">
+          <p>법원 접수만 되어도 추심이 중단됩니다.</p>
           <h2>문의를 남겨주시면<br />빠르게 연락드리겠습니다.</h2>
-          <p className="lead">신속한 대응이 중요합니다.</p>
         </div>
-        <div className="notice">
-          <h3>유의사항</h3>
-          <p>※ 2,000만원 미만 채무액 불가</p>
-          <p>※ 채무보다 재산이 많으면 불가</p>
-          <p>※ 개인회생 월소득 150만원 이상부터 가능<br />(150만원 미만도 파산은 가능)</p>
+        <div className="agree">
+          <label><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /><span className="check"><Check /></span>개인정보 처리방침에 동의합니다.</label>
+          <a href={PRIVACY_URL} target="_blank" rel="noreferrer">[자세히 보기]</a>
         </div>
         <label className="field">성함 *
-          <input required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+          <input required autoComplete="name" placeholder="성함을 입력해주세요" value={name} onChange={(e) => setName(e.target.value)} />
         </label>
         <label className="field">연락처 *
-          <input required type="tel" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} />
+          <input required type="tel" placeholder="전화번호를 입력해주세요" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} />
         </label>
         {keys.map((key) => {
           const error = key === "asset" && tooManyAssets;
-          const value = error ? "네" : picked[key] || "* 선택해주세요";
+          const value = error ? "네" : picked[key] || "선택해주세요";
           return (
             <div className="field" key={key}>{selects[key].label}
               <button type="button" className="press" data-empty={!picked[key]} data-error={error} aria-haspopup="dialog" aria-label={`${selects[key].label}, ${value}`}
@@ -100,16 +98,18 @@ export default function InquiryForm() {
             </div>
           );
         })}
-        <div className="agree">
-          <label><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /><span className="check"><Check /></span>개인정보 처리방침에 동의합니다.</label>
-          <a href={PRIVACY_URL} target="_blank" rel="noreferrer">[자세히 보기]</a>
-        </div>
         {phase === "failed" && (
           <p className="error" role="alert">지금은 온라인으로 접수할 수 없습니다. <a href={`tel:${PHONE}`}>{PHONE}</a>로 전화해 주세요.</p>
         )}
         <button type="submit" className="button press" disabled={!ready || loading} data-loading={loading} aria-label="문의 제출" aria-busy={loading}>
           {loading ? <span className="dots"><i /><i /><i /></span> : "문의 제출"}
         </button>
+        <div className="notice">
+          <h3>유의사항</h3>
+          <p>※ 2,000만원 미만 채무액 불가</p>
+          <p>※ 채무보다 재산이 많으면 불가</p>
+          <p>※ 개인회생 월소득 150만원 이상부터 가능<br />(150만원 미만도 파산은 가능)</p>
+        </div>
       </form>
 
       <dialog ref={dialog} className="sheet" aria-label={selects[sheet].label} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>

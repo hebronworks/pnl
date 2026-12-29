@@ -116,9 +116,10 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 
 /* 크기와 간격은 기존 페이지 기준 */
 .cases { gap: 36px; padding: 60px 0 67px; background: #fafafa; }
-.cases-head { container-type: inline-size; margin: 0 16px; text-align: center; }
-.cases-head p { font-size: 23px; line-height: 32px; }
-.cases-head h2 { margin-top: 7px; font-size: clamp(20px, 7.5cqi, 28.5px); line-height: 36px; font-weight: 700; white-space: nowrap; }
+.head { container-type: inline-size; text-align: center; white-space: nowrap; }
+.head p { font-size: clamp(16px, 6.5cqi, 23px); line-height: 32px; }
+.head h2 { margin-top: 7px; font-size: clamp(20px, 7.5cqi, 28.5px); line-height: 36px; font-weight: 700; }
+.cases .head { margin: 0 16px; }
 .ticker { display: flex; overflow: hidden; }
 .ticker ul { display: flex; flex: none; animation: ticker 44s linear infinite; }
 .ticker:hover ul { animation-play-state: paused; }
@@ -140,24 +141,23 @@ h2 { font-size: 26px; line-height: 35px; font-weight: 800; letter-spacing: -.02e
 
 #form { scroll-margin-top: 24px; }
 .form { display: flex; flex-direction: column; gap: 20px; }
-.notice {
-  display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 16px;
-  background: var(--accent-weak); color: var(--grey800); font-size: 15px; line-height: 22.5px;
-}
-.notice h3 { font-size: inherit; font-weight: 700; color: var(--accent-strong); }
+.form .head { margin-bottom: 12px; }
+.notice { margin-top: 12px; color: #666; font-size: 16px; line-height: 20px; text-align: center; }
+.notice h3 { font-size: inherit; font-weight: 700; color: #a11212; }
 .field { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 22.5px; font-weight: 600; color: var(--grey700); }
 .field input, .field button {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   width: 100%; height: 56px; padding: 0 16px; border: 2px solid var(--grey200); border-radius: 14px;
   background: #fff; color: var(--grey900); font-size: 17px; font-weight: 500; text-align: left;
 }
+.field input::placeholder { color: var(--grey600); font-weight: 500; opacity: 1; }
 .field input { outline: none; transition: border-color .16s; }
 .field input:focus { border-color: var(--accent); }
 .field button[data-empty="true"] { color: var(--grey600); }
 .field button[data-error="true"] { border-color: var(--red500); }
 .error { font-size: 14px; line-height: 21px; font-weight: 500; color: var(--red700); }
 
-.agree { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; line-height: 22.5px; }
+.agree { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; font-size: 15px; line-height: 22.5px; }
 .agree label { display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--grey800); cursor: pointer; }
 .agree input { position: absolute; opacity: 0; }
 .agree a { line-height: 48px; white-space: nowrap; color: var(--grey600); }

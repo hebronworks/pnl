@@ -33,7 +33,7 @@ export default function Page() {
         </section>
 
         <section className="section cases">
-          <div className="cases-head">
+          <div className="head">
             <p>의뢰인을 위한 최적의 솔루션</p>
             <h2 data-rise>수 많은 사례를 보유하고 있습니다.</h2>
           </div>
@@ -48,7 +48,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="section grey" id="form" data-hide-cta>
+        <section className="section" id="form" data-hide-cta>
           <InquiryForm />
         </section>
 
