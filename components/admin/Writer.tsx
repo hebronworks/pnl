@@ -6,6 +6,7 @@ import { type Editor, EditorContent, Mark, useEditor, useEditorState } from "@ti
 import StarterKit from "@tiptap/starter-kit";
 import { useEffect, useRef } from "react";
 import type { Node } from "@/lib/cases";
+import { Icon } from "./ui";
 import { adminImage, MAX_PHOTOS, PHOTO, shrink } from "./api";
 
 /** 강조색 글씨 */
@@ -80,7 +81,7 @@ export default function Writer({ start, onChange, onError }: Props) {
         const lost = outside.filter((i) => !i.src.startsWith("data:image/jpeg"));
         lost.forEach((i) => i.remove());
         doc.querySelectorAll("h1,h4,h5,h6").forEach((h) => { const to = doc.createElement(h.tagName === "H1" ? "h2" : "h3"); to.append(...h.childNodes); h.replaceWith(to); });
-        if (lost.length) live.current.onError("글만 붙여 넣었습니다. 사진은 '사진 넣기'로 따로 올려 주세요.");
+        if (lost.length) live.current.onError("글만 붙여 넣었어요. 사진은 '사진 넣기'로 따로 올려 주세요");
         return doc.body.innerHTML;
       },
     },
@@ -92,8 +93,8 @@ export default function Writer({ start, onChange, onError }: Props) {
   // 누를 때 글자 선택이 풀리지 않게 한다
   const keep = { type: "button" as const, onMouseDown: (e: React.MouseEvent) => e.preventDefault() };
   return (
-    <div className="a-paper">
-      <div className="a-tools" role="toolbar" aria-label="글 도구">
+    <div className="ad-paper">
+      <div className="ad-tools" role="toolbar" aria-label="글 도구">
         <select aria-label="글씨 모양" value={on?.h ?? 0} onChange={(e) => {
           const level = Number(e.target.value);
           if (level) editor?.chain().focus().setHeading({ level: level as 2 | 3 }).run();
@@ -108,9 +109,9 @@ export default function Writer({ start, onChange, onError }: Props) {
         <button {...keep} aria-pressed={on?.a} onClick={() => editor?.chain().focus().toggleMark("accent").run()}><mark>강조색</mark></button>
         <button {...keep} aria-pressed={on?.ul} onClick={() => editor?.chain().focus().toggleBulletList().run()}>• 목록</button>
         <button {...keep} aria-pressed={on?.ol} onClick={() => editor?.chain().focus().toggleOrderedList().run()}>1. 목록</button>
-        <button {...keep} disabled={!on?.undo} onClick={() => editor?.chain().focus().undo().run()}>되돌리기</button>
-        {on?.img && <button {...keep} onClick={() => editor?.chain().focus().deleteSelection().run()}>사진 삭제</button>}
-        <label className="a-file">사진 넣기<input type="file" accept="image/*" multiple onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ""; addPhotos(files); }} /></label>
+        <button {...keep} disabled={!on?.undo} onClick={() => editor?.chain().focus().undo().run()} aria-label="되돌리기"><Icon name="undo" size={20} /></button>
+        {on?.img && <button {...keep} onClick={() => editor?.chain().focus().deleteSelection().run()}>사진 빼기</button>}
+        <label className="ad-photo"><Icon name="photo" size={20} />사진 넣기<input type="file" accept="image/*" multiple onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ""; addPhotos(files); }} /></label>
       </div>
       <EditorContent editor={editor} />
     </div>
