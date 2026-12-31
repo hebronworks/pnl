@@ -1,0 +1,67 @@
+1:"$Sreact.fragment"
+2:"/hebronworks/pnl/preview-home-5/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:"/hebronworks/pnl/preview-home-5/_next/static/chunks/0rk06mu2nnvn1.js"
+c:I[41596,["$b"],"default"]
+35:"ViewportBoundary"
+36:I[97367,["$2"],"$35"]
+37:"MetadataBoundary"
+38:I[97367,["$2"],"$37"]
+39:"$Sreact.suspense"
+3a:I[27201,["$2"],"IconMark"]
+:HL["/hebronworks/pnl/preview-home-5/_next/static/chunks/0lx7qo9q3j2k4.css","style"]
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"page","children":[["$","header",null,{"className":"header policy-header","children":[["$","$Lc",null,{"className":"policy-back press","aria-label":"이전으로","children":["$","svg",null,{"aria-hidden":"true","width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"2","strokeLinecap":"round","strokeLinejoin":"round","children":["$","path",null,{"d":"M15 5l-7 7 7 7"}]}]}],["$","div",null,{"className":"logo","children":"개인정보 처리방침 | 면책약관"}]]}],["$","main",null,{"className":"policy","children":[[["$","h1","0",{"children":"개인정보 처리방안"}],["$","p","1",{"children":"당사는 회원의 개인정보보호를 매우 중요시하며, 『정보통신망이용촉진등에 관한 법률』상의 개인정보보호 규정 및 정보통신부가 제정한 『개인정보보호지침』을 준수하고 있습니다."}],["$","p","2",{"children":"당사는 아래와 같이 개인정보취급방침을 명시하여 회원이 온라인상에서 회사에 제공한 개인정보가 어떠한 용도와 방식으로 이용되고 있으며 개인정보보호를 위해 어떠한 조치를 취하는지 알려드립니다."}],["$","p","3",{"children":"당사 개인정보취급방침은 정부의 법률 및 지침의 변경과 당사의 약관 및 내부 정책에 따라 변경될 수 있으며 이를 개정하는 경우 회사는 변경사항에 대하여 즉시 홈페이지에 게시합니다."}],["$","h2","4",{"children":"수집하는 개인정보 항목"}],["$","p","5",{"children":"법무법인 피앤엘은(는) 회원가입, 상담, 서비스 신청 등을 위해 아래와 같은 개인정보를 수집하고 있습니다."}],["$","p","6",{"children":"1. 필수항목 :이름, 연락처"}],["$","p","7",{"children":"2. 자동수집항목: 서비스 이용기록, 접속 로그, 쿠키, 접속 IP 정보"}],["$","h2","8",{"children":"개인정보의 수집 및 이용목적"}],["$","p","9",{"children":"법무법인 피앤엘은(는) 수집한 개인정보를 다음의 목적을 위해 활용합니다."}],["$","p","10",{"children":"1. 서비스 이용에 따른 본인식별, 실명확인, 가입의사 확인"}],["$","p","11",{"children":"2. 고지사항 전달, 의사소통 경로 확보, 이벤트 당첨 물품 배송 시 정확한 배송지 정보 확보"}],["$","p","12",{"children":"3. 신규 서비스 등 최신정보 개인 맞춤 서비스 제공을 위한 자료"}],["$","p","13",{"children":"4. 불량회원 부정 이용 방지 및 비인가 사용 방지"}],["$","p","14",{"children":"5. 기타 원활한 양질의 서비스 제공"}],["$","h2","15",{"children":"개인정보의 보유 및 이용기간"}],["$","p","16",{"children":"원칙적으로 개인정보의 수집 또는 제공받은 목적 달성 시 지체 없이 파기합니다."}],["$","p","17",{"children":"회원으로서 법무법인 피앤엘이(가) 제공하는 서비스 이용기간 동안 회원님의 개인정보는 ‘법률사무소 윤’에서 계속 보유하게 되나 원칙적으로 개인정보의 수집 또는 제공받은 목적 달성 시 지체 없이 파기합니다."}],["$","p","18",{"children":"이용약관 및 미풍양속을 해치는 등 서비스에 물의를 일으키는 경우, 불량사용자에 대해서는 이용자의 의사에 관계없이 강제탈퇴됩니다."}],["$","h2","19",{"children":"개인정보의 파기절차 및 방법"}],["$","p","20",{"children":"법무법인 피앤엘은(는) 원칙적으로 개인정보 수집 및 이용목적이 달성된 후에는 해당 정보를 지체없이 파기합니다. 파기절차 및 방법은 다음과 같습니다."}],["$","h3","21",{"children":"파기절차"}],["$","p","22",{"children":"회원님이 회원가입 등을 위해 입력하신 정보는 목적이 달성된 후 별도의 DB로 옮겨져(종이의 경우 별도의 서류함) 내부 방침 및 기타 관련 법령에 의한 정보보호 사유에 따라(보유 및 이용기간 참조) 일정 기간 저장된 후 파기되어집니다."}],["$","p","23",{"children":"별도 DB로 옮겨진 개인정보는 법률에 의한 경우가 아니고서는 보유되어지는 이외의 다른 목적으로 이용되지 않습니다."}],["$","h3","24",{"children":"파기방법"}],["$","p","25",{"children":"– 전자적 파일형태로 저장된 개인정보는 기록을 재생할 수 없는 기술적 방법을 사용하여 삭제합니다."}],"$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30"],"$L31"]}]]}],["$L32"],"$L33"]}],"p":"$@34","v":null,"s":"$6"}}]]
+7:[["children",{"s":"privacy","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/hebronworks/pnl/preview-home-5/_next/static/chunks/0lx7qo9q3j2k4.css","precedence":"next"}]],["$","html",null,{"lang":"ko","data-scroll-behavior":"smooth","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L36",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$L38",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$39",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"개인정보 처리방침·면책약관 | 법무법인 피앤엘"}],["$","meta","1",{"name":"description","content":"합리적이고 전문적인 회생파산 도움, 법무법인 피앤엘"}],["$","meta","2",{"name":"format-detection","content":"telephone=no"}],["$","meta","3",{"property":"og:title","content":"회생·파산 변호사 이해원 | 법무법인 피앤엘"}],["$","meta","4",{"property":"og:description","content":"합리적이고 전문적인 회생파산 도움, 법무법인 피앤엘"}],["$","meta","5",{"property":"og:site_name","content":"법무법인 피앤엘"}],["$","meta","6",{"property":"og:locale","content":"ko_KR"}],["$","meta","7",{"property":"og:image","content":"https://raw.githack.com/hebronworks/pnl/preview-home-5/opengraph-image.jpg?opengraph-image.2ormh07qr0y2q.jpg"}],["$","meta","8",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"회생·파산 변호사 이해원, 법무법인 피앤엘"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"회생·파산 변호사 이해원 | 법무법인 피앤엘"}],["$","meta","15",{"name":"twitter:description","content":"합리적이고 전문적인 회생파산 도움, 법무법인 피앤엘"}],["$","meta","16",{"name":"twitter:image","content":"https://raw.githack.com/hebronworks/pnl/preview-home-5/opengraph-image.jpg?opengraph-image.2ormh07qr0y2q.jpg"}],["$","meta","17",{"name":"twitter:image:alt","content":"회생·파산 변호사 이해원, 법무법인 피앤엘"}],["$","meta","18",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","19",{"name":"twitter:image:width","content":"1200"}],["$","meta","20",{"name":"twitter:image:height","content":"630"}],["$","link","21",{"rel":"icon","href":"/hebronworks/pnl/preview-home-5/favicon.ico?favicon.3tj2nk0bkzkrt.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","22",{"rel":"icon","href":"/hebronworks/pnl/preview-home-5/icon.png?icon.43huhf5sj39sy.png","sizes":"512x512","type":"image/png"}],["$","link","23",{"rel":"apple-touch-icon","href":"/hebronworks/pnl/preview-home-5/apple-icon.png?apple-icon.1bmrewz7sglgu.png","sizes":"180x180","type":"image/png"}],["$","$L3a","24",{}]]}]}],null]}],null]}],"p":"$@3b","v":null,"s":"$6"}},"u":"$@3c","b":"4qCvpXKwrwWzsArHnjiCC"}
+3d:I[97367,["$2"],"OutletBoundary"]
+d:["$","h2","26",{"children":"개인정보"}]
+e:["$","p","27",{"children":"법무법인 피앤엘은(는) 이용자의 개인정보를 원칙적으로 외부에 제공하지 않습니다. 다만, 아래의 경우에는 예외로 합니다."}]
+f:["$","p","28",{"children":"– 이용자들이 사전에 동의한 경우"}]
+10:["$","p","29",{"children":"– 법령의 규정에 의거하거나, 수사 목적으로 법령에 정해진 절차와 방법에 따라 수사기관의 요구가 있는 경우"}]
+11:["$","h2","30",{"children":"수집한 개인정보의 위탁"}]
+12:["$","p","31",{"children":"법무법인 피앤엘은(는) 고객님의 동의없이 고객님의 정보를 외부 업체에 위탁하지 않습니다."}]
+13:["$","p","32",{"children":"향후 그러한 필요가 생길 경우, 위탁 대상자와 위탁 업무 내용에 대해 고객님에게 통지하고 필요한 경우 사전 동의를 받도록 하겠습니다."}]
+14:["$","h2","33",{"children":"이용자 및 법정대리인의 권리와 그 행사방법"}]
+15:["$","p","34",{"children":"이용자 및 법정 대리인은 언제든지 등록되어 있는 자신 혹은 당해 만 14세 미만 아동의 개인정보를 조회하거나 수정할 수 있으며 가입해지를 요청할 수도 있습니다."}]
+16:["$","p","35",{"children":"이용자 혹은 만 14세 미만 아동의 개인정보 조회를 위해서는 ‘정보수정’ 을, 가입해지(동의철회)를 위해서는 “회원탈퇴”를 클릭하여 본인 확인 절차를 거치신 후 직접 열람, 정정 또는 탈퇴가 가능합니다."}]
+17:["$","p","36",{"children":"혹은 개인정보관리책임자에게 서면, 전화 또는 이메일로 연락하시면 지체없이 조치하겠습니다."}]
+18:["$","p","37",{"children":"귀하가 개인정보의 오류에 대한 정정을 요청하신 경우에는 정정을 완료하기 전까지 개인정보를 이용 또는 제공하지 않습니다."}]
+19:["$","p","38",{"children":"또한 잘못된 개인정보를 제3자에게 이미 제공한 경우에는 정정 처리결과를 제3자에게 지체없이 통지하여 정정이 이루어지도록 하겠습니다."}]
+1a:["$","p","39",{"children":"법률사무소 윤은(는) 이용자 혹은 법정 대리인의 요청에 의해 해지 또는 삭제된 개인정보는 법률사무소 윤이(가) 수집하는 개인정보의 보유 및 이용기간”에 명시된 바에 따라 처리하고 그 외의 용도로 열람 또는 이용할 수 없도록 처리하고 있습니다."}]
+1b:["$","h2","40",{"children":"개인정보 자동수집 장치의 설치, 운영 및 그 거부에 관한 사항"}]
+1c:["$","p","41",{"children":"법무법인 피앤엘은(는) 귀하의 정보를 수시로 저장하고 찾아내는 ‘쿠키(cookie)’ 등을 운용합니다."}]
+1d:["$","p","42",{"children":"쿠키란 법률사무소 윤의 웹사이트를 운영하는데 이용되는 서버가 귀하의 브라우저에 보내는 아주 작은 텍스트 파일로서 귀하의 컴퓨터 하드디스크에 저장됩니다."}]
+1e:["$","p","43",{"children":"법률사무소 윤은(는) 다음과 같은 목적을 위해 쿠키를 사용합니다."}]
+1f:["$","h3","44",{"children":"쿠키 등 사용 목적"}]
+20:["$","p","45",{"children":"– 회원과 비회원의 접속 빈도나 방문 시간 등을 분석, 이용자의 취향과 관심분야를 파악 및 자취 추적, 각종 이벤트 참여 정도 및 방문 회수 파악 등을 통한 타겟 마케팅 및 개인 맞춤 서비스 제공"}]
+21:["$","h3","46",{"children":"쿠키 설정 거부 방법"}]
+22:["$","p","47",{"children":"설정방법 예(인터넷 익스플로어의 경우) : 웹 브라우저 상단의 도구 > 인터넷 옵션 > 개인정보"}]
+23:["$","p","48",{"children":"단, 귀하께서 쿠키 설치를 거부하였을 경우 서비스 제공에 어려움이 있을 수 있습니다."}]
+24:["$","h2","49",{"children":"개인정보 관리 책임자"}]
+25:["$","p","50",{"children":"법무법인 피앤엘은(는) 고객의 개인정보를 보호하고 개인정보와 관련한 불만을 처리하기 위하여 아래와 같이 관련 부서 및 개인정보관리책임자를 지정하고 있습니다."}]
+26:["$","h3","51",{"children":"개인정보관리책임자"}]
+27:["$","p","52",{"children":"전화번호 :\n010-4682-0121"}]
+28:["$","p","53",{"children":"기타 개인정보침해에 대한 신고나 상담이 필요하신 경우에는 아래 기관에 문의하시기 바랍니다."}]
+29:["$","p","54",{"children":"1.개인분쟁조정위원회 (www.1336.or.kr/1336)"}]
+2a:["$","p","55",{"children":"2.정보보호마크인증위원회 (www.eprivacy.or.kr/02-580-0533~4)"}]
+2b:["$","p","56",{"children":"3.대검찰청 인터넷범죄수사센터 (http://icic.sppo.go.kr/02-3480-3600)"}]
+2c:["$","p","57",{"children":"4.경찰청 사이버테러대응센터 (www.ctrc.go.kr/02-392-0330)"}]
+2d:["$","p","58",{"children":"이 개인정보취급방침은 2024년 12월 19일부터 적용됩니다.\n개인정보취급방침 변경공고일자 : 2024년 12월 19일\n개인정보취급방침 시행일자 : 2024년 12월 19일"}]
+2e:["$","h2","59",{"children":"면책공고"}]
+2f:["$","p","60",{"children":"본 웹사이트는 온라인 접속 고객들에게 법률사무소 윤 소개 및 일반적인 정보 제공을 위해 제작된 것으로서 구체적 사안에 대한 법률자문을 위한 것이 아닙니다."}]
+30:["$","p","61",{"children":"웹사이트에 나타난 정보만을 신뢰하여 문제가 발생하더라도 직·간접적인 손해 모두에 대하여 본 법인은 어떠한 법적 책임도 지지 않습니다. 구체적인 사안 및 사건에 대한 대응을 하시기에 앞서서는 반드시 저희 법인에 법률적 자문을 구하시기 바랍니다."}]
+31:["$","$Lc",null,{"className":"button press","children":"이전으로 돌아가기"}]
+32:["$","script","script-0",{"src":"/hebronworks/pnl/preview-home-5/_next/static/chunks/0rk06mu2nnvn1.js","async":true}]
+33:["$","$L3d",null,{"children":["$","$39",null,{"name":"Next.MetadataOutlet","children":"$@3e"}]}]
+6:300
+3e:null
+3c:true
+6:C
+8:"$undefined"
+5:"$undefined"
+3b:"$undefined"
+34:"$undefined"
