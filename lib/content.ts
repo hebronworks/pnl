@@ -1,6 +1,8 @@
 export type QA = { q: string; a: string };
 
 export const PHONE = "02-521-5788";
+export const EMAIL = "pnl@lawfirmpnl.co.kr";
+export const ADDRESS = "서울 서초구 반포대로26길 15 리우빌딩 3층";
 
 export const situations: QA[] = [
   { q: "곧 빚을 연체할 것 같아요.", a: "연체가 시작되기 전이 가장 좋은 대응 시점입니다. 미리 신청을 준비하면 신용도 하락과 연체이자를 최소화할 수 있습니다." },
