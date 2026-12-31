@@ -6,7 +6,8 @@
    - Resource owner: `hebronworks`
    - Repository access: Only select repositories > `pnl`
    - Permissions > Repository permissions > **Contents: Read and write** (다른 권한은 주지 않습니다)
-   - 만료일을 달력에 적어 두세요. 만료되면 저장이 안 되고, 새 토큰으로 바꾸면 다시 됩니다.
+   - 만료되면 관리자에서 사례를 불러오고 저장하는 것이 멈춥니다(홈페이지와 문의 폼은 그대로). 지금 토큰은 2026-12-31에 만들었고, 1년이면 2027년 12월 말에 만료됩니다.
+   - 갱신: GitHub Settings > Developer settings > Fine-grained tokens에서 토큰을 열어 Regenerate token > 새 값을 스크립트 속성 `GITHUB_TOKEN`에 덮어쓰기. 이전 값은 바로 끊기니 이어서 하고, `연결확인`을 실행해 봅니다. 다시 배포할 필요는 없습니다.
 2. **스크립트 만들기**: https://script.google.com > 새 프로젝트 > `Code.gs` 내용을 통째로 붙여 넣기. 문의 접수 스크립트에 섞지 말고 새 프로젝트로 만드세요.
 3. **비밀 값 넣기**: 프로젝트 설정 > 스크립트 속성에 세 줄을 추가합니다. 토큰은 코드나 채팅에 적지 마세요.
    - `GITHUB_TOKEN`: 1번에서 만든 토큰
