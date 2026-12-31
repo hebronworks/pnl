@@ -35,10 +35,12 @@ npm run preview  # 빌드 결과 확인
 
 문의는 Google Apps Script 웹 앱을 거쳐 시트에 쌓입니다. 주소는 `components/useInquiry.ts`의 `ENDPOINT`이고, `NEXT_PUBLIC_INQUIRY_ENDPOINT`를 넣고 빌드하면 그 주소를 대신 씁니다.
 
+시트에 저장된 것이 확인되면 `/submit`으로 이동합니다. 봇 확인은 Cloudflare Turnstile(Invisible)이고 코드는 `lib/turnstile.ts`입니다. 비밀 키는 앱스 스크립트의 스크립트 속성 `TURNSTILE_SECRET`에만 넣습니다.
+
 보내는 값(JSON, `text/plain`):
 
 ```json
-{ "name": "", "phone": "", "agree": true, "asset": "", "debt": "", "income": "", "ip": "", "page": "", "gclid": "" }
+{ "name": "", "phone": "", "agree": true, "asset": "", "debt": "", "income": "", "ip": "", "page": "", "gclid": "", "style": "", "token": "", "botError": "" }
 ```
 
 - `asset`, `debt`, `income`은 `lib/content.ts`의 선택지 문구 그대로이고, 고르지 않으면 빈 값입니다.
