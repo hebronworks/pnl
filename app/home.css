@@ -87,14 +87,14 @@
 
 /* 변호사 */
 .h-lawyers { display: grid; gap: 16px; margin-top: 40px; }
-.h-lawyer { position: relative; aspect-ratio: 5 / 7; overflow: hidden; border-radius: 12px; background: linear-gradient(#fff, #dfe3ea); }
+.h-lawyer { position: relative; aspect-ratio: 5 / 7; overflow: hidden; border-radius: 12px; background: linear-gradient(#d3dceb, #a9b8d2); }
 .h-lawyer img { position: absolute; max-width: none; height: auto; }
 .h-lee img { top: 14.500%; left: -21%; width: 123%; }
 .h-kang img { bottom: 0; left: 3%; width: 94%; }
 .h-lawyer::after { content: ""; position: absolute; inset: 58% 0 0; background: linear-gradient(rgb(11 13 18 / 0), rgb(11 13 18 / .86) 62%, rgb(11 13 18 / .94)); }
 .h-name { position: absolute; z-index: 1; inset: 24px 24px auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .h-name h3 { font-size: clamp(28px, 2.6vw, 34px); line-height: 1.25; font-weight: 700; letter-spacing: -.03em; }
-.h-name p { font-size: 16px; font-weight: 500; color: #4a505c; }
+.h-name p { font-size: 16px; font-weight: 500; color: #333b4a; }
 .h-lawyer ul { position: absolute; z-index: 1; inset: auto 24px 24px; color: #fff; font-size: clamp(15px, 1.35vw, 17px); line-height: 1.65; font-weight: 500; letter-spacing: -.02em; }
 
 /* 솔루션 */
