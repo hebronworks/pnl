@@ -7,8 +7,8 @@
  * 스크립트 속성(프로젝트 설정)에 넣을 값
  *   GITHUB_TOKEN   : hebronworks/pnl 저장소만, Contents 읽기·쓰기 권한만 준 토큰
  *   MASTER       : 마스터 계정 아이디 (사례 관리 + 계정 관리)
- *   SUB          : 부계정 아이디 (사례 관리만)
- * 넣은 뒤 편집기에서 처음계정만들기 를 실행하면 임시 비밀번호가 실행 로그에 나온다.
+ * 넣은 뒤 편집기에서 처음계정만들기 를 실행하면 마스터의 임시 비밀번호가 실행 로그에 나온다.
+ * 부계정은 마스터가 홈페이지 /admin 의 계정 관리에서 만든다.
  * 임시 비밀번호로 처음 로그인한 사람은 비밀번호를 바꿔야 다음으로 넘어간다.
  *
  * 문의 접수 스크립트와는 별개의 프로젝트로 만든다. 설치 방법은 admin-script/README.md
@@ -387,14 +387,12 @@ function change(edit) {
 
 // ── 편집기에서 직접 실행하는 함수 ──
 
-/** 마스터와 부계정을 만들고 임시 비밀번호를 로그에 보여 준다. 이미 있는 계정은 건드리지 않는다 */
+/** 마스터 계정을 만들고 임시 비밀번호를 로그에 보여 준다. 이미 있으면 건드리지 않는다 */
 function 처음계정만들기() {
-  ['MASTER', 'SUB'].forEach(function (name) {
-    var id = cleanId(prop(name));
-    if (!id) throw new Error(name + ': 아이디는 영어 소문자와 숫자 2~30자로 정해 주세요.');
-    if (userIds().indexOf(id) >= 0) return console.log(id + ' 은(는) 이미 있습니다.');
-    console.log((name === 'MASTER' ? '마스터' : '부계정') + '  아이디: ' + id + '  임시 비밀번호: ' + giveTemp(id));
-  });
+  var id = cleanId(prop('MASTER'));
+  if (!id) throw new Error('MASTER: 아이디는 영어 소문자와 숫자 2~30자로 정해 주세요.');
+  if (userIds().indexOf(id) >= 0) return console.log(id + ' 은(는) 이미 있습니다.');
+  console.log('마스터  아이디: ' + id + '  임시 비밀번호: ' + giveTemp(id));
 }
 
 /** 마스터가 비밀번호를 잊었을 때 임시 비밀번호를 다시 만든다 */
