@@ -8,7 +8,7 @@ import ExpertBadge from "@/components/ExpertBadge";
 import HeroVideo from "@/components/HeroVideo";
 import InquiryForm from "@/components/InquiryForm";
 import RiseOnView from "@/components/RiseOnView";
-import { career, cases, faqs, PHONE, situations, solutions } from "@/lib/content";
+import { ADDRESS, career, cases, faqs, PHONE, situations, solutions } from "@/lib/content";
 
 /** 스타일 1: 기존 페이지 모양 */
 export default function OriginalPage() {
@@ -89,7 +89,7 @@ export default function OriginalPage() {
 
       <footer className="footer">
         <strong>법무법인 피앤엘</strong>
-        <p>대표변호사 이해원 | 서울 서초구 반포대로26길 15 3층(리우빌딩) | 광고책임변호사 이재윤 | 사업자등록번호 651-86-03279</p>
+        <p>대표변호사 이해원 | {ADDRESS} | 광고책임변호사 이재윤 | 사업자등록번호 651-86-03279</p>
         <p><Link className="footer-link" href="/privacy">개인정보 처리방침 | 면책약관</Link></p>
         <p>© 2024. P&amp;L LAW. All rights reserved.</p>
         <strong>피앤엘 문의방법</strong>

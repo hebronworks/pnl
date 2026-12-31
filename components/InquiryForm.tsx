@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PHONE, selects } from "@/lib/content";
+import { prepareTurnstile } from "@/lib/turnstile";
 import { Check, Chevron } from "./icons";
-import { type Key, keys, useInquiry } from "./useInquiry";
+import { type Key, keys, useInquiry, validPhone } from "./useInquiry";
 
 export default function InquiryForm({ id, subtitle }: { id: string; subtitle: string }) {
   const { name, setName, phone, setPhone, picked, pick, agree, setAgree, trap, phase, tooManyAssets, loading, ready, submit } = useInquiry(id);
@@ -18,7 +19,7 @@ export default function InquiryForm({ id, subtitle }: { id: string; subtitle: st
   const missing = {
     agree: !agree && "개인정보 처리방침에 동의해주세요",
     name: !name.trim() && "성함을 입력해주세요",
-    phone: phone.replace(/\D/g, "").length < 9 && "연락처를 끝까지 입력해주세요",
+    phone: !validPhone(phone) && (phone.replace(/\D/g, "").length < 9 ? "연락처를 끝까지 입력해주세요" : "연락처를 확인해주세요"),
   };
   function onSubmit(e: React.FormEvent) {
     if (ready) return submit(e);
@@ -44,7 +45,7 @@ export default function InquiryForm({ id, subtitle }: { id: string; subtitle: st
 
   return (
     <>
-      <form className="form" ref={form} onSubmit={onSubmit} noValidate>
+      <form className="form" ref={form} onFocus={prepareTurnstile} onSubmit={onSubmit} noValidate>
         <div className="head">
           <p>{subtitle}</p>
           <h2>문의를 남겨주시면<br />빠르게 연락드리겠습니다.</h2>
