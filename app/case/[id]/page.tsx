@@ -25,11 +25,11 @@ const find = async ({ params }: Props): Promise<Case | undefined> => {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const c = await find(props);
   if (!c) return {};
-  const title = `${c.title} | 법무법인 피앤엘`;
+  const title = `${c.title} | 법무법인 피앤엘 회생파산센터`;
   const description = plainText(c.body.filter((n) => n.type !== "heading")).slice(0, 120) || `${c.type} ${c.result} - 법무법인 피앤엘 회생파산센터`;
   return {
     title, description,
-    openGraph: { title, description, images: [c.thumb ? caseImage(c.thumb) : `${BASE}/opengraph-image.jpg`] },
+    openGraph: { title, description, images: [c.thumb ? caseImage(c.thumb) : `${BASE}/og-home.jpg`] },
     // 본문을 채우기 전의 빈 페이지는 검색에 올리지 않는다
     ...(!c.body.length && { robots: { index: false, follow: true } }),
   };

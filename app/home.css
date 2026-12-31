@@ -18,8 +18,8 @@
 .h-header[data-overlay="true"] { margin-bottom: -64px; }
 .h-header[data-clear="true"] { background: transparent; border-color: transparent; color: #fff; }
 .h-header .h-wrap { display: flex; align-items: center; height: 100%; white-space: nowrap; }
-.h-logo { font-size: 18px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
-.h-logo span { display: none; margin-left: 6px; font-weight: 500; opacity: .72; }
+.h-logo { font-size: 18px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.h-logo span { display: block; font-size: 13px; font-weight: 500; opacity: .8; }
 .h-tel { display: none; font-size: 17px; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
 .h-ask { display: flex; align-items: center; height: 40px; margin-left: auto; padding: 0 16px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; }
 .h-burger { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: 44px; height: 44px; margin: 0 -10px 0 6px; padding: 0 10px; }
@@ -62,6 +62,11 @@
 .h-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .h-head a { flex: none; padding: 10px 0; font-size: 16px; font-weight: 600; text-decoration: none; }
 .h-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; margin-top: 40px; }
+/* 홈: 옆으로 흐르는 줄. 화면 끝까지 쓰고, 첫 카드는 본문 왼쪽 선에 맞춘다 */
+.h-flow { position: relative; display: flex; margin-top: 32px; padding-block: 16px 4px; padding-left: max(var(--h-side, 20px), calc((100% - 1200px) / 2 + var(--h-side, 20px))); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.h-flow::-webkit-scrollbar { display: none; }
+.h-flow ul { display: flex; flex: none; gap: 14px; padding-right: 14px; }
+.h-flow li { flex: none; width: clamp(232px, 21vw, 288px); }
 .h-case { display: block; text-decoration: none; }
 .h-case .h-thumb { transition: transform .32s var(--ease); }
 .h-case h3 { margin-top: 16px; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.42; font-weight: 700; letter-spacing: -.03em; }
@@ -223,6 +228,7 @@
 }
 @media (min-width: 960px) {
   .h-wrap { padding: 0 32px; }
+  .h-flow { --h-side: 32px; }
   .h-header, .h-header .h-wrap { height: 72px; }
   .h-header[data-overlay="true"] { margin-bottom: -72px; }
   .site section[id], .site [data-form] { scroll-margin-top: 72px; }
@@ -245,4 +251,4 @@
   .site .form > .head { grid-column: 1; grid-row: 1 / span 4; }
   .site .form > .notice { grid-column: 1; grid-row: 5 / span 4; align-self: end; }
 }
-@media (min-width: 1160px) { .h-logo span { display: inline; } }
+@media (min-width: 1160px) { .h-logo span { display: inline; margin-left: 6px; font-size: inherit; opacity: .72; } }

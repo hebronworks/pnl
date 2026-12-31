@@ -8,7 +8,11 @@ import RiseOnView from "@/components/RiseOnView";
 import StickyCta from "@/components/home/StickyCta";
 import { cases } from "@/lib/cases";
 
-export const metadata: Metadata = { title: "회생·파산 성공사례 | 법무법인 피앤엘", description: "법무법인 피앤엘 회생파산센터의 개인회생·파산 성공사례" };
+const title = "회생·파산 성공사례 | 법무법인 피앤엘 회생파산센터";
+const description = "법무법인 피앤엘 회생파산센터의 개인회생·파산 성공사례";
+const images = [`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/og-home.jpg`];
+
+export const metadata: Metadata = { title, description, openGraph: { title, description, images }, twitter: { card: "summary_large_image", title, description, images } };
 
 export default function Page() {
   return (
