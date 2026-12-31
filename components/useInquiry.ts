@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { selects } from "@/lib/content";
 import { BASE, HOME_STYLE } from "@/lib/style";
 import { clearScroll, saveScroll } from "@/lib/submitScroll";
+import { renewToken, takeToken, tokenProblem } from "@/lib/turnstile";
 
 export type Key = keyof typeof selects;
 export const keys = Object.keys(selects) as Key[];
@@ -37,6 +38,16 @@ function formatPhone(input: string) {
   }
   if (d.length <= 3) return d;
   return d.length <= 7 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, -4)}-${d.slice(-4)}`;
+}
+
+/** 접속 IP (스팸 확인용). 못 가져와도 접수는 진행한다 */
+async function getIp(): Promise<string> {
+  try {
+    const res = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(3000) });
+    return (await res.json()).ip || "";
+  } catch {
+    return "";
+  }
 }
 
 /**
@@ -101,17 +112,14 @@ export function useInquiry(id: string) {
     if (Date.now() - startedAt.current < MIN_FILL_MS) return setPhase("fast");
     if (!ENDPOINT) return setPhase("failed");
     setPhase("loading");
-    let ip = "";
-    try {
-      const r = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(3000) });
-      ip = (await r.json()).ip || "";
-    } catch {}
+    const [ip, token] = await Promise.all([getIp(), takeToken()]);
     const params = new URLSearchParams(window.location.search);
     const page = params.get("utm_source") || document.referrer || "알 수 없음";
     const gclid = params.get("gclid") || "";
     try {
       const style = location.pathname.match(/hsps(\d)/)?.[1] ?? HOME_STYLE;
-      const saved = await send(JSON.stringify({ name: name.trim(), phone, ...picked, agree, ip, page, gclid, style }));
+      const saved = await send(JSON.stringify({ name: name.trim(), phone, ...picked, agree, ip, page, gclid, style, token, botError: token ? "" : tokenProblem() }));
+      renewToken();
       if (!saved) return setPhase("failed");
       setName("");
       setPhone("");
@@ -120,6 +128,7 @@ export function useInquiry(id: string) {
       saveScroll();
       location.assign(`${BASE}/submit`);
     } catch {
+      renewToken();
       setPhase("failed");
     }
   }

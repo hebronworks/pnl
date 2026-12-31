@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PHONE, selects } from "@/lib/content";
+import { prepareTurnstile } from "@/lib/turnstile";
 import { Check, Chevron } from "./icons";
 import { type Key, keys, useInquiry, validPhone } from "./useInquiry";
 
@@ -44,7 +45,7 @@ export default function InquiryForm({ id, subtitle }: { id: string; subtitle: st
 
   return (
     <>
-      <form className="form" ref={form} onSubmit={onSubmit} noValidate>
+      <form className="form" ref={form} onFocus={prepareTurnstile} onSubmit={onSubmit} noValidate>
         <div className="head">
           <p>{subtitle}</p>
           <h2>문의를 남겨주시면<br />빠르게 연락드리겠습니다.</h2>
