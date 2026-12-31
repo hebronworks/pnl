@@ -35,7 +35,8 @@ npm run preview  # 빌드 결과 확인
 
 - 사례 원본은 `content/cases.json`, 사진은 `public/cases/`입니다. `/admin`에서 저장하면 이 파일이 바뀌고 자동으로 다시 배포됩니다.
 - 첫 화면 영상은 `public/home-hero.mp4`, 첫 장면 사진은 `assets/home-hero-poster.jpg`입니다. 같은 이름으로 바꿔 넣으면 됩니다(가로 1440px 이상, 5MB 안쪽 권장).
-- 변호사 약력, 주소, 지도는 `lib/firm.ts`에 있습니다.
+- 변호사 약력, 주소, 지도 핀 위치는 `lib/firm.ts`에 있습니다.
+- 지도는 네이버 지도이고, 키는 `components/home/OfficeMap.tsx`에 있습니다. 네이버 클라우드 콘솔의 Web 서비스 URL에 등록한 주소에서만 나오며, 아니면 구글 지도가 대신 나옵니다.
 
 ## 스타일 비교
 

@@ -8,6 +8,9 @@ export const EMAIL = "pnl@lawfirmpnl.co.kr";
 export const ADDRESS = "서울 서초구 반포대로26길 15";
 export const ADDRESS_DETAIL = "3층(리우빌딩)";
 
+/** 지도 핀 위치 */
+export const OFFICE = { lat: 37.490412, lng: 127.010047 };
+
 type Lawyer = { key: string; name: string; role: string; photo: StaticImageData; career: string[]; expert?: boolean };
 
 export const lawyers: Lawyer[] = [

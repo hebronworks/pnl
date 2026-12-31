@@ -13,6 +13,7 @@ import RiseOnView from "../RiseOnView";
 import CaseGrid from "./CaseGrid";
 import HomeFooter from "./HomeFooter";
 import HomeHeader from "./HomeHeader";
+import OfficeMap from "./OfficeMap";
 import RememberPage from "./RememberPage";
 import StickyCta from "./StickyCta";
 
@@ -119,9 +120,7 @@ export default function HomePage() {
           <div className="h-wrap">
             <h2>오시는 길</h2>
             <div className="h-location">
-              <div className="h-map">
-                <iframe src={maps.embed} title="법무법인 피앤엘 위치 지도" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              </div>
+              <OfficeMap />
               <div>
                 <p className="h-address">{ADDRESS}<br />{ADDRESS_DETAIL}</p>
                 <dl>
