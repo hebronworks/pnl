@@ -17,7 +17,7 @@ type Phase = "idle" | "loading" | "sent" | "failed" | "fast";
 /** 폼이 뜬 뒤 이보다 빨리 제출하면 봇으로 보고 보내지 않는다 */
 const MIN_FILL_MS = 2000;
 
-const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || "https://script.google.com/macros/s/AKfycbxQl19Dwfx-9tk1sNHM2rgmXC9zjtWzY04qN81wBPIYRKZEDRiftL3zQKeh_ap1yypS/exec";
+const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || "https://script.google.com/macros/s/AKfycbw9empd02maUi3hUq2baTOqbMDiYX5lPfB65pmgXpp8PVwj03_Jr8pOe0sIaoWpL0LxcA/exec?site=pnl";
 
 // 처리방침을 보고 돌아오거나 스타일을 바꿔도 적은 내용이 남도록 메모리에만 둔다. 새로고침하거나 창을 닫으면 사라진다.
 type Draft = { name: string; phone: string; picked: Record<Key, string>; agree: boolean };
