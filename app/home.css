@@ -30,7 +30,16 @@
 
 /* 첫 화면: 도심 위를 앞으로 나아가는 영상 */
 .h-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 100svh; min-height: 560px; max-height: 1000px; padding-bottom: clamp(56px, 11vh, 128px); overflow: hidden; background: #0d1424; color: #fff; }
-.h-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(8 12 22 / .5), rgb(8 12 22 / .1) 30%, rgb(8 12 22 / .84)), linear-gradient(90deg, rgb(8 12 22 / .56), rgb(8 12 22 / 0) 70%); }
+/* 낮 영상 위에서도 흰 글자가 읽히도록 덮는 막: 전체를 고르게, 글자가 있는 왼쪽과 아래를 더 어둡게 */
+.h-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(rgb(8 14 28 / .5), rgb(8 14 28 / 0) 22%),
+    linear-gradient(rgb(8 14 28 / 0) 24%, rgb(8 14 28 / .62) 100%),
+    linear-gradient(90deg, rgb(8 14 28 / .5), rgb(8 14 28 / 0) 78%),
+    rgb(8 14 28 / .28);
+}
+.h-hero .hero-video { filter: saturate(.82); }
 .h-hero h1 { font-size: clamp(33px, 5vw, 66px); line-height: 1.26; font-weight: 700; letter-spacing: -.04em; }
 .h-hero em { font-style: normal; font-variant-numeric: tabular-nums; }
 .h-lead { margin-top: 20px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; color: #e2e6ee; }
@@ -158,6 +167,14 @@
   .h-case:hover .h-more i { transform: translateX(4px); }
 }
 @media (max-width: 767px) { .h-lee .h-name, .h-kang .h-name { inset: 20px 20px auto; } }
+@media (max-width: 639px) {
+  .h-hero::before {
+    background:
+      linear-gradient(rgb(8 14 28 / .5), rgb(8 14 28 / 0) 20%),
+      linear-gradient(rgb(8 14 28 / 0) 22%, rgb(8 14 28 / .56) 52%, rgb(8 14 28 / .7)),
+      rgb(8 14 28 / .28);
+  }
+}
 @media (min-width: 640px) {
   .h-m { display: none; }
   .h-lawyers { grid-template-columns: 1fr 1fr; }

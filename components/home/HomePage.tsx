@@ -26,7 +26,7 @@ export default function HomePage() {
       <HomeHeader overlay />
       <main>
         <section className="h-hero">
-          <HeroVideo src="/home-hero.mp4" poster={poster.src} />
+          <HeroVideo src="/home-city.mp4" poster={poster.src} />
           <div className="h-wrap">
             <p className="h-eyebrow">법무법인 피앤엘 회생파산센터</p>
             <h1>원금 최대 <em><CountUp to={90} />%</em> 탕감,<br />합법적으로 빚을<br className="h-m" /> 없앨 수 있습니다.</h1>
