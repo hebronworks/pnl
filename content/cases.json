@@ -1,0 +1,90 @@
+[
+  {
+    "id": 8,
+    "type": "투자실패 채무",
+    "result": "탕감률 85%",
+    "title": "투자실패 채무 85% 탕감 사례",
+    "date": "",
+    "thumb": "",
+    "body": [],
+    "show": "home",
+    "lawyers": []
+  },
+  {
+    "id": 7,
+    "type": "아르바이트 재직자",
+    "result": "탕감 성공",
+    "title": "아르바이트 재직자 탕감 성공 사례",
+    "date": "",
+    "thumb": "",
+    "body": [],
+    "show": "home",
+    "lawyers": []
+  },
+  {
+    "id": 6,
+    "type": "사업자금 채무",
+    "result": "탕감률 90%",
+    "title": "사업자금 채무 90% 탕감 사례",
+    "date": "",
+    "thumb": "",
+    "body": [],
+    "show": "home",
+    "lawyers": []
+  },
+  {
+    "id": 5,
+    "type": "3번째 채무조정",
+    "result": "탕감 성공",
+    "title": "3번째 채무조정 탕감 성공 사례",
+    "date": "",
+    "thumb": "",
+    "body": [],
+    "show": "home",
+    "lawyers": []
+  },
+  {
+    "id": 4,
+    "type": "생활자금 채무",
+    "result": "탕감률 87%",
+    "title": "생활자금 채무 87% 탕감 사례",
+    "date": "",
+    "thumb": "",
+    "body": [],
+    "show": "home",
+    "lawyers": []
+  },
+  {
+    "id": 3,
+    "type": "소득 불분명자",
+    "result": "탕감 성공",
+    "title": "소득 불분명자 탕감 성공 사례",
+    "date": "",
+    "thumb": "",
+    "body": [],
+    "show": "home",
+    "lawyers": []
+  },
+  {
+    "id": 2,
+    "type": "도박 채무",
+    "result": "탕감 성공",
+    "title": "도박 채무 탕감 성공 사례",
+    "date": "",
+    "thumb": "",
+    "body": [],
+    "show": "home",
+    "lawyers": []
+  },
+  {
+    "id": 1,
+    "type": "가정주부 채무",
+    "result": "탕감 성공",
+    "title": "가정주부 채무 탕감 성공 사례",
+    "date": "",
+    "thumb": "",
+    "body": [],
+    "show": "home",
+    "lawyers": []
+  }
+]

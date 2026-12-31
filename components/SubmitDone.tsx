@@ -7,15 +7,18 @@ import { Check } from "./icons";
 
 export default function SubmitDone() {
   const [home, setHome] = useState(`${BASE}/`);
-  const [modern, setModern] = useState(false);
+  const [modern, setModern] = useState(true);
+  const [wide, setWide] = useState(true);
   useLayoutEffect(() => {
     const page = lastPage();
     if (page) setHome(page);
-    setModern(/hsps[2-4]/.test(page));
+    const landing = /hsps\d/.test(page);
+    setWide(!landing);
+    setModern(!landing || /hsps[2-4]/.test(page));
   }, []);
 
   return (
-    <div className={modern ? "page modern" : "page"}>
+    <div className={`${wide ? "site" : "page"}${modern ? " modern" : ""}`}>
       <main className="submit-done" data-modern={modern}>
         <span className="sent-mark"><Check /></span>
         <h1>문의가 접수되었습니다.<br />빠르게 연락드리겠습니다.</h1>
