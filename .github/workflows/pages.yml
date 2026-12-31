@@ -26,10 +26,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /pnl
+          # 도메인을 연결하면 빈 값, github.io에서는 /pnl 이 자동으로 들어온다
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_INQUIRY_ENDPOINT: ${{ vars.INQUIRY_ENDPOINT }}
       - uses: actions/upload-pages-artifact@v3
         with:
