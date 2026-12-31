@@ -6,7 +6,7 @@ import { type Editor, EditorContent, Mark, useEditor, useEditorState } from "@ti
 import StarterKit from "@tiptap/starter-kit";
 import { useEffect, useRef } from "react";
 import type { Node } from "@/lib/cases";
-import { adminImage, shrink } from "./api";
+import { adminImage, MAX_PHOTOS, PHOTO, shrink } from "./api";
 
 /** 강조색 글씨 */
 const Accent = Mark.create({ name: "accent", parseHTML: () => [{ tag: "mark" }], renderHTML: () => ["mark", 0] });
@@ -33,8 +33,10 @@ export default function Writer({ start, onChange, onError }: Props) {
     live.current.onError("");
     for (const file of files) {
       try {
-        const src = await shrink(file);
         const ed = self.current!;
+        const used = ((ed.getJSON().content ?? []) as Node[]).filter((n) => n.type === "image").length;
+        if (used >= MAX_PHOTOS) throw new Error(`사진은 한 사례에 ${MAX_PHOTOS}장까지 넣을 수 있습니다.`);
+        const src = await shrink(file, PHOTO.side);
         // 사진 바로 아래에 이어서 쓸 수 있게 빈 줄을 하나 둔다
         const nodes = [{ type: "image", attrs: { src } }, { type: "paragraph" }];
         if (at === undefined) ed.chain().focus().insertContent(nodes).run();

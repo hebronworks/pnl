@@ -22,7 +22,8 @@ var MAX_FAILS = 5; // 아이디 하나당
 var MAX_FAILS_ALL = 30; // 아이디를 바꿔 가며 찍어 보는 경우
 var LOCK_SEC = 600;
 var MIN_PASSWORD = 10;
-var MAX_IMAGE = 4 * 1024 * 1024;
+var MAX_IMAGE = 1024 * 1024; // 사진 한 장
+var MAX_IMAGES = 21; // 한 번에 올리는 사진 (본문 20장 + 썸네일)
 
 function doGet() {
   return reply({ ok: true, message: 'pnl admin' });
@@ -227,11 +228,12 @@ function saveCase(list, files, item, images) {
     if (!old) fail('이미 삭제된 사례입니다. 목록을 새로 열어 주세요.');
   }
   var id = old ? old.id : nextId(list);
+  if (images.length > MAX_IMAGES) fail('사진은 한 사례에 20장까지 넣을 수 있습니다.');
   var names = {};
   images.forEach(function (img, i) {
     var data = String(img.data || '');
     if (!/^[A-Za-z0-9+\/=]+$/.test(data)) fail('사진을 읽지 못했습니다.');
-    if (data.length * 0.75 > MAX_IMAGE) fail('사진이 너무 큽니다.');
+    if (data.length * 0.75 > MAX_IMAGE) fail('1MB가 넘는 사진은 저장할 수 없습니다.');
     if (data.indexOf('/9j/') !== 0) fail('JPG 사진만 저장할 수 있습니다.');
     var name = id + '-' + Date.now() + '-' + i + '.jpg';
     names[img.key] = name;

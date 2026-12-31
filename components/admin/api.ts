@@ -28,17 +28,38 @@ export async function call(body: object): Promise<Reply> {
   throw new Error(reply.message || "처리하지 못했습니다.");
 }
 
-/** 큰 사진을 가로세로 1600px 안으로 줄여 JPG로 바꾼다 */
-export async function shrink(file: File): Promise<string> {
+/** 저장되는 사진 한 장의 최대 크기. 서버(Code.gs의 MAX_IMAGE)도 같은 값으로 막는다 */
+const MAX_BYTES = 1024 * 1024;
+/** 고를 수 있는 원본의 최대 크기 */
+const MAX_FILE_MB = 30;
+/** 사례 하나에 넣을 수 있는 본문 사진 수 */
+export const MAX_PHOTOS = 20;
+
+/** 화면에서 가장 크게 보일 때(고해상도 화면 2배)에 맞춘 권장 크기 */
+export const PHOTO = { side: 1600, text: "가로 1600px (가로형은 1600×1067)" };
+export const THUMB = { side: 1050, text: "1050×900px (7:6 비율)" };
+
+const bytes = (url: string) => (url.length - url.indexOf(",") - 1) * 0.75;
+
+/** 사진을 가로 side px 안으로 줄여 1MB가 넘지 않는 JPG로 바꾼다 */
+export async function shrink(file: File, side: number): Promise<string> {
+  if (file.size > MAX_FILE_MB * 1024 * 1024) throw new Error(`${file.name}: ${MAX_FILE_MB}MB가 넘는 사진은 올릴 수 없습니다.`);
   let bitmap: ImageBitmap;
-  try { bitmap = await createImageBitmap(file); } catch { throw new Error("이 사진은 열 수 없습니다. JPG나 PNG로 올려 주세요."); }
-  const k = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  try { bitmap = await createImageBitmap(file); } catch { throw new Error(`${file.name}: 열 수 없는 사진입니다. JPG나 PNG로 올려 주세요.`); }
   const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * k);
-  canvas.height = Math.round(bitmap.height * k);
   const g = canvas.getContext("2d")!;
-  g.fillStyle = "#fff"; // 투명한 PNG가 검게 나오지 않게
-  g.fillRect(0, 0, canvas.width, canvas.height);
-  g.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/jpeg", 0.84);
+  let k = Math.min(1, side / bitmap.width, 8000 / bitmap.height);
+  // 화질을 조금씩 낮춰 보고, 그래도 크면 크기를 줄인다
+  for (;;) {
+    canvas.width = Math.max(1, Math.round(bitmap.width * k));
+    canvas.height = Math.max(1, Math.round(bitmap.height * k));
+    g.fillStyle = "#fff"; // 투명한 PNG가 검게 나오지 않게
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    for (const quality of [0.84, 0.76, 0.68]) {
+      const url = canvas.toDataURL("image/jpeg", quality);
+      if (bytes(url) <= MAX_BYTES) return url;
+    }
+    k *= 0.85;
+  }
 }

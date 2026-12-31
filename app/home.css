@@ -323,6 +323,8 @@
 .a-paper .h-body img { cursor: pointer; }
 .a-paper .h-body img.ProseMirror-selectednode { outline: 3px solid var(--accent); outline-offset: 3px; }
 .a-paper .is-empty::before { content: attr(data-placeholder); float: left; height: 0; color: #8a92a0; pointer-events: none; }
+.a-hint b, .a-thumb p b { font-weight: 600; color: var(--ink); }
+.site .a-hint.a-size { margin: -6px 0 12px; }
 .a-hint { margin: 10px 0 28px; font-size: 14px; line-height: 21px; color: #5c6370; }
 .a-views { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
 .a-views > div { display: flex; gap: 4px; }

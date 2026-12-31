@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { type Case, type Node, plainText, type Show } from "@/lib/cases";
 import { lawyers } from "@/lib/firm";
 import CaseThumb from "../home/CaseThumb";
-import { adminImage, type NewImage, shrink } from "./api";
+import { adminImage, MAX_PHOTOS, type NewImage, PHOTO, shrink, THUMB } from "./api";
 import Preview from "./Preview";
 import Writer from "./Writer";
 
@@ -66,7 +66,7 @@ export default function Editor({ item, list, busy, onSave, onRemove, onClose }: 
     e.target.value = "";
     if (!file) return;
     setError("");
-    try { set({ thumb: await shrink(file) }); } catch (err) { setError((err as Error).message); }
+    try { set({ thumb: await shrink(file, THUMB.side) }); } catch (err) { setError((err as Error).message); }
   }
 
   function submit(e: React.FormEvent) {
@@ -125,6 +125,7 @@ export default function Editor({ item, list, busy, onSave, onRemove, onClose }: 
         </div>
 
         <h2>본문</h2>
+        <p className="a-hint a-size"><b>권장 사진 크기: {PHOTO.text}</b><br />더 큰 사진은 1MB 이하로 자동으로 줄어듭니다. 한 사례에 {MAX_PHOTOS}장까지 넣을 수 있습니다.</p>
         <Writer start={first} onChange={(b) => { setBody(b); setDirty(true); }} onError={setError} />
         <p className="a-hint">사진을 넣을 자리를 누르고 &apos;사진 넣기&apos;를 누르세요. 여러 장을 한 번에 고르거나, 끌어다 놓아도 됩니다. 내용을 비워 둔 제목은 올라가지 않습니다.</p>
 
@@ -140,6 +141,7 @@ export default function Editor({ item, list, busy, onSave, onRemove, onClose }: 
           <CaseThumb item={{ type: f.type || "카테고리", result: f.result, thumb: f.thumb }} image={adminImage} />
           <div>
             <p>{f.thumb ? "도장 문구를 비우면 사진만 보입니다." : "사진을 고르지 않으면 이렇게 도장 카드로 보입니다."}</p>
+            <p><b>권장 사진 크기: {THUMB.text}</b><br />비율이 다르면 가운데를 기준으로 잘립니다.</p>
             <label className="a-stamp">도장 문구<input name="result" maxLength={20} placeholder="예: 탕감률 90%" value={f.result} onChange={(e) => set({ result: e.target.value })} /></label>
             <div className="a-thumb-buttons">
               <label className="a-file">사진 고르기<input type="file" accept="image/*" onChange={pickThumb} /></label>
