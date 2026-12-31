@@ -8,6 +8,7 @@ import HomeHeader from "@/components/home/HomeHeader";
 import RememberPage from "@/components/home/RememberPage";
 import StickyCta from "@/components/home/StickyCta";
 import InquiryForm from "@/components/InquiryForm";
+import { BASE } from "@/lib/style";
 import { type Case, caseImage, cases, plainText } from "@/lib/cases";
 
 type Props = { params: Promise<{ id: string }> };
@@ -28,7 +29,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const description = plainText(c.body.filter((n) => n.type !== "heading")).slice(0, 120) || `${c.type} ${c.result} - 법무법인 피앤엘 회생파산센터`;
   return {
     title, description,
-    openGraph: { title, description, ...(c.thumb && { images: [caseImage(c.thumb)] }) },
+    openGraph: { title, description, images: [c.thumb ? caseImage(c.thumb) : `${BASE}/opengraph-image.jpg`] },
     // 본문을 채우기 전의 빈 페이지는 검색에 올리지 않는다
     ...(!c.body.length && { robots: { index: false, follow: true } }),
   };
