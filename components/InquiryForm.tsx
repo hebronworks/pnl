@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PHONE, selects } from "@/lib/content";
 import { Check, Chevron } from "./icons";
-import { type Key, keys, useInquiry } from "./useInquiry";
+import { type Key, keys, useInquiry, validPhone } from "./useInquiry";
 
 export default function InquiryForm({ id, subtitle }: { id: string; subtitle: string }) {
   const { name, setName, phone, setPhone, picked, pick, agree, setAgree, trap, phase, tooManyAssets, loading, ready, submit } = useInquiry(id);
@@ -18,7 +18,7 @@ export default function InquiryForm({ id, subtitle }: { id: string; subtitle: st
   const missing = {
     agree: !agree && "개인정보 처리방침에 동의해주세요",
     name: !name.trim() && "성함을 입력해주세요",
-    phone: phone.replace(/\D/g, "").length < 9 && "연락처를 끝까지 입력해주세요",
+    phone: !validPhone(phone) && (phone.replace(/\D/g, "").length < 9 ? "연락처를 끝까지 입력해주세요" : "연락처를 확인해주세요"),
   };
   function onSubmit(e: React.FormEvent) {
     if (ready) return submit(e);

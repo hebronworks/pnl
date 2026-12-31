@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { selects } from "@/lib/content";
-import { BASE } from "@/lib/style";
+import { BASE, HOME_STYLE } from "@/lib/style";
 import { clearScroll, saveScroll } from "@/lib/submitScroll";
 
 export type Key = keyof typeof selects;
@@ -22,6 +22,12 @@ const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || "https://script.goo
 type Draft = { name: string; phone: string; picked: Record<Key, string>; agree: boolean };
 const drafts = new Map<string, Draft>();
 
+/** 자릿수가 모자라거나 0000-0000처럼 같은 숫자만 이어지면 실제 번호로 보지 않는다 */
+export function validPhone(input: string) {
+  const d = input.replace(/\D/g, "");
+  return d.length >= 9 && d.startsWith("0") && !/(\d)\1{6,}/.test(d);
+}
+
 function formatPhone(input: string) {
   const d = input.replace(/\D/g, "").slice(0, 11);
   if (d.startsWith("02")) {
@@ -31,6 +37,28 @@ function formatPhone(input: string) {
   }
   if (d.length <= 3) return d;
   return d.length <= 7 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, -4)}-${d.slice(-4)}`;
+}
+
+/**
+ * 앱스 스크립트로 보내고 시트에 저장됐는지 돌려준다.
+ * 응답을 읽지 못하는 환경이면 읽지 않는 방식으로 한 번 더 보낸다. 같은 문의는 스크립트가 10분 동안 한 번만 저장한다.
+ */
+async function send(body: string): Promise<boolean> {
+  const post = (mode: RequestMode) => fetch(ENDPOINT, {
+    method: "POST",
+    mode,
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body,
+    signal: AbortSignal.timeout(20000),
+  });
+  try {
+    const res = await post("cors");
+    return (await res.json()).ok === true;
+  } catch (e) {
+    if (e instanceof DOMException) throw e; // 시간 초과
+    await post("no-cors");
+    return true;
+  }
 }
 
 /** 두 스타일의 문의 폼이 함께 쓰는 입력값과 접수 동작 */
@@ -64,7 +92,7 @@ export function useInquiry(id: string) {
 
   const tooManyAssets = picked.asset.startsWith("네");
   const loading = phase === "loading";
-  const ready = Boolean(name.trim()) && phone.replace(/\D/g, "").length >= 9 && !tooManyAssets && agree;
+  const ready = Boolean(name.trim()) && validPhone(phone) && !tooManyAssets && agree;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -82,13 +110,9 @@ export function useInquiry(id: string) {
     const page = params.get("utm_source") || document.referrer || "알 수 없음";
     const gclid = params.get("gclid") || "";
     try {
-      await fetch(ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ name: name.trim(), phone, ...picked, agree, ip, page, gclid }),
-        signal: AbortSignal.timeout(15000),
-      });
+      const style = location.pathname.match(/hsps(\d)/)?.[1] ?? HOME_STYLE;
+      const saved = await send(JSON.stringify({ name: name.trim(), phone, ...picked, agree, ip, page, gclid, style }));
+      if (!saved) return setPhase("failed");
       setName("");
       setPhone("");
       setPicked({ asset: "", debt: "", income: "" });
