@@ -222,8 +222,23 @@
 
 /* ── 관리자 (/admin) ── */
 .a-page { background: #f4f5f7; }
-.a-top { display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 20px; background: var(--ink); color: #fff; font-size: 18px; }
+.a-top { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 20px; background: var(--ink); color: #fff; font-size: 18px; }
 .a-top button + button { margin-left: 12px; }
+.a-lead { margin: -8px 0 20px; line-height: 25px; color: #4a505c; }
+.a-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.a-login label[hidden] { display: none; }
+.a-people { display: grid; gap: 8px; margin: 20px 0 32px; }
+.a-people li { padding: 14px 16px; border-radius: 10px; background: #fff; }
+.a-people strong { font-size: 18px; }
+.a-people span { margin-left: 8px; font-size: 14px; color: #5c6370; }
+.a-people div { display: flex; gap: 8px; margin-top: 10px; }
+.a-people button { flex: 1; border: 1px solid #b9c0cb; background: #fff; font-size: 15px; }
+.a-people .a-del { color: #c01526; }
+.a-temp { margin: 16px 0; padding: 18px 16px; border: 2px solid var(--accent); border-radius: 10px; background: #fff; line-height: 25px; }
+.a-temp code { display: block; margin: 6px 0; font: 700 24px/36px ui-monospace, Menlo, monospace; user-select: all; }
+.a-newid { display: flex; align-items: flex-end; gap: 8px; }
+.a-newid label { flex: 1; font-weight: 600; }
+.a-main .a-newid .a-primary { width: auto; height: 54px; padding: 0 22px; font-size: 17px; }
 .a-cancel { display: block; width: 100%; margin-top: 8px; }
 .a-top button { min-height: 44px; font-size: 15px; }
 .a-main { max-width: 760px; margin: 0 auto; padding: 24px 20px 80px; font-size: 16px; }
@@ -231,7 +246,7 @@
 .site .a-main h2 { margin: 36px 0 12px; font-size: 21px; }
 .a-main button, .a-file { min-height: 44px; border-radius: 8px; font-weight: 600; cursor: pointer; }
 .a-main button:disabled { opacity: .4; cursor: default; }
-.a-main input:not([type="checkbox"], [type="file"]), .a-main textarea { display: block; width: 100%; margin-top: 6px; padding: 13px 14px; border: 1px solid #cdd2da; border-radius: 8px; background: #fff; color: inherit; font-family: inherit; font-size: 17px; line-height: 26px; font-weight: 500; }
+.a-main input:not([type="checkbox"], [type="file"], .a-hide), .a-main textarea { display: block; width: 100%; margin-top: 6px; padding: 13px 14px; border: 1px solid #cdd2da; border-radius: 8px; background: #fff; color: inherit; font-family: inherit; font-size: 17px; line-height: 26px; font-weight: 500; }
 .a-main textarea { margin: 0; field-sizing: content; resize: vertical; }
 .a-main textarea[data-t="h"] { font-weight: 700; }
 .a-main .a-primary { width: 100%; height: 56px; background: var(--accent); color: #fff; font-size: 18px; }
@@ -270,4 +285,5 @@
 .a-check input { width: 22px; height: 22px; accent-color: var(--accent); }
 .a-save { position: sticky; bottom: 0; padding: 12px 0; background: #f4f5f7; }
 .a-remove { display: block; margin: 16px auto 0; padding: 0 16px; color: #c01526; }
+@media (max-width: 420px) { .a-top { padding: 0 14px; font-size: 16px; } .a-top button { padding: 0 4px; font-size: 14px; } .a-top button + button { margin-left: 6px; } }
 @media (max-width: 520px) { .a-thumb { align-items: flex-start; } .a-thumb .h-thumb { width: 132px; } }

@@ -6,9 +6,11 @@
  *
  * 스크립트 속성(프로젝트 설정)에 넣을 값
  *   GITHUB_TOKEN   : hebronworks/pnl 저장소만, Contents 읽기·쓰기 권한만 준 토큰
- *   USER_아이디     : 그 사람의 비밀번호 (10자 이상). 예) 속성 USER_pnl, 값에 비밀번호
- *                    사람마다 하나씩 만든다. 처음 로그인하면 값이 알아볼 수 없는 암호값으로 바뀐다.
- *                    잊어버렸으면 값을 새 비밀번호로 덮어쓰고, 그만 쓰게 하려면 속성을 지운다.
+ *   MASTER       : 마스터 계정 아이디 (사례 관리 + 계정 관리)
+ *   SUB          : 부계정 아이디 (사례 관리만)
+ * 넣은 뒤 편집기에서 처음계정만들기 를 실행하면 임시 비밀번호가 실행 로그에 나온다.
+ * 임시 비밀번호로 처음 로그인한 사람은 비밀번호를 바꿔야 다음으로 넘어간다.
+ *
  * 문의 접수 스크립트와는 별개의 프로젝트로 만든다. 설치 방법은 admin-script/README.md
  */
 var REPO = 'hebronworks/pnl';
@@ -30,16 +32,19 @@ function doPost(e) {
   try {
     var req = JSON.parse(e.postData.contents);
     if (req.action === 'login') return reply(login(cleanId(req.user), String(req.password || '')));
-    var user = sessionUser(req.token);
-    if (!user) return reply({ ok: false, code: 'auth', message: '다시 로그인해 주세요.' });
+    var session = sessionUser(req.token);
+    if (!session) return reply({ ok: false, code: 'auth', message: '다시 로그인해 주세요.' });
+    var user = session.id;
     if (req.action === 'logout') { CacheService.getScriptCache().remove('s:' + req.token); return reply({ ok: true }); }
     if (req.action === 'password') return reply(changePassword(user, String(req.password || ''), String(req.next || '')));
+    if (session.temp) return reply({ ok: false, code: 'change', message: '먼저 비밀번호를 바꿔 주세요.' });
     // 누가 했는지는 공개 저장소에 남기지 않고 스크립트 실행 기록에만 남긴다
     if (req.action !== 'list') console.log(user + ' ' + req.action + ' ' + (req.id || (req.item && req.item.id) || ''));
-    if (req.action === 'list') return reply({ ok: true, cases: readCases(head()) });
+    if (req.action === 'list') return reply({ ok: true, master: isMaster(user), cases: readCases(head()) });
     if (req.action === 'save') return reply(change(function (list, files) { return saveCase(list, files, req.item, req.images || []); }));
     if (req.action === 'remove') return reply(change(function (list, files) { return removeCase(list, files, Number(req.id)); }));
     if (req.action === 'order') return reply(change(function (list) { return orderCases(list, req.ids || []); }));
+    if (/^account/.test(req.action)) return reply(accounts(user, req.action, cleanId(req.id)));
     return reply({ ok: false, message: '알 수 없는 요청입니다.' });
   } catch (err) {
     console.error(err);
@@ -76,7 +81,8 @@ function login(id, password) {
   var token = Utilities.getUuid() + Utilities.getUuid();
   CacheService.getScriptCache().put('s:' + token, id + '|' + mark(user.stored), SESSION_SEC);
   console.log(id + ' login');
-  return { ok: true, token: token, cases: readCases(head()) };
+  if (isTemp(user.stored)) return { ok: true, token: token, change: true };
+  return { ok: true, token: token, master: isMaster(id), cases: readCases(head()) };
 }
 
 /** 맞으면 { stored }, 틀리면 { message }. 아이디가 없는지 비밀번호가 틀렸는지는 알려 주지 않는다 */
@@ -91,15 +97,10 @@ function checkPassword(id, password) {
     if (mine >= MAX_FAILS || all >= MAX_FAILS_ALL) return { message: '여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.' };
     var stored = id ? props.getProperty('USER_' + id) : null;
     var right = false;
-    if (stored && stored.indexOf('h1:') === 0) {
-      right = same(stored, hash(password, stored.split(':')[1]));
+    if (stored && /^[ht]1:/.test(stored)) {
+      right = same(stored, stored.slice(0, 3) + hash(password, stored.split(':')[1]));
     } else {
-      var made = hash(password, Utilities.getUuid()); // 없는 아이디도 같은 시간이 걸리게 한다
-      if (stored && stored.length >= MIN_PASSWORD && same(digest(stored), digest(password))) {
-        right = true;
-        stored = made;
-        props.setProperty('USER_' + id, stored);
-      }
+      hash(password, Utilities.getUuid()); // 없는 아이디도 같은 시간이 걸리게 한다
     }
     if (right) {
       cache.remove('f:' + id);
@@ -113,27 +114,27 @@ function checkPassword(id, password) {
   }
 }
 
-/** 비밀번호를 바꾸거나 계정을 지우면 열려 있던 로그인도 모두 풀린다 */
+/** 비밀번호를 바꾸거나 계정을 지우면 열려 있던 로그인도 모두 풀린다. temp: 임시 비밀번호를 아직 안 바꾼 상태 */
 function sessionUser(token) {
-  if (!/^[0-9a-f-]{72}$/.test(String(token || ''))) return '';
+  if (!/^[0-9a-f-]{72}$/.test(String(token || ''))) return null;
   var v = CacheService.getScriptCache().get('s:' + token);
-  if (!v) return '';
+  if (!v) return null;
   var id = v.split('|')[0];
   var stored = PropertiesService.getScriptProperties().getProperty('USER_' + id);
-  return stored && v === id + '|' + mark(stored) ? id : '';
+  return stored && v === id + '|' + mark(stored) ? { id: id, temp: isTemp(stored) } : null;
 }
 
 function changePassword(id, password, next) {
   if (next.length < MIN_PASSWORD) fail('새 비밀번호는 ' + MIN_PASSWORD + '자 이상으로 정해 주세요.');
   if (next === password) fail('지금과 다른 비밀번호로 정해 주세요.');
-  if (next.indexOf('h1:') === 0) fail('다른 비밀번호로 정해 주세요.');
+  if (next.toLowerCase().indexOf(id) >= 0) fail('비밀번호에 아이디를 넣을 수 없습니다.');
   var user = checkPassword(id, password);
   if (user.message) return { ok: false, message: user.message.indexOf('막혔') >= 0 ? user.message : '지금 비밀번호가 맞지 않습니다.' };
-  var stored = hash(next, Utilities.getUuid());
+  var stored = 'h1:' + hash(next, Utilities.getUuid());
   PropertiesService.getScriptProperties().setProperty('USER_' + id, stored);
   var token = Utilities.getUuid() + Utilities.getUuid();
   CacheService.getScriptCache().put('s:' + token, id + '|' + mark(stored), SESSION_SEC);
-  return { ok: true, token: token };
+  return { ok: true, token: token, master: isMaster(id), cases: readCases(head()) };
 }
 
 function digest(text) {
@@ -144,7 +145,61 @@ function digest(text) {
 function hash(password, salt) {
   var v = salt + password;
   for (var i = 0; i < 500; i++) v = digest(v + salt + password);
-  return 'h1:' + salt + ':' + v;
+  return salt + ':' + v;
+}
+
+function isTemp(stored) {
+  return stored.indexOf('t1:') === 0;
+}
+
+// ── 계정 (마스터만) ──
+
+function isMaster(id) {
+  return Boolean(id) && cleanId(PropertiesService.getScriptProperties().getProperty('MASTER')) === id;
+}
+
+function userIds() {
+  return Object.keys(PropertiesService.getScriptProperties().getProperties())
+    .filter(function (k) { return k.indexOf('USER_') === 0; })
+    .map(function (k) { return k.slice(5); });
+}
+
+function accounts(user, action, id) {
+  if (!isMaster(user)) return { ok: false, message: '마스터 계정만 할 수 있습니다.' };
+  var props = PropertiesService.getScriptProperties();
+  var made = '';
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    if (action !== 'accounts') {
+      if (!id) fail('아이디는 영어 소문자와 숫자 2~30자로 정해 주세요.');
+      if (id === user) fail('마스터 계정은 여기서 바꿀 수 없습니다.');
+      var exists = userIds().indexOf(id) >= 0;
+      if (action === 'account_add' && exists) fail('이미 있는 아이디입니다.');
+      if (action !== 'account_add' && !exists) fail('없는 계정입니다.');
+      if (action === 'account_remove') props.deleteProperty('USER_' + id);
+      else if (action === 'account_add' || action === 'account_reset') made = giveTemp(id);
+      else fail('알 수 없는 요청입니다.');
+      console.log(user + ' ' + action + ' ' + id);
+    }
+    var list = userIds().sort(function (a, b) { return isMaster(b) - isMaster(a) || (a < b ? -1 : 1); }).map(function (k) {
+      return { id: k, master: isMaster(k), temp: isTemp(props.getProperty('USER_' + k)) };
+    });
+    return { ok: true, accounts: list, id: id, password: made };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** 임시 비밀번호를 만들어 저장하고 돌려준다. 헷갈리는 글자(0, o, 1, l)는 쓰지 않는다 */
+function giveTemp(id) {
+  var letters = 'abcdefghijkmnpqrstuvwxyz23456789';
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid(), Utilities.Charset.UTF_8);
+  var password = '';
+  for (var i = 0; i < 12; i++) password += (i && i % 4 === 0 ? '-' : '') + letters.charAt(bytes[i] & 31);
+  PropertiesService.getScriptProperties().setProperty('USER_' + id, 't1:' + hash(password, Utilities.getUuid()));
+  CacheService.getScriptCache().remove('f:' + id);
+  return password;
 }
 
 function mark(stored) {
@@ -184,7 +239,7 @@ function saveCase(list, files, item, images) {
   });
   var known = old ? imagesOf(old) : [];
   function image(v) {
-    if (!v) return '';
+    if (!v) return null;
     if (names[v]) return names[v];
     if (known.indexOf(v) >= 0) return v;
     fail('사진을 찾지 못했습니다. 다시 올려 주세요.');
@@ -298,14 +353,26 @@ function change(edit) {
   }
 }
 
-/** 편집기에서 한 번 실행해 권한을 허용하고 연결을 확인한다 */
-function 연결확인() {
-  var all = PropertiesService.getScriptProperties().getProperties();
-  var users = Object.keys(all).filter(function (k) { return k.indexOf('USER_') === 0; });
-  if (!users.length) throw new Error('USER_아이디 속성을 하나 이상 만들어 주세요.');
-  users.forEach(function (k) {
-    if (cleanId(k.slice(5)) !== k.slice(5)) throw new Error(k + ': 아이디는 영어 소문자와 숫자 2~30자로 정해 주세요.');
-    if (all[k].length < MIN_PASSWORD) throw new Error(k + ': 비밀번호를 ' + MIN_PASSWORD + '자 이상으로 정해 주세요.');
+// ── 편집기에서 직접 실행하는 함수 ──
+
+/** 마스터와 부계정을 만들고 임시 비밀번호를 로그에 보여 준다. 이미 있는 계정은 건드리지 않는다 */
+function 처음계정만들기() {
+  ['MASTER', 'SUB'].forEach(function (name) {
+    var id = cleanId(prop(name));
+    if (!id) throw new Error(name + ': 아이디는 영어 소문자와 숫자 2~30자로 정해 주세요.');
+    if (userIds().indexOf(id) >= 0) return console.log(id + ' 은(는) 이미 있습니다.');
+    console.log((name === 'MASTER' ? '마스터' : '부계정') + '  아이디: ' + id + '  임시 비밀번호: ' + giveTemp(id));
   });
-  console.log('연결되었습니다. 사례 ' + readCases(head()).length + '건, 계정 ' + users.length + '개');
+}
+
+/** 마스터가 비밀번호를 잊었을 때 임시 비밀번호를 다시 만든다 */
+function 마스터비밀번호초기화() {
+  var id = cleanId(prop('MASTER'));
+  console.log('마스터  아이디: ' + id + '  임시 비밀번호: ' + giveTemp(id));
+}
+
+/** 권한을 허용하고 GitHub 연결을 확인한다 */
+function 연결확인() {
+  if (userIds().indexOf(cleanId(prop('MASTER'))) < 0) throw new Error('처음계정만들기 를 먼저 실행해 주세요.');
+  console.log('연결되었습니다. 사례 ' + readCases(head()).length + '건, 계정 ' + userIds().length + '개');
 }

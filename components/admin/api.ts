@@ -3,9 +3,12 @@ import type { Case } from "@/lib/cases";
 export const ENDPOINT = process.env.NEXT_PUBLIC_ADMIN_ENDPOINT ?? "";
 
 export type NewImage = { key: string; data: string };
-type Reply = { ok: boolean; code?: string; message?: string; token?: string; cases?: Case[]; id?: number };
+export type Account = { id: string; master: boolean; temp: boolean };
+type Reply = { ok: boolean; change?: boolean; master?: boolean; accounts?: Account[]; password?: string; code?: string; message?: string; token?: string; cases?: Case[]; id?: number | string };
 
 export class AuthError extends Error {}
+/** 임시 비밀번호를 아직 바꾸지 않은 상태 */
+export class ChangeError extends Error {}
 
 export async function call(body: object): Promise<Reply> {
   let reply: Reply;
@@ -18,6 +21,7 @@ export async function call(body: object): Promise<Reply> {
   }
   if (reply.ok) return reply;
   if (reply.code === "auth") throw new AuthError(reply.message);
+  if (reply.code === "change") throw new ChangeError(reply.message);
   throw new Error(reply.message || "처리하지 못했습니다.");
 }
 
