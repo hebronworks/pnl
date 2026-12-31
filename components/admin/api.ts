@@ -1,6 +1,8 @@
 import { type Case, caseImage } from "@/lib/cases";
 
-export const ENDPOINT = process.env.NEXT_PUBLIC_ADMIN_ENDPOINT ?? "";
+/** 사례 관리용 앱스 스크립트 주소. 비밀 값이 아니며, 로그인해야 쓸 수 있다 */
+export const ENDPOINT =
+  process.env.NEXT_PUBLIC_ADMIN_ENDPOINT || "https://script.google.com/macros/s/AKfycbxNfQ7qg4jd1QiklzZr__B-IaOLS-riqxehiF3hOCx7C6ckZ3tuToMia0D5GwPt-NwH/exec";
 
 /** 방금 올린 사진도 배포를 기다리지 않고 보이도록 저장소에서 바로 읽는다 */
 export const adminImage = (name: string) => (ENDPOINT && !name.startsWith("data:") ? `https://raw.githubusercontent.com/hebronworks/pnl/${process.env.NEXT_PUBLIC_ADMIN_BRANCH ?? "main"}/public/cases/${name}` : caseImage(name));
