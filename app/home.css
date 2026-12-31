@@ -15,7 +15,7 @@
 .h-header { position: sticky; top: 0; z-index: 20; height: 64px; background: #fff; border-bottom: 1px solid #ebedf0; transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s; }
 .h-header[data-overlay="true"] { margin-bottom: -64px; }
 .h-header[data-clear="true"] { background: transparent; border-color: transparent; color: #fff; }
-.h-header .h-wrap { display: flex; align-items: center; height: 100%; }
+.h-header .h-wrap { display: flex; align-items: center; height: 100%; white-space: nowrap; }
 .h-logo { font-size: 18px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
 .h-logo span { display: none; margin-left: 6px; font-weight: 500; opacity: .72; }
 .h-tel { display: none; font-size: 17px; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
@@ -199,11 +199,10 @@
   .h-header[data-overlay="true"] { margin-bottom: -72px; }
   .site section[id], .site [data-form] { scroll-margin-top: 72px; }
   .h-logo { font-size: 20px; }
-  .h-logo span { display: inline; }
   .h-burger { display: none; }
   .h-header nav, .h-header nav[data-open="true"] { position: static; display: flex; height: 100%; margin: 0 auto; padding: 0; background: none; color: inherit; box-shadow: none; }
-  .h-header nav a { position: relative; min-height: 0; height: 100%; padding: 0 20px; border: 0; font-size: 17px; font-weight: 500; }
-  .h-header nav a::before { content: ""; position: absolute; inset: auto 20px 0; height: 2px; background: currentColor; transform: scaleX(0); transition: transform .28s var(--ease); }
+  .h-header nav a { position: relative; min-height: 0; height: 100%; padding: 0 clamp(12px, 1.4vw, 20px); border: 0; font-size: 17px; font-weight: 500; }
+  .h-header nav a::before { content: ""; position: absolute; inset: auto clamp(12px, 1.4vw, 20px) 0; height: 2px; background: currentColor; transform: scaleX(0); transition: transform .28s var(--ease); }
   .h-header nav a:hover::before { transform: none; }
   .h-tel { display: block; margin-right: 20px; }
   .h-ask { margin-left: 0; }
@@ -218,6 +217,7 @@
   .site .form > .head { grid-column: 1; grid-row: 1 / span 4; }
   .site .form > .notice { grid-column: 1; grid-row: 5 / span 4; align-self: end; }
 }
+@media (min-width: 1160px) { .h-logo span { display: inline; } }
 @media (prefers-reduced-motion: reduce) { .h-ticker { overflow-x: auto; } }
 
 /* ── 관리자 (/admin) ── */
