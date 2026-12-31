@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import poster from "@/assets/home-hero-poster.jpg";
-import { cases } from "@/lib/cases";
+import { homeCases } from "@/lib/cases";
 import { faqs, PHONE, situations, solutions } from "@/lib/content";
 import { ADDRESS, ADDRESS_DETAIL, EMAIL, FAX, lawyers, maps } from "@/lib/firm";
 import Accordion from "../Accordion";
@@ -10,15 +10,12 @@ import ExpertBadge from "../ExpertBadge";
 import HeroVideo from "../HeroVideo";
 import InquiryForm from "../InquiryForm";
 import RiseOnView from "../RiseOnView";
-import CaseGrid from "./CaseGrid";
+import CasesSection from "./CasesSection";
 import HomeFooter from "./HomeFooter";
 import HomeHeader from "./HomeHeader";
 import OfficeMap from "./OfficeMap";
 import RememberPage from "./RememberPage";
 import StickyCta from "./StickyCta";
-
-/** 홈에 보일 사례 카드 수. 나머지는 /cases 에서 본다 */
-const SHOWN = 8;
 
 export default function HomePage() {
   return (
@@ -28,7 +25,7 @@ export default function HomePage() {
         <section className="h-hero">
           <HeroVideo src="/home-city.mp4" poster={poster.src} />
           <div className="h-wrap">
-            <p className="h-eyebrow">법무법인 피앤엘 회생파산센터</p>
+            <p className="h-brand">법무법인 피앤엘 회생파산센터</p>
             <h1>원금 최대 <em><CountUp to={90} />%</em> 탕감,<br />합법적으로 빚을<br className="h-m" /> 없앨 수 있습니다.</h1>
             <p className="h-lead">합리적이고 전문적인 회생파산 도움,<br />접수되는 즉시 추심 전화가 멈춥니다.</p>
             <div className="h-actions">
@@ -45,39 +42,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {cases.length > 0 && (
-          <section className="h-section h-black h-list" id="cases">
-            <div className="h-wrap">
-              <p className="h-eyebrow" data-rise>의뢰인을 위한 최적의 솔루션</p>
-              <h2>수많은 사례를<br className="h-m" /> 보유하고 있습니다.</h2>
-            </div>
-            <div className="h-ticker" data-rise>
-              {[0, 1, 2, 3].map((copy) => (
-                <ul key={copy} aria-hidden={copy > 0 || undefined}>
-                  {cases.slice(0, 12).map((c) => <li key={c.id}><span>{c.type}</span><strong>{c.result}</strong></li>)}
-                </ul>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {cases.length > 0 && (
-          <section className="h-section">
-            <div className="h-wrap">
-              <div className="h-head">
-                <h2>피앤엘이 함께한<br className="h-m" /> 성공사례</h2>
-                <Link href="/cases">전체 보기 →</Link>
-              </div>
-              <CaseGrid items={cases.slice(0, SHOWN)} />
-            </div>
-          </section>
-        )}
-
-        <section className="h-section h-grey" id="form" data-form>
-          <div className="h-wrap"><InquiryForm id="home-first" subtitle="법원 접수만 되어도 추심이 중단됩니다." /></div>
-        </section>
-
-        <section className="h-section" id="lawyers">
+        <section className="h-section h-grey" id="lawyers">
           <div className="h-wrap">
             <h2>회생파산 파트너<br className="h-m" /> 법무법인 피앤엘</h2>
             <div className="h-lawyers">
@@ -92,7 +57,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="h-section h-tight">
+        <CasesSection items={homeCases} />
+
+        <section className="h-section">
           <div className="h-wrap">
             <h2>의뢰인을 위한<br className="h-m" /> 최적의 솔루션</h2>
             <ol className="h-solutions">
@@ -108,7 +75,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="h-section h-grey" data-form>
+        <section className="h-section h-grey" id="form" data-form>
           <div className="h-wrap"><InquiryForm id="home-second" subtitle="신속한 대응이 필요합니다." /></div>
         </section>
 

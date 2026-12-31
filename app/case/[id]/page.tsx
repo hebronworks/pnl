@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import CaseBody from "@/components/home/CaseBody";
+import CaseArticle from "@/components/home/CaseArticle";
 import CaseGrid from "@/components/home/CaseGrid";
-import CaseThumb from "@/components/home/CaseThumb";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeHeader from "@/components/home/HomeHeader";
 import RememberPage from "@/components/home/RememberPage";
 import StickyCta from "@/components/home/StickyCta";
 import InquiryForm from "@/components/InquiryForm";
-import { type Case, caseImage, cases } from "@/lib/cases";
+import { type Case, caseImage, cases, plainText } from "@/lib/cases";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -26,7 +25,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const c = await find(props);
   if (!c) return {};
   const title = `${c.title} | 법무법인 피앤엘`;
-  const description = c.body.find((b) => b.t === "p" && b.v.trim())?.v.replace(/\s+/g, " ").slice(0, 120) ?? `${c.type} ${c.result} - 법무법인 피앤엘 회생파산센터`;
+  const description = plainText(c.body.filter((n) => n.type !== "heading")).slice(0, 120) || `${c.type} ${c.result} - 법무법인 피앤엘 회생파산센터`;
   return {
     title, description,
     openGraph: { title, description, ...(c.thumb && { images: [caseImage(c.thumb)] }) },
@@ -43,17 +42,7 @@ export default async function Page(props: Props) {
     <div className="site modern">
       <HomeHeader />
       <main>
-        <article className="h-article">
-          <nav className="h-crumb" aria-label="현재 위치"><Link href="/">홈</Link> › <Link href="/cases">성공사례</Link></nav>
-          <h1>{c.title}</h1>
-          <p className="h-meta">{c.type}{c.date && <> · <time dateTime={c.date}>{c.date.replaceAll("-", ".")}</time></>}</p>
-          <CaseThumb item={c} />
-          {c.body.length ? <CaseBody body={c.body} /> : <p className="h-empty">자세한 내용을 준비하고 있습니다.<br />비슷한 상황이시라면 아래에 문의를 남겨 주세요.</p>}
-          <div className="h-article-end">
-            <Link className="press" href="/">홈으로 돌아가기</Link>
-            <a className="press" href="#form">문의 남기기</a>
-          </div>
-        </article>
+        <CaseArticle item={c} />
         <section className="h-section h-grey" id="form" data-form>
           <div className="h-wrap"><InquiryForm id="case" subtitle="비슷한 상황이신가요?" /></div>
         </section>

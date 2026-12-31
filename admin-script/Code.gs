@@ -251,11 +251,8 @@ function saveCase(list, files, item, images) {
     title: text(item.title, 100).trim(),
     date: /^\d{4}-\d{2}-\d{2}$/.test(item.date) ? item.date : '',
     thumb: image(item.thumb),
-    body: (item.body || []).slice(0, 100).map(function (b) {
-      if (b.t === 'img') return { t: 'img', v: image(b.v) };
-      return { t: b.t === 'h' ? 'h' : 'p', v: text(b.v, 10000).trim() };
-    }).filter(function (b) { return b.v; }),
-    hidden: Boolean(item.hidden)
+    body: cleanBody(item.body, image),
+    show: /^(home|list|none)$/.test(item.show) ? item.show : 'home'
   };
   if (!next.title || !next.type) fail('제목과 상황을 입력해 주세요.');
   dropImages(files, known, imagesOf(next));
@@ -264,6 +261,31 @@ function saveCase(list, files, item, images) {
     message: '사례 ' + (old ? '수정' : '등록') + ': ' + id,
     id: id
   };
+}
+
+/** 편집기가 보낸 본문에서 정해진 모양만 남긴다. 사진은 맨 바깥에만 둔다 */
+function cleanBody(nodes, image) {
+  var count = 0;
+  function clean(list, kinds) {
+    return (Array.isArray(list) ? list : []).map(function (n) {
+      if (!n || kinds.indexOf(n.type) < 0) return null;
+      if (++count > 3000) fail('글이 너무 깁니다.');
+      var inline = ['text', 'hardBreak'];
+      if (n.type === 'text') {
+        var t = { type: 'text', text: text(n.text, 10000) };
+        if ((n.marks || []).some(function (m) { return m.type === 'bold'; })) t.marks = [{ type: 'bold' }];
+        return t.text ? t : null;
+      }
+      if (n.type === 'hardBreak') return { type: 'hardBreak' };
+      if (n.type === 'image') return { type: 'image', attrs: { src: image(text(n.attrs && n.attrs.src, 200)) } };
+      var out = { type: n.type };
+      if (n.type === 'heading') out.attrs = { level: 2 };
+      if (n.type === 'orderedList') out.attrs = { start: Math.max(1, Math.floor(Number(n.attrs && n.attrs.start) || 1)) };
+      out.content = clean(n.content, /List$/.test(n.type) ? ['listItem'] : n.type === 'listItem' ? ['paragraph', 'bulletList', 'orderedList'] : inline);
+      return out.content.length ? out : null;
+    }).filter(Boolean);
+  }
+  return clean(nodes, ['heading', 'paragraph', 'bulletList', 'orderedList', 'image']).filter(function (n) { return n.type !== 'image' || n.attrs.src; });
 }
 
 /** 지운 번호를 다시 쓰면 예전 주소가 다른 사례를 가리키므로, 쓴 적 있는 가장 큰 번호를 기억한다 */
@@ -293,7 +315,7 @@ function orderCases(list, ids) {
 }
 
 function imagesOf(c) {
-  return [c.thumb].concat(c.body.filter(function (b) { return b.t === 'img'; }).map(function (b) { return b.v; })).filter(Boolean);
+  return [c.thumb].concat(c.body.filter(function (n) { return n.type === 'image'; }).map(function (n) { return n.attrs.src; })).filter(Boolean);
 }
 
 function dropImages(files, before, after) {

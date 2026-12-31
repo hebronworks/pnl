@@ -34,6 +34,8 @@ npm run preview  # 빌드 결과 확인
 | `/admin` | 사례 등록·수정·삭제 | `components/admin/`, 연결 방법은 `admin-script/README.md` |
 
 - 사례 원본은 `content/cases.json`, 사진은 `public/cases/`입니다. `/admin`에서 저장하면 이 파일이 바뀌고 자동으로 다시 배포됩니다.
+- 사례마다 보이는 곳(`show`: home 홈과 목록 / list 목록만 / none 숨김)을 관리자에서 정합니다. 홈에는 위에서부터 8개까지 나옵니다(`lib/cases.ts`의 `HOME_COUNT`).
+- 상세 글 모양은 `components/home/CaseArticle.tsx`이고, 관리자 미리보기도 같은 것을 씁니다.
 - 첫 화면 영상은 `public/home-city.mp4`, 첫 장면 사진은 `assets/home-hero-poster.jpg`입니다. 바꿀 때는 새 파일 이름으로 넣고 `components/home/HomePage.tsx`의 주소도 고치세요(H.264, 1920px, 5MB 안쪽 권장). 영상 위 어둡기는 `app/home.css`의 `.h-hero::before`입니다.
 - 변호사 약력, 주소, 지도 핀 위치는 `lib/firm.ts`에 있습니다.
 - 지도는 네이버 지도이고, 키는 `components/home/OfficeMap.tsx`에 있습니다. 네이버 클라우드 콘솔의 Web 서비스 URL에 등록한 주소에서만 나오며, 아니면 구글 지도가 대신 나옵니다.

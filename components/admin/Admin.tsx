@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { allCases, type Case } from "@/lib/cases";
+import { allCases, type Case, HOME_COUNT } from "@/lib/cases";
 import CaseThumb from "../home/CaseThumb";
 import Accounts from "./Accounts";
-import { AuthError, call, ChangeError, ENDPOINT, type NewImage } from "./api";
+import { adminImage, AuthError, call, ChangeError, ENDPOINT, type NewImage } from "./api";
 import Editor from "./Editor";
 
 const KEY = "pnl-admin";
@@ -112,7 +112,7 @@ export default function Admin() {
       if (DEMO) {
         const urls = new Map(images.map((i) => [i.key, `data:image/jpeg;base64,${i.data}`]));
         const fix = (v: string) => urls.get(v) ?? v;
-        const next = { ...item, id: item.id || Math.max(0, ...list!.map((c) => c.id)) + 1, thumb: fix(item.thumb), body: item.body.map((b) => (b.t === "img" ? { ...b, v: fix(b.v) } : b)) };
+        const next = { ...item, id: item.id || Math.max(0, ...list!.map((c) => c.id)) + 1, thumb: fix(item.thumb), body: item.body.map((n) => (n.type === "image" ? { ...n, attrs: { src: fix(n.attrs!.src!) } } : n)) };
         setList(item.id ? list!.map((c) => (c.id === item.id ? next : c)) : [next, ...list!]);
       } else {
         setList((await call({ action: "save", token, item, images })).cases!);
@@ -144,8 +144,11 @@ export default function Admin() {
     });
   }
 
+  const onHome = new Set((list ?? []).filter((c) => c.show === "home").slice(0, HOME_COUNT).map((c) => c.id));
+  const showLabel = (c: Case) => (c.show === "none" ? "숨김" : onHome.has(c.id) ? "홈에 보임" : "목록에만 보임");
+
   return (
-    <div className="site modern a-page">
+    <div className="site modern a-page" data-wide={Boolean(editing)}>
       <header className="a-top"><strong>성공사례 관리</strong>{token && <div>{!editing && !changing && !managing && <>{master && <button type="button" onClick={() => { setManaging(true); setNotice(null); }}>계정 관리</button>}<button type="button" onClick={() => { setChanging("mine"); setNotice(null); }}>비밀번호 변경</button></>}<button type="button" onClick={logout}>로그아웃</button></div>}</header>
       <main className="a-main">
         {DEMO && <p className="a-note">연결 전 연습 화면입니다. 아이디와 비밀번호는 아무거나 넣으시면 되고, 무엇을 해도 홈페이지는 바뀌지 않습니다.</p>}
@@ -173,18 +176,18 @@ export default function Admin() {
         ) : managing ? (
           <Accounts token={token} demo={DEMO} busy={Boolean(busy)} run={run} onClose={() => { setManaging(false); setNotice(null); }} />
         ) : editing ? (
-          <Editor item={editing === "new" ? null : editing} busy={Boolean(busy)} onSave={save} onRemove={remove} onClose={() => { setEditing(null); setNotice(null); }} />
+          <Editor item={editing === "new" ? null : editing} list={list ?? []} busy={Boolean(busy)} onSave={save} onRemove={remove} onClose={() => { setEditing(null); setNotice(null); }} />
         ) : list && (
           <>
             <button type="button" className="a-primary" onClick={() => { setEditing("new"); setNotice(null); scrollTo(0, 0); }}>+ 새 사례 올리기</button>
-            <p className="a-help">위에 있는 사례가 홈페이지에서 먼저 보입니다.</p>
+            <p className="a-help">위에 있는 사례가 먼저 보이고, 홈 화면에는 위에서부터 {HOME_COUNT}개까지 나옵니다.</p>
             <ul className="a-list">
               {list.map((c, i) => (
                 <li key={c.id}>
-                  <CaseThumb item={c} />
+                  <CaseThumb item={c} image={adminImage} />
                   <button type="button" className="a-open" onClick={() => { setEditing(c); setNotice(null); scrollTo(0, 0); }}>
                     <strong>{c.title}</strong>
-                    <span>{c.hidden ? "숨김" : "공개 중"}{!c.body.length && " · 본문 없음"}{c.date && ` · ${c.date}`}</span>
+                    <span>{showLabel(c)}{!c.body.length && " · 본문 없음"}{c.date && ` · ${c.date}`}</span>
                   </button>
                   <div>
                     <button type="button" aria-label={`${c.title} 위로`} disabled={!i || Boolean(busy)} onClick={() => move(i, -1)}>↑</button>

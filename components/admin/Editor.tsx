@@ -1,33 +1,46 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { type Block, type Case, caseImage } from "@/lib/cases";
+import { type Case, type Node, plainText, type Show } from "@/lib/cases";
 import CaseThumb from "../home/CaseThumb";
-import { type NewImage, shrink } from "./api";
+import { adminImage, type NewImage, shrink } from "./api";
+import Preview from "./Preview";
+import Writer from "./Writer";
 
-type Row = Block & { key: number };
-let count = 0;
-const row = (b: Block): Row => ({ ...b, key: ++count });
-
-/** 새 글에 미리 깔아 두는 순서 */
-const START: Block[] = ["어떤 상황이었나요?", "쟁점과 피앤엘의 조력", "결과", "비슷한 상황이라면"].flatMap((v) => [{ t: "h", v }, { t: "p", v: "" }]);
-const names = { h: "소제목", p: "내용", img: "사진" };
+/** 새 글에 미리 깔아 두는 소제목 */
+const START: Node[] = ["혹시 이런 상황이신가요?", "어떤 사건이었나요?", "쟁점과 피앤엘의 조력", "결과"].flatMap((text): Node[] => [
+  { type: "heading", attrs: { level: 2 }, content: [{ type: "text", text }] }, { type: "paragraph" },
+]);
+const SHOWS: [Show, string, string][] = [
+  ["home", "홈과 성공사례 목록에 보이기", "홈 화면 성공사례에 카드로 나옵니다"],
+  ["list", "성공사례 목록에만 보이기", "'전체 보기'를 눌러야 나옵니다"],
+  ["none", "숨기기", "홈페이지에 나오지 않습니다"],
+];
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
+const filled = (n: Node) => n.type === "image" || Boolean(plainText(n.content));
+/** 빈 줄과, 아래에 내용이 없는 소제목은 올리지 않는다 */
+const tidy = (body: Node[]) => {
+  const all = body.filter(filled);
+  return all.filter((n, i) => n.type !== "heading" || (all[i + 1] && all[i + 1].type !== "heading"));
+};
 
 type Props = {
   item: Case | null;
+  list: Case[];
   busy: boolean;
   onSave: (item: Case, images: NewImage[]) => void;
   onRemove: (item: Case) => void;
   onClose: () => void;
 };
 
-export default function Editor({ item, busy, onSave, onRemove, onClose }: Props) {
-  const [f, setF] = useState(() => ({
+export default function Editor({ item, list, busy, onSave, onRemove, onClose }: Props) {
+  const [f, setF] = useState<Omit<Case, "id" | "body">>(() => ({
     type: item?.type ?? "", result: item?.result ?? "", title: item?.title ?? "",
-    date: item ? item.date : today(), thumb: item?.thumb ?? "", hidden: item?.hidden ?? false,
+    date: item ? item.date : today(), thumb: item?.thumb ?? "", show: item?.show ?? "home",
   }));
-  const [rows, setRows] = useState<Row[]>(() => (item?.body.length ? item.body : START).map(row));
+  const [first] = useState<Node[]>(() => (item?.body.length ? item.body : START));
+  const [body, setBody] = useState(first);
+  const [preview, setPreview] = useState(false);
   const [error, setError] = useState("");
   const [dirty, setDirty] = useState(false);
   const form = useRef<HTMLFormElement>(null);
@@ -41,86 +54,88 @@ export default function Editor({ item, busy, onSave, onRemove, onClose }: Props)
   }, [dirty]);
 
   const set = (v: Partial<typeof f>) => { setF((p) => ({ ...p, ...v })); setDirty(true); };
-  const edit = (next: (r: Row[]) => Row[]) => { setRows(next); setDirty(true); };
-  const swap = (i: number, by: number) => edit((r) => { const n = [...r]; [n[i], n[i + by]] = [n[i + by], n[i]]; return n; });
+  const now: Case = { id: item?.id ?? 0, ...f, body: tidy(body) };
+  const firstPhoto = body.find((n) => n.type === "image")?.attrs?.src;
 
-  async function pick(e: React.ChangeEvent<HTMLInputElement>, use: (url: string) => void) {
-    const files = [...(e.target.files ?? [])];
+  async function pickThumb(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
     e.target.value = "";
+    if (!file) return;
     setError("");
-    try { for (const file of files) use(await shrink(file)); } catch (err) { setError((err as Error).message); }
+    try { set({ thumb: await shrink(file) }); } catch (err) { setError((err as Error).message); }
   }
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!f.type.trim() || !f.title.trim()) {
+      setPreview(false);
       setError("제목과 상황을 입력해 주세요.");
-      form.current?.querySelector<HTMLElement>(f.title.trim() ? "[name=type]" : "[name=title]")?.focus();
+      requestAnimationFrame(() => form.current?.querySelector<HTMLElement>(f.title.trim() ? "[name=type]" : "[name=title]")?.focus());
       return;
     }
-    // 새로 고른 사진만 따로 보낸다
-    const images: NewImage[] = [];
+    // 새로 고른 사진만 따로 보낸다. 같은 사진을 두 번 쓰면 한 번만 보낸다
+    const keys = new Map<string, string>();
     const image = (v: string) => {
       if (!v.startsWith("data:")) return v;
-      const key = `new-${images.length}`;
-      images.push({ key, data: v.slice(v.indexOf(",") + 1) });
-      return key;
+      if (!keys.has(v)) keys.set(v, `new-${keys.size}`);
+      return keys.get(v)!;
     };
-    const thumb = image(f.thumb);
-    // 내용이 빈 소제목은 올리지 않는다
-    const filled = rows.filter((r, i) => r.v.trim() && (r.t !== "h" || (rows[i + 1] && rows[i + 1].t !== "h" && rows[i + 1].v.trim())));
-    onSave({ id: item?.id ?? 0, ...f, thumb, body: filled.map(({ t, v }) => ({ t, v: t === "img" ? image(v) : v })) }, images);
+    const next: Case = { ...now, thumb: image(f.thumb), body: now.body.map((n) => (n.type === "image" ? { ...n, attrs: { src: image(n.attrs!.src!) } } : n)) };
+    onSave(next, [...keys].map(([v, key]) => ({ key, data: v.slice(v.indexOf(",") + 1) })));
   }
 
   return (
     <form className="a-edit" ref={form} onSubmit={submit} noValidate>
       <button type="button" className="a-back" onClick={() => { if (!dirty || confirm("저장하지 않은 내용이 사라집니다. 나갈까요?")) onClose(); }}>← 목록으로</button>
       <h1>{item ? "사례 고치기" : "새 사례 올리기"}</h1>
-      <p className="a-warn">이름, 회사명, 사건번호처럼 의뢰인을 알아볼 수 있는 정보는 글과 사진에서 지우고 올려 주세요.</p>
-
-      <label>제목<input name="title" maxLength={100} placeholder="예: 도박 빚 90% 탕감 사례" value={f.title} onChange={(e) => set({ title: e.target.value })} /></label>
-      <div className="a-two">
-        <label>상황<input name="type" maxLength={40} placeholder="예: 도박 채무" value={f.type} onChange={(e) => set({ type: e.target.value })} /></label>
-        <label>도장 문구<input maxLength={20} placeholder="예: 탕감률 90%" value={f.result} onChange={(e) => set({ result: e.target.value })} /></label>
-      </div>
-      <label>날짜 (비워 두어도 됩니다)<input type="date" value={f.date} onChange={(e) => set({ date: e.target.value })} /></label>
-
-      <div className="a-thumb">
-        <CaseThumb item={{ type: f.type || "상황", result: f.result, thumb: f.thumb }} />
-        <div>
-          <strong>썸네일</strong>
-          <p>사진을 올리지 않으면 왼쪽처럼 자동으로 만들어집니다.</p>
-          <label className="a-file">사진 고르기<input type="file" accept="image/*" onChange={(e) => pick(e, (thumb) => set({ thumb }))} /></label>
-          {f.thumb && <button type="button" onClick={() => set({ thumb: "" })}>사진 빼기</button>}
-        </div>
+      <div className="a-tabs">
+        <button type="button" aria-pressed={!preview} onClick={() => setPreview(false)}>글쓰기</button>
+        <button type="button" aria-pressed={preview} onClick={() => setPreview(true)}>미리보기</button>
       </div>
 
-      <h2>본문</h2>
-      {rows.map((r, i) => (
-        <div className="a-block" key={r.key}>
-          <div className="a-block-top">
-            <span>{names[r.t]}</span>
-            <button type="button" aria-label="위로" disabled={!i} onClick={() => swap(i, -1)}>↑</button>
-            <button type="button" aria-label="아래로" disabled={i === rows.length - 1} onClick={() => swap(i, 1)}>↓</button>
-            <button type="button" onClick={() => edit((all) => all.filter((x) => x.key !== r.key))}>빼기</button>
+      {preview && <Preview item={{ ...now, title: f.title || "제목", type: f.type || "상황" }} list={list} />}
+
+      <div hidden={preview}>
+        <p className="a-warn">이름, 회사명, 사건번호처럼 의뢰인을 알아볼 수 있는 정보는 글과 사진에서 지우고 올려 주세요.</p>
+        <div className="a-edit-fields">
+          <label>제목<input name="title" maxLength={100} placeholder="예: 도박 빚 90% 탕감 사례" value={f.title} onChange={(e) => set({ title: e.target.value })} /></label>
+          <div className="a-two">
+            <label>상황<input name="type" maxLength={40} placeholder="예: 도박 채무" value={f.type} onChange={(e) => set({ type: e.target.value })} /></label>
+            <label>도장 문구<input name="result" maxLength={20} placeholder="예: 탕감률 90%" value={f.result} onChange={(e) => set({ result: e.target.value })} /></label>
           </div>
-          {r.t === "img"
-            // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={caseImage(r.v)} alt="" />
-            : <textarea data-t={r.t} aria-label={names[r.t]} rows={r.t === "h" ? 1 : 4} placeholder={r.t === "h" ? "소제목" : "내용을 적거나 붙여 넣으세요"} value={r.v}
-                onChange={(e) => edit((all) => all.map((x) => (x.key === r.key ? { ...x, v: e.target.value } : x)))} />}
+          <label>날짜 (비워 두어도 됩니다)<input type="date" value={f.date} onChange={(e) => set({ date: e.target.value })} /></label>
         </div>
-      ))}
-      <div className="a-add">
-        <button type="button" onClick={() => edit((r) => [...r, row({ t: "h", v: "" })])}>+ 소제목</button>
-        <button type="button" onClick={() => edit((r) => [...r, row({ t: "p", v: "" })])}>+ 내용</button>
-        <label className="a-file">+ 사진<input type="file" accept="image/*" multiple onChange={(e) => pick(e, (v) => edit((r) => [...r, row({ t: "img", v })]))} /></label>
+
+        <h2>본문</h2>
+        <Writer start={first} onChange={(b) => { setBody(b); setDirty(true); }} onError={setError} />
+        <p className="a-hint">사진을 넣을 자리를 누르고 &apos;사진 넣기&apos;를 누르세요. 여러 장을 한 번에 고르거나, 끌어다 놓아도 됩니다. 비워 둔 소제목은 올라가지 않습니다.</p>
+
+        <h2>카드 모양</h2>
+        <div className="a-thumb">
+          <CaseThumb item={{ type: f.type || "상황", result: f.result, thumb: f.thumb }} image={adminImage} />
+          <div>
+            <p>{f.thumb ? "사진 위에 도장 문구가 함께 보입니다." : "사진을 고르지 않으면 이렇게 도장 카드로 보입니다."}</p>
+            <div className="a-thumb-buttons">
+              <label className="a-file">사진 고르기<input type="file" accept="image/*" onChange={pickThumb} /></label>
+              {firstPhoto && firstPhoto !== f.thumb && <button type="button" className="a-file" onClick={() => set({ thumb: firstPhoto })}>본문 첫 사진 쓰기</button>}
+              {f.thumb && <button type="button" className="a-file" onClick={() => set({ thumb: "" })}>도장 카드로</button>}
+            </div>
+          </div>
+        </div>
+
+        <h2>보이는 곳</h2>
+        <fieldset className="a-pick">
+          {SHOWS.map(([value, label, help]) => (
+            <label key={value}><input type="radio" name="show" checked={f.show === value} onChange={() => set({ show: value })} /><span>{label}<small>{help}</small></span></label>
+          ))}
+        </fieldset>
       </div>
 
-      <label className="a-check"><input type="checkbox" checked={f.hidden} onChange={(e) => set({ hidden: e.target.checked })} />홈페이지에서 숨기기</label>
-      {error && <p className="error" role="alert">{error}</p>}
-      <div className="a-save"><button type="submit" className="a-primary" disabled={busy}>{busy ? "저장 중…" : "저장하기"}</button></div>
-      {item && <button type="button" className="a-remove" disabled={busy} onClick={() => { if (confirm(`"${item.title}" 사례를 삭제할까요? 되돌릴 수 없습니다.`)) onRemove(item); }}>이 사례 삭제</button>}
+      <div className="a-save">
+        {error && <p className="error" role="alert">{error}</p>}
+        <button type="submit" className="a-primary" disabled={busy}>{busy ? "저장 중…" : "저장하기"}</button>
+      </div>
+      {item && !preview && <button type="button" className="a-remove" disabled={busy} onClick={() => { if (confirm(`"${item.title}" 사례를 삭제할까요? 되돌릴 수 없습니다.`)) onRemove(item); }}>이 사례 삭제</button>}
     </form>
   );
 }
