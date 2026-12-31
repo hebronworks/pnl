@@ -3,7 +3,7 @@ import { type Case, caseImage } from "@/lib/cases";
 export const ENDPOINT = process.env.NEXT_PUBLIC_ADMIN_ENDPOINT ?? "";
 
 /** 방금 올린 사진도 배포를 기다리지 않고 보이도록 저장소에서 바로 읽는다 */
-export const adminImage = (name: string) => (ENDPOINT && !name.startsWith("data:") ? `https://raw.githubusercontent.com/hebronworks/pnl/main/public/cases/${name}` : caseImage(name));
+export const adminImage = (name: string) => (ENDPOINT && !name.startsWith("data:") ? `https://raw.githubusercontent.com/hebronworks/pnl/${process.env.NEXT_PUBLIC_ADMIN_BRANCH ?? "main"}/public/cases/${name}` : caseImage(name));
 
 export type NewImage = { key: string; data: string };
 export type Account = { id: string; master: boolean; temp: boolean };
