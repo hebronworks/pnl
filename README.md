@@ -26,12 +26,10 @@ npm run preview  # 빌드 결과 확인
 
 ## 스타일 비교
 
-같은 내용을 두 가지 모양으로 볼 수 있습니다. PC에서는 프레임 옆 버튼으로 바꾸고, 휴대폰에서는 주소 뒤에 `?style=2`를 붙입니다.
+스타일마다 주소가 있습니다: `/hsps1` ~ `/hsps4`. 홈(`/`)은 따로 만들기 전까지 스타일 1을 보여 줍니다(`lib/style.ts`의 `HOME_STYLE`). PC의 비교 버튼은 `SHOW_COMPARE`로 켭니다. 문의를 제출하면 `/submit`으로 이동합니다.
 
 - 스타일 1(기존 페이지): `components/OriginalPage.tsx`, `app/globals.css`
 - 스타일 2(새로운 스타일): `components/modern/`, `app/modern.css`
-
-하나로 정하면 `components/StyleSwitch.tsx`를 지우고 `app/page.tsx`에서 고른 페이지만 내보내면 됩니다.
 
 ## 문의 폼 연결
 

@@ -7,7 +7,7 @@ import { Check, Chevron } from "./icons";
 import { type Key, keys, useInquiry } from "./useInquiry";
 
 export default function InquiryForm({ id, subtitle }: { id: string; subtitle: string }) {
-  const { name, setName, phone, setPhone, picked, pick, agree, setAgree, phase, tooManyAssets, loading, ready, submit } = useInquiry(id);
+  const { name, setName, phone, setPhone, picked, pick, agree, setAgree, trap, phase, tooManyAssets, loading, ready, submit } = useInquiry(id);
   const [sheet, setSheet] = useState<Key>("asset");
   const [tried, setTried] = useState(false);
   const form = useRef<HTMLFormElement>(null);
@@ -75,6 +75,10 @@ export default function InquiryForm({ id, subtitle }: { id: string; subtitle: st
             </div>
           );
         })}
+        <div className="trap" aria-hidden="true">
+          <input ref={trap} type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+        {phase === "fast" && <p className="error" role="alert">잠시 후 다시 제출해 주세요.</p>}
         {phase === "failed" && (
           <p className="error" role="alert">지금은 온라인으로 접수할 수 없습니다. <a href={`tel:${PHONE}`}>{PHONE}</a>로 전화해 주세요.</p>
         )}

@@ -273,3 +273,13 @@ body:has(.form input:not([type="checkbox"]):focus) .bottom-cta { transform: tran
 .policy h3 { margin-top: 28px; font-size: 17px; line-height: 25.5px; font-weight: 700; }
 .policy p { margin-top: 12px; font-size: 16px; line-height: 26px; color: var(--grey700); white-space: pre-line; }
 .policy .button { margin-top: 56px; }
+
+/* 봇만 채우는 숨은 칸 */
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* 문의 완료 화면 (/submit) */
+.submit-done { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh; padding: 40px 24px calc(40px + env(safe-area-inset-bottom)); text-align: center; }
+.submit-done h1 { margin-top: 24px; font-size: 24px; line-height: 34px; font-weight: 700; letter-spacing: -.03em; }
+.submit-closing { width: 100%; margin-top: 40px; padding: 40px 20px; border-radius: 16px; background: #293731; color: #fff; font-size: 22px; line-height: 34px; font-weight: 600; letter-spacing: -.03em; }
+.submit-done[data-modern="true"] .submit-closing { background: #101b30; }
+.submit-done .button { width: 100%; margin-top: 24px; }

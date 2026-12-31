@@ -88,11 +88,11 @@ export default function OriginalPage() {
       </main>
 
       <footer className="footer">
-        <strong>법무법인 피앤앨</strong>
-        <p>대표변호사 이재윤 | 서울 서초구 반포대로26길 15 3층(리우빌딩) | 광고책임변호사 이재윤 | 사업자등록번호 651-86-03279</p>
+        <strong>법무법인 피앤엘</strong>
+        <p>대표변호사 이해원 | 서울 서초구 반포대로26길 15 3층(리우빌딩) | 광고책임변호사 이재윤 | 사업자등록번호 651-86-03279</p>
         <p><Link className="footer-link" href="/privacy">개인정보 처리방침 | 면책약관</Link></p>
         <p>© 2024. P&amp;L LAW. All rights reserved.</p>
-        <strong>피앤앨 문의방법</strong>
+        <strong>피앤엘 문의방법</strong>
         <p>평일: 10:00- 18:00 점심: 12:00 - 13:00</p>
         <p>전국 대표번호: <a href={`tel:${PHONE}`}>{PHONE}</a></p>
         <p>E-MAIL: <a href="mailto:pnl@lawfirmpnl.co.kr">pnl@lawfirmpnl.co.kr</a></p>

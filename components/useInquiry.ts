@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { selects } from "@/lib/content";
+import { BASE } from "@/lib/style";
+import { clearScroll, saveScroll } from "@/lib/submitScroll";
 
 export type Key = keyof typeof selects;
 export const keys = Object.keys(selects) as Key[];
@@ -9,7 +11,10 @@ export const keys = Object.keys(selects) as Key[];
 /** 개인정보 동의를 미리 체크해 둘지. 개인정보위 안내서는 기본 체크를 피하라고 하므로 false로 되돌릴 수 있게 둔다. */
 const AGREE_BY_DEFAULT = true;
 
-type Phase = "idle" | "loading" | "sent" | "failed";
+type Phase = "idle" | "loading" | "sent" | "failed" | "fast";
+
+/** 폼이 뜬 뒤 이보다 빨리 제출하면 봇으로 보고 보내지 않는다 */
+const MIN_FILL_MS = 2000;
 
 const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || "https://script.google.com/macros/s/AKfycbxQl19Dwfx-9tk1sNHM2rgmXC9zjtWzY04qN81wBPIYRKZEDRiftL3zQKeh_ap1yypS/exec";
 
@@ -42,6 +47,21 @@ export function useInquiry(id: string) {
     else drafts.set(id, { name, phone, picked, agree });
   }, [id, name, phone, picked, agree, phase]);
 
+  const startedAt = useRef(0);
+  /** 사람에게 안 보이는 칸. 채워져 있으면 봇이다 */
+  const trap = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    startedAt.current = Date.now();
+    // 완료 화면에서 뒤로 왔을 때 '전송 중'으로 멈춰 있지 않게 한다
+    const onShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      setPhase("idle");
+      clearScroll();
+    };
+    addEventListener("pageshow", onShow);
+    return () => removeEventListener("pageshow", onShow);
+  }, []);
+
   const tooManyAssets = picked.asset.startsWith("네");
   const loading = phase === "loading";
   const ready = Boolean(name.trim()) && phone.replace(/\D/g, "").length >= 9 && !tooManyAssets && agree;
@@ -49,6 +69,8 @@ export function useInquiry(id: string) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!ready || loading) return;
+    if (trap.current?.value) return setPhase("sent"); // 봇: 보내지 않고 완료 주소(전환 집계)로도 넘기지 않는다
+    if (Date.now() - startedAt.current < MIN_FILL_MS) return setPhase("fast");
     if (!ENDPOINT) return setPhase("failed");
     setPhase("loading");
     let ip = "";
@@ -67,7 +89,12 @@ export function useInquiry(id: string) {
         body: JSON.stringify({ name: name.trim(), phone, ...picked, agree, ip, page, gclid }),
         signal: AbortSignal.timeout(15000),
       });
-      setPhase("sent");
+      setName("");
+      setPhone("");
+      setPicked({ asset: "", debt: "", income: "" });
+      setAgree(AGREE_BY_DEFAULT);
+      saveScroll();
+      location.assign(`${BASE}/submit`);
     } catch {
       setPhase("failed");
     }
@@ -76,6 +103,6 @@ export function useInquiry(id: string) {
   return {
     name, setName, phone, setPhone: (v: string) => setPhone(formatPhone(v)),
     picked, pick: (key: Key, value: string) => setPicked((p) => ({ ...p, [key]: value })),
-    agree, setAgree, phase, tooManyAssets, loading, ready, submit,
+    agree, setAgree, trap, phase, tooManyAssets, loading, ready, submit,
   };
 }
