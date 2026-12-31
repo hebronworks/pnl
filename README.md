@@ -1,6 +1,6 @@
 # 법무법인 피앤엘 회생·파산 사이트
 
-모바일 폭(최대 480px)으로 보이는 한 페이지 사이트입니다. PC에서도 같은 폭으로 가운데에 보입니다.
+메인 홈페이지(`/`)는 PC·모바일 반응형이고, 광고용 랜딩(`/hsps1`~`/hsps4`)은 PC에서도 모바일 폭(최대 480px)으로 보입니다.
 Next.js 정적 내보내기라서 서버 없이 `out/` 폴더만 올리면 됩니다.
 
 ## 실행
@@ -24,9 +24,22 @@ npm run preview  # 빌드 결과 확인
 
 하단에 떠 있는 문의 카드는 숨겨 둔 상태입니다. `components/BottomCta.tsx`의 `SHOW`를 `true`로 바꾸면 다시 나타납니다.
 
+## 메인 홈페이지와 성공사례
+
+| 주소 | 내용 | 위치 |
+| --- | --- | --- |
+| `/` | 메인 홈페이지 | `components/home/HomePage.tsx`, `app/home.css` |
+| `/cases` | 성공사례 전체 | `app/cases/page.tsx` |
+| `/case/번호` | 사례 상세, 문의 폼 | `app/case/[id]/page.tsx` |
+| `/admin` | 사례 등록·수정·삭제 | `components/admin/`, 연결 방법은 `admin-script/README.md` |
+
+- 사례 원본은 `content/cases.json`, 사진은 `public/cases/`입니다. `/admin`에서 저장하면 이 파일이 바뀌고 자동으로 다시 배포됩니다.
+- 첫 화면 영상은 `public/home-hero.mp4`, 첫 장면 사진은 `assets/home-hero-poster.jpg`입니다. 같은 이름으로 바꿔 넣으면 됩니다(가로 1440px 이상, 5MB 안쪽 권장).
+- 변호사 약력, 주소, 지도는 `lib/firm.ts`에 있습니다.
+
 ## 스타일 비교
 
-스타일마다 주소가 있습니다: `/hsps1` ~ `/hsps4`. 홈(`/`)은 따로 만들기 전까지 스타일 1을 보여 줍니다(`lib/style.ts`의 `HOME_STYLE`). PC의 비교 버튼은 `SHOW_COMPARE`로 켭니다. 문의를 제출하면 `/submit`으로 이동합니다.
+스타일마다 주소가 있습니다: `/hsps1` ~ `/hsps4`. PC의 비교 버튼은 `SHOW_COMPARE`로 켭니다. 문의를 제출하면 `/submit`으로 이동합니다.
 
 - 스타일 1(기존 페이지): `components/OriginalPage.tsx`, `app/globals.css`
 - 스타일 2(새로운 스타일): `components/modern/`, `app/modern.css`

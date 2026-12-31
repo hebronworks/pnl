@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Landing from "@/components/Landing";
-import { HOME_STYLE } from "@/lib/style";
+import HomePage from "@/components/home/HomePage";
 
-export const metadata: Metadata = { robots: { index: false, follow: true } };
+export const metadata: Metadata = { alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/` } };
 
-/** 홈은 나중에 따로 만든다. 그때까지는 스타일 1을 보여 준다 */
+/** 메인 홈페이지(PC·모바일 반응형). 광고용 랜딩은 /hsps1 ~ /hsps4 */
 export default function Page() {
-  return <Landing style={HOME_STYLE} />;
+  return <HomePage />;
 }
