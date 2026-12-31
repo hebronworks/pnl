@@ -120,6 +120,8 @@
 .ad .ad-order button { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border-radius: 12px; color: var(--g700); }
 .ad .ad-order button:hover:not(:disabled) { background: var(--g100); }
 .ad .ad-order button:disabled { color: var(--g300); }
+.ad-lead { margin: -12px 0 20px; }
+.ad-none.ad-full { padding: 24px 0; font-size: 15px; }
 .ad-people li { padding: 14px 20px; }
 .ad-people li > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ad-people li > div + div { margin-top: 12px; gap: 8px; }

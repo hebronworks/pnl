@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import poster from "@/assets/home-hero-poster.jpg";
 import { homeCases } from "@/lib/cases";
-import { faqs, PHONE, situations, solutions } from "@/lib/content";
-import { ADDRESS, ADDRESS_DETAIL, EMAIL, FAX, lawyers, maps } from "@/lib/firm";
+import { ADDRESS, EMAIL, faqs, PHONE, situations, solutions } from "@/lib/content";
+import { FAX, lawyers, maps } from "@/lib/firm";
 import Accordion from "../Accordion";
 import CountUp from "../CountUp";
 import ExpertBadge from "../ExpertBadge";
@@ -89,7 +89,7 @@ export default function HomePage() {
             <div className="h-location">
               <OfficeMap />
               <div>
-                <p className="h-address">{ADDRESS}<br />{ADDRESS_DETAIL}</p>
+                <p className="h-address">{ADDRESS}</p>
                 <dl>
                   <div><dt>대중교통</dt><dd>2·3호선 서초역, 교대역에서 도보 5분</dd></div>
                   <div><dt>주차</dt><dd>건물 내 주차장 이용 가능</dd></div>

@@ -14,7 +14,8 @@
  * 문의 접수 스크립트와는 별개의 프로젝트로 만든다. 설치 방법은 admin-script/README.md
  */
 var REPO = 'hebronworks/pnl';
-var BRANCH = 'main';
+// 스크립트 속성 BRANCH 를 넣으면 그 브랜치에 저장한다 (새 홈을 올리기 전 시험용). 비우면 main
+var BRANCH = PropertiesService.getScriptProperties().getProperty('BRANCH') || 'main';
 var DATA = 'content/cases.json';
 var IMAGES = 'public/cases/';
 var SESSION_SEC = 21600; // 6시간
@@ -22,6 +23,7 @@ var MAX_FAILS = 5; // 아이디 하나당
 var MAX_FAILS_ALL = 30; // 아이디를 바꿔 가며 찍어 보는 경우
 var LOCK_SEC = 600;
 var MIN_PASSWORD = 10;
+var MAX_SUBS = 2; // 부계정 수 (마스터 1개는 따로)
 var MAX_IMAGE = 1024 * 1024; // 사진 한 장
 var MAX_IMAGES = 21; // 한 번에 올리는 사진 (본문 20장 + 썸네일)
 
@@ -177,6 +179,7 @@ function accounts(user, action, id) {
       if (id === user) fail('마스터 계정은 여기서 바꿀 수 없습니다.');
       var exists = userIds().indexOf(id) >= 0;
       if (action === 'account_add' && exists) fail('이미 있는 아이디입니다.');
+      if (action === 'account_add' && userIds().filter(function (k) { return !isMaster(k); }).length >= MAX_SUBS) fail('부계정은 ' + MAX_SUBS + '개까지 만들 수 있습니다.');
       if (action !== 'account_add' && !exists) fail('없는 계정입니다.');
       if (action === 'account_remove') props.deleteProperty('USER_' + id);
       else if (action === 'account_add' || action === 'account_reset') made = giveTemp(id);

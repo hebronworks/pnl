@@ -4,9 +4,8 @@ import lee from "@/assets/lee-haewon.webp";
 import { career } from "./content";
 
 export const FAX = "02-521-5786";
-export const EMAIL = "pnl@lawfirmpnl.co.kr";
-export const ADDRESS = "서울 서초구 반포대로26길 15";
-export const ADDRESS_DETAIL = "3층(리우빌딩)";
+/** 지도 검색에 쓰는 도로명 주소. 화면에 보이는 주소는 lib/content.ts 의 ADDRESS */
+const ROAD = "서울 서초구 반포대로26길 15";
 
 /** 지도 핀 위치 */
 export const OFFICE = { lat: 37.490412, lng: 127.010047 };
@@ -21,7 +20,7 @@ export const lawyers: Lawyer[] = [
   },
 ];
 
-const q = encodeURIComponent(ADDRESS);
+const q = encodeURIComponent(ROAD);
 export const maps = {
   embed: `https://www.google.com/maps?q=${q}&hl=ko&z=17&output=embed`,
   naver: `https://map.naver.com/p/search/${q}`,

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { selects } from "@/lib/content";
-import { BASE, HOME_STYLE } from "@/lib/style";
+import { BASE } from "@/lib/style";
 import { clearScroll, saveScroll } from "@/lib/submitScroll";
 import { renewToken, takeToken, tokenProblem } from "@/lib/turnstile";
 
@@ -48,6 +48,13 @@ async function getIp(): Promise<string> {
   } catch {
     return "";
   }
+}
+
+/** 메인 홈페이지에서 문의를 남긴 자리. 예: 메인 홈페이지, 성공사례 3번 */
+function place() {
+  const id = location.pathname.match(/\/case\/(\d+)/)?.[1];
+  if (id) return `성공사례 ${id}번`;
+  return /\/cases/.test(location.pathname) ? "성공사례 목록" : "메인 홈페이지";
 }
 
 /**
@@ -114,10 +121,12 @@ export function useInquiry(id: string) {
     setPhase("loading");
     const [ip, token] = await Promise.all([getIp(), takeToken()]);
     const params = new URLSearchParams(window.location.search);
-    const page = params.get("utm_source") || document.referrer || "알 수 없음";
+    const from = params.get("utm_source") || document.referrer || "알 수 없음";
+    // 시트의 유입 칸에서 랜딩(hsps 번호)과 구분되도록 메인 홈페이지에서 온 문의라고 적는다
+    const page = /hsps\d/.test(location.pathname) ? from : `${from} | ${place()}`;
     const gclid = params.get("gclid") || "";
     try {
-      const style = location.pathname.match(/hsps(\d)/)?.[1] ?? HOME_STYLE;
+      const style = location.pathname.match(/hsps(\d)/)?.[1] ?? "";
       const saved = await send(JSON.stringify({ name: name.trim(), phone, ...picked, agree, ip, page, gclid, style, token, botError: token ? "" : tokenProblem() }));
       renewToken();
       if (!saved) return setPhase("failed");

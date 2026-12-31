@@ -6,6 +6,9 @@ import { Badge, Icon, type useAsk } from "./ui";
 
 const SAMPLE: Account[] = [{ id: "pnlmaster", master: true, temp: false }, { id: "pnl", master: false, temp: true }];
 
+/** 만들 수 있는 부계정 수. 서버(Code.gs)도 같은 값으로 막는다 */
+const MAX_SUBS = 2;
+
 type Props = { token: string; demo: boolean; busy: boolean; ask: ReturnType<typeof useAsk>[0]; run: <T>(label: string, work: () => Promise<T>) => Promise<T | undefined>; onClose: () => void };
 
 /** 마스터만 보는 계정 관리 */
@@ -37,6 +40,7 @@ export default function Accounts({ token, demo, busy, ask, run, onClose }: Props
       <header className="ad-top"><button type="button" aria-label="뒤로" onClick={onClose}><Icon name="back" /></button></header>
       <main className="ad-main">
         <h1>계정 관리</h1>
+        <p className="ad-sub ad-lead">마스터 1개와 부계정 {MAX_SUBS}개까지 쓸 수 있어요.</p>
         {made && (
           <div className="ad-card ad-temp" role="status">
             <p><b>{made.id}</b> 님의 임시 비밀번호</p>
@@ -59,11 +63,11 @@ export default function Accounts({ token, demo, busy, ask, run, onClose }: Props
                 </li>
               ))}
             </ul>
-            <form className="ad-card" onSubmit={async (e) => { e.preventDefault(); if (await send("account_add", id.trim().toLowerCase())) setId(""); }}>
+            {people.filter((p) => !p.master).length < MAX_SUBS ? <form className="ad-card" onSubmit={async (e) => { e.preventDefault(); if (await send("account_add", id.trim().toLowerCase())) setId(""); }}>
               <h2>부계정 추가</h2>
               <label className="ad-field">아이디<input name="newid" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="영어 소문자와 숫자" value={id} onChange={(e) => setId(e.target.value)} /></label>
               <button type="submit" className="ad-button" data-kind="weak" disabled={busy || !id.trim()}>추가하기</button>
-            </form>
+            </form> : <p className="ad-none ad-full">부계정 {MAX_SUBS}개를 모두 쓰고 있어요. 새로 만들려면 하나를 삭제해 주세요.</p>}
           </>
         )}
       </main>
