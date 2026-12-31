@@ -1,0 +1,5 @@
+:HL["/hebronworks/pnl/inquiry-test-1/_next/static/chunks/2o5b_rb9ooqth.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"page","t":"d","k":"hsps2","s":["admin","case","cases","privacy","submit"]},"h":131168,"c":"$Q2"}]]
+0:{"b":"aQ7g3HWyN39GhgfZSUKCu","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
