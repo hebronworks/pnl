@@ -150,6 +150,13 @@
 /* 관리자 편집기에서도 같은 모양으로 보인다 */
 .h-body > :first-child { margin-top: 0 !important; }
 .site .h-body h2 { margin: 72px 0 0; font-size: clamp(22px, 2.3vw, 27px); line-height: 1.45; }
+.site .h-body h3 { margin: 48px 0 0; font-size: clamp(19px, 1.8vw, 21px); line-height: 1.5; font-weight: 700; letter-spacing: -.02em; }
+.site .h-body h2 + h3 { margin-top: 24px; }
+.site .h-body h3 + p { margin-top: 14px; }
+.h-body mark, .a-tools mark { background: none; color: var(--accent); }
+.h-body mark strong, .h-body strong mark { color: inherit; }
+.h-body strong mark { color: var(--accent); }
+.h-body u { text-underline-offset: 4px; }
 .h-body p { margin-top: 20px; font-size: 18px; line-height: 1.8; color: #2c323d; white-space: pre-wrap; }
 .site .h-body h2 + p, .h-body h2 + :is(ul, ol) { margin-top: 24px; }
 .h-body strong { font-weight: 700; color: var(--ink); }
@@ -159,6 +166,22 @@
 .h-body li { margin-top: 10px; padding-left: 4px; }
 .h-body li p { margin: 0; }
 .h-body img { display: block; max-width: 100%; height: auto; margin: 48px auto 0; }
+/* 담당 변호사 */
+.h-charge { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 80px; padding-top: 32px; border-top: 1px solid #c9ced6; }
+.h-charge > div { display: flex; align-items: center; gap: 18px; }
+.h-charge > div > span { position: relative; flex: none; width: 88px; height: 88px; overflow: hidden; border-radius: 50%; background: #e6e9ee; }
+.h-charge img { position: absolute; max-width: none; height: auto; }
+.h-face-lee img { top: 0; left: -56px; width: 180px; }
+.h-face-kang img { top: 6px; left: -14px; width: 130px; }
+.h-charge p { font-size: 15px; line-height: 24px; color: #5c6370; }
+.h-charge strong { display: block; margin-top: 2px; font-size: 21px; line-height: 30px; color: var(--ink); }
+.h-charge small { font-size: 16px; font-weight: 500; }
+
+.h-kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+@media (max-width: 767px) { .h-kinds { flex-wrap: nowrap; margin-inline: -20px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; } }
+.h-kinds button { flex: none; min-height: 44px; padding: 0 18px; border: 1px solid #c9ced6; border-radius: 22px; font-size: 16px; font-weight: 500; }
+.h-kinds button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+
 .h-empty { margin-top: 48px; font-size: 18px; line-height: 1.7; color: #4a505c; text-align: center; }
 
 .site .submit-done > * { max-width: 480px; }
@@ -247,6 +270,9 @@
 .a-main button, .a-file { min-height: 44px; border-radius: 8px; font-weight: 600; cursor: pointer; }
 .a-main button:disabled { opacity: .4; cursor: default; }
 .a-main input:not([type="checkbox"], [type="file"], [type="radio"], .a-hide) { display: block; width: 100%; margin-top: 6px; padding: 13px 14px; border: 1px solid #cdd2da; border-radius: 8px; background: #fff; color: inherit; font-family: inherit; font-size: 17px; line-height: 26px; font-weight: 500; }
+.a-main label > select { display: block; width: 100%; height: 54px; margin-top: 6px; padding: 0 12px; border: 1px solid #cdd2da; border-radius: 8px; background: #fff; color: inherit; font-family: inherit; font-size: 17px; font-weight: 500; }
+.a-charge { grid-template-columns: 1fr 1fr; }
+.a-stamp { display: block; max-width: 320px; margin-bottom: 12px; font-weight: 600; }
 .a-main .a-primary { width: 100%; height: 56px; background: var(--accent); color: #fff; font-size: 18px; }
 .a-note { margin-bottom: 16px; padding: 14px 16px; border-radius: 8px; background: #e4ecfa; line-height: 24px; font-weight: 500; }
 .a-note[data-bad="true"] { background: #ffe9ea; color: #a51926; }
@@ -288,6 +314,8 @@
 .a-paper { margin-top: 8px; border: 1px solid #cdd2da; border-radius: 10px; background: #fff; }
 .a-paper:focus-within { border-color: var(--accent); }
 .a-tools { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border-bottom: 1px solid #e1e4e9; border-radius: 10px 10px 0 0; background: #fff; }
+.a-tools select { padding-right: 6px; border: 1px solid #cdd2da !important; color: inherit; font-family: inherit; }
+.a-tools mark { font-weight: 700; }
 .a-tools > * { min-height: 42px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font-size: 15px; font-weight: 600; }
 .a-tools [aria-pressed="true"] { background: #e4ecfa; color: var(--accent); }
 .a-tools .a-file { margin-left: auto; background: var(--accent); color: #fff; }

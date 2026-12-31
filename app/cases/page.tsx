@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CaseGrid from "@/components/home/CaseGrid";
+import CaseList from "@/components/home/CaseList";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeHeader from "@/components/home/HomeHeader";
 import InquiryForm from "@/components/InquiryForm";
@@ -18,7 +18,7 @@ export default function Page() {
         <section className="h-section h-first">
           <div className="h-wrap">
             <h1 className="h-title">성공사례</h1>
-            {cases.length ? <CaseGrid items={cases} /> : <p className="h-empty">사례를 준비하고 있습니다.</p>}
+            {cases.length ? <CaseList items={cases} /> : <p className="h-empty">사례를 준비하고 있습니다.</p>}
           </div>
         </section>
         <section className="h-section h-grey" id="form" data-form>

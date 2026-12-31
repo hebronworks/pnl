@@ -252,9 +252,10 @@ function saveCase(list, files, item, images) {
     date: /^\d{4}-\d{2}-\d{2}$/.test(item.date) ? item.date : '',
     thumb: image(item.thumb),
     body: cleanBody(item.body, image),
+    lawyers: ['lee', 'kang'].filter(function (k) { return Array.isArray(item.lawyers) && item.lawyers.indexOf(k) >= 0; }),
     show: /^(home|list|none)$/.test(item.show) ? item.show : 'home'
   };
-  if (!next.title || !next.type) fail('제목과 상황을 입력해 주세요.');
+  if (!next.title || !next.type) fail('제목과 카테고리를 입력해 주세요.');
   dropImages(files, known, imagesOf(next));
   return {
     list: old ? list.map(function (c) { return c.id === id ? next : c; }) : [next].concat(list),
@@ -273,13 +274,14 @@ function cleanBody(nodes, image) {
       var inline = ['text', 'hardBreak'];
       if (n.type === 'text') {
         var t = { type: 'text', text: text(n.text, 10000) };
-        if ((n.marks || []).some(function (m) { return m.type === 'bold'; })) t.marks = [{ type: 'bold' }];
+        var marks = ['bold', 'underline', 'accent'].filter(function (k) { return (n.marks || []).some(function (m) { return m && m.type === k; }); });
+        if (marks.length) t.marks = marks.map(function (k) { return { type: k }; });
         return t.text ? t : null;
       }
       if (n.type === 'hardBreak') return { type: 'hardBreak' };
       if (n.type === 'image') return { type: 'image', attrs: { src: image(text(n.attrs && n.attrs.src, 200)) } };
       var out = { type: n.type };
-      if (n.type === 'heading') out.attrs = { level: 2 };
+      if (n.type === 'heading') out.attrs = { level: n.attrs && n.attrs.level === 3 ? 3 : 2 };
       if (n.type === 'orderedList') out.attrs = { start: Math.max(1, Math.floor(Number(n.attrs && n.attrs.start) || 1)) };
       out.content = clean(n.content, /List$/.test(n.type) ? ['listItem'] : n.type === 'listItem' ? ['paragraph', 'bulletList', 'orderedList'] : inline);
       return out.content.length ? out : null;

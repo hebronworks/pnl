@@ -7,7 +7,8 @@
     "date": "",
     "thumb": "",
     "body": [],
-    "show": "home"
+    "show": "home",
+    "lawyers": []
   },
   {
     "id": 7,
@@ -17,7 +18,8 @@
     "date": "",
     "thumb": "",
     "body": [],
-    "show": "home"
+    "show": "home",
+    "lawyers": []
   },
   {
     "id": 6,
@@ -27,7 +29,8 @@
     "date": "",
     "thumb": "",
     "body": [],
-    "show": "home"
+    "show": "home",
+    "lawyers": []
   },
   {
     "id": 5,
@@ -37,7 +40,8 @@
     "date": "",
     "thumb": "",
     "body": [],
-    "show": "home"
+    "show": "home",
+    "lawyers": []
   },
   {
     "id": 4,
@@ -47,7 +51,8 @@
     "date": "",
     "thumb": "",
     "body": [],
-    "show": "home"
+    "show": "home",
+    "lawyers": []
   },
   {
     "id": 3,
@@ -57,7 +62,8 @@
     "date": "",
     "thumb": "",
     "body": [],
-    "show": "home"
+    "show": "home",
+    "lawyers": []
   },
   {
     "id": 2,
@@ -67,7 +73,8 @@
     "date": "",
     "thumb": "",
     "body": [],
-    "show": "home"
+    "show": "home",
+    "lawyers": []
   },
   {
     "id": 1,
@@ -77,6 +84,7 @@
     "date": "",
     "thumb": "",
     "body": [],
-    "show": "home"
+    "show": "home",
+    "lawyers": []
   }
 ]

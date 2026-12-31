@@ -13,7 +13,7 @@ export type Node = {
 export type Show = "home" | "list" | "none";
 export type Case = {
   id: number;
-  /** 카드에 크게 보이는 상황. 예: 도박 채무 */
+  /** 카테고리. 카드에 크게 보인다. 예: 도박 채무 */
   type: string;
   /** 도장 문구. 예: 탕감률 90% */
   result: string;
@@ -23,6 +23,8 @@ export type Case = {
   /** 비워 두면 상황과 도장으로 썸네일을 만든다 */
   thumb: string;
   body: Node[];
+  /** 담당 변호사. lib/firm.ts 의 key */
+  lawyers: string[];
   show: Show;
 };
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { type Case, type Node, plainText, type Show } from "@/lib/cases";
+import { lawyers } from "@/lib/firm";
 import CaseThumb from "../home/CaseThumb";
 import { adminImage, type NewImage, shrink } from "./api";
 import Preview from "./Preview";
@@ -36,12 +37,15 @@ type Props = {
 export default function Editor({ item, list, busy, onSave, onRemove, onClose }: Props) {
   const [f, setF] = useState<Omit<Case, "id" | "body">>(() => ({
     type: item?.type ?? "", result: item?.result ?? "", title: item?.title ?? "",
-    date: item ? item.date : today(), thumb: item?.thumb ?? "", show: item?.show ?? "home",
+    date: item ? item.date : today(), thumb: item?.thumb ?? "", show: item?.show ?? "home", lawyers: item?.lawyers ?? [],
   }));
   const [first] = useState<Node[]>(() => (item?.body.length ? item.body : START));
   const [body, setBody] = useState(first);
   const [preview, setPreview] = useState(false);
   const [error, setError] = useState("");
+  // 이미 쓴 카테고리에서 고르거나 새로 적는다
+  const kinds = [...new Set(list.map((c) => c.type))];
+  const [typing, setTyping] = useState(!kinds.length);
   const [dirty, setDirty] = useState(false);
   const form = useRef<HTMLFormElement>(null);
 
@@ -69,7 +73,7 @@ export default function Editor({ item, list, busy, onSave, onRemove, onClose }: 
     e.preventDefault();
     if (!f.type.trim() || !f.title.trim()) {
       setPreview(false);
-      setError("제목과 상황을 입력해 주세요.");
+      setError("제목과 카테고리를 입력해 주세요.");
       requestAnimationFrame(() => form.current?.querySelector<HTMLElement>(f.title.trim() ? "[name=type]" : "[name=title]")?.focus());
       return;
     }
@@ -93,28 +97,50 @@ export default function Editor({ item, list, busy, onSave, onRemove, onClose }: 
         <button type="button" aria-pressed={preview} onClick={() => setPreview(true)}>미리보기</button>
       </div>
 
-      {preview && <Preview item={{ ...now, title: f.title || "제목", type: f.type || "상황" }} list={list} />}
+      {preview && <Preview item={{ ...now, title: f.title || "제목", type: f.type || "카테고리" }} list={list} />}
 
       <div hidden={preview}>
         <p className="a-warn">이름, 회사명, 사건번호처럼 의뢰인을 알아볼 수 있는 정보는 글과 사진에서 지우고 올려 주세요.</p>
         <div className="a-edit-fields">
           <label>제목<input name="title" maxLength={100} placeholder="예: 도박 빚 90% 탕감 사례" value={f.title} onChange={(e) => set({ title: e.target.value })} /></label>
           <div className="a-two">
-            <label>상황<input name="type" maxLength={40} placeholder="예: 도박 채무" value={f.type} onChange={(e) => set({ type: e.target.value })} /></label>
-            <label>도장 문구<input name="result" maxLength={20} placeholder="예: 탕감률 90%" value={f.result} onChange={(e) => set({ result: e.target.value })} /></label>
+            {typing
+              ? <label>카테고리<input name="type" maxLength={40} placeholder="예: 도박 채무" value={f.type} onChange={(e) => set({ type: e.target.value })} /></label>
+              : (
+                <label>카테고리
+                  <select name="type" value={f.type} onChange={(e) => {
+                    if (e.target.value !== "+") return set({ type: e.target.value });
+                    setTyping(true);
+                    set({ type: "" });
+                    requestAnimationFrame(() => form.current?.querySelector<HTMLElement>("[name=type]")?.focus());
+                  }}>
+                    <option value="" disabled>골라 주세요</option>
+                    {kinds.map((k) => <option key={k}>{k}</option>)}
+                    <option value="+">+ 새 카테고리</option>
+                  </select>
+                </label>
+              )}
+            <label>날짜 (비워 두어도 됩니다)<input type="date" value={f.date} onChange={(e) => set({ date: e.target.value })} /></label>
           </div>
-          <label>날짜 (비워 두어도 됩니다)<input type="date" value={f.date} onChange={(e) => set({ date: e.target.value })} /></label>
         </div>
 
         <h2>본문</h2>
         <Writer start={first} onChange={(b) => { setBody(b); setDirty(true); }} onError={setError} />
-        <p className="a-hint">사진을 넣을 자리를 누르고 &apos;사진 넣기&apos;를 누르세요. 여러 장을 한 번에 고르거나, 끌어다 놓아도 됩니다. 비워 둔 소제목은 올라가지 않습니다.</p>
+        <p className="a-hint">사진을 넣을 자리를 누르고 &apos;사진 넣기&apos;를 누르세요. 여러 장을 한 번에 고르거나, 끌어다 놓아도 됩니다. 내용을 비워 둔 제목은 올라가지 않습니다.</p>
 
-        <h2>카드 모양</h2>
+        <h2>담당 변호사</h2>
+        <fieldset className="a-pick a-charge">
+          {lawyers.map((l) => (
+            <label key={l.key}><input type="checkbox" checked={f.lawyers.includes(l.key)} onChange={(e) => set({ lawyers: lawyers.map((x) => x.key).filter((k) => (k === l.key ? e.target.checked : f.lawyers.includes(k))) })} /><span>{l.name}<small>{l.role}</small></span></label>
+          ))}
+        </fieldset>
+
+        <h2>썸네일</h2>
         <div className="a-thumb">
-          <CaseThumb item={{ type: f.type || "상황", result: f.result, thumb: f.thumb }} image={adminImage} />
+          <CaseThumb item={{ type: f.type || "카테고리", result: f.result, thumb: f.thumb }} image={adminImage} />
           <div>
-            <p>{f.thumb ? "사진 위에 도장 문구가 함께 보입니다." : "사진을 고르지 않으면 이렇게 도장 카드로 보입니다."}</p>
+            <p>{f.thumb ? "도장 문구를 비우면 사진만 보입니다." : "사진을 고르지 않으면 이렇게 도장 카드로 보입니다."}</p>
+            <label className="a-stamp">도장 문구<input name="result" maxLength={20} placeholder="예: 탕감률 90%" value={f.result} onChange={(e) => set({ result: e.target.value })} /></label>
             <div className="a-thumb-buttons">
               <label className="a-file">사진 고르기<input type="file" accept="image/*" onChange={pickThumb} /></label>
               {firstPhoto && firstPhoto !== f.thumb && <button type="button" className="a-file" onClick={() => set({ thumb: firstPhoto })}>본문 첫 사진 쓰기</button>}
