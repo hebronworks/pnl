@@ -9,13 +9,14 @@ const paths = {
   redo: "M16 5l4 4-4 4M20 9H10a5.500 5.500 0 000 11h3", center: "M4 6h16M7 12h10M5 18h14", line: "M4 12h16",
   bullets: "M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01", numbers: "M10 6h10M10 12h10M10 18h10M4 5l1.500-1v5M4 14.500c0-2 3-2 3 0 0 1.500-3 2-3 4h3",
   quote: "M5 5v14M10 8h10M10 12h10M10 16h6", template: "M5 4.500h14v15H5zM8.500 9h7M8.500 13h7M8.500 16.500h4",
+  grip: "M5 9h14M5 15h14",
   undo: "M8 5L4 9l4 4M4 9h10a5.500 5.500 0 010 11h-3",
 };
 export const Icon = ({ name, size = 24 }: { name: keyof typeof paths; size?: number }) => (
   <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={name === "more" ? 3 : 2} strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
 );
 
-export function Badge({ tone = "grey", children }: { tone?: "blue" | "grey" | "orange"; children: React.ReactNode }) {
+export function Badge({ tone = "grey", children }: { tone?: "main" | "grey" | "orange"; children: React.ReactNode }) {
   return <span className="ad-badge" data-tone={tone}>{children}</span>;
 }
 

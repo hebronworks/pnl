@@ -7,6 +7,7 @@ import CaseThumb from "../home/CaseThumb";
 import Accounts from "./Accounts";
 import { adminImage, AuthError, call, ChangeError, ENDPOINT, type NewImage } from "./api";
 import Editor from "./Editor";
+import OrderList from "./OrderList";
 import { Badge, Icon, type Note, Sheet, Toast, useAsk } from "./ui";
 
 const KEY = "pnl-admin";
@@ -150,8 +151,8 @@ export default function Admin() {
   }
 
   const moved = order.some((c, i) => c !== list?.[i]);
-  const swap = (i: number, by: number) => setOrder((o) => { const n = [...o]; [n[i], n[i + by]] = [n[i + by], n[i]]; return n; });
-  const onHome = new Set((list ?? []).filter((c) => c.show === "home").slice(0, HOME_COUNT).map((c) => c.id));
+  const homeIds = (all: Case[]) => new Set(all.filter((c) => c.show === "home").slice(0, HOME_COUNT).map((c) => c.id));
+  const onHome = homeIds(list ?? []);
   const fits = (c: Case, f: Filter) => f === "all" || (f === "empty" ? !c.body.length : f === "home" ? onHome.has(c.id) : f === "list" ? c.show !== "none" && !onHome.has(c.id) : c.show === "none");
   const count = (f: Filter) => (list ?? []).filter((c) => fits(c, f)).length;
   const rows = (list ?? []).filter((c) => fits(c, filter));
@@ -184,17 +185,8 @@ export default function Admin() {
           <header className="ad-top"><button type="button" aria-label="뒤로" onClick={async () => { if (!moved || (await ask({ title: "바꾼 순서를 저장하지 않고 나갈까요?", ok: "나가기" }))) go("list"); }}><Icon name="back" /></button></header>
           <main className="ad-main">
             <h1>순서 바꾸기</h1>
-            <p className="ad-sub">위에 있을수록 먼저 보여요. 홈 첫 화면에는 대표 사례가 위에서부터 {HOME_COUNT}개까지 나와요.</p>
-            <ol className="ad-list ad-order">
-              {order.map((c, i) => (
-                <li key={c.id}>
-                  <b>{i + 1}</b>
-                  <strong>{c.title}</strong>
-                  <button type="button" aria-label={`${c.title} 위로`} disabled={!i} onClick={() => swap(i, -1)}><Icon name="up" /></button>
-                  <button type="button" aria-label={`${c.title} 아래로`} disabled={i === order.length - 1} onClick={() => swap(i, 1)}><Icon name="down" /></button>
-                </li>
-              ))}
-            </ol>
+            <p className="ad-sub">끌어서 옮기거나 화살표를 누르세요. 위에 있을수록 먼저 보이고, <b>홈</b> 표시가 있는 사례가 홈 첫 화면에 나와요.</p>
+            <OrderList items={order} onHome={homeIds(order)} onMove={(from, to) => setOrder((o) => { const n = [...o]; n.splice(to, 0, ...n.splice(from, 1)); return n; })} />
           </main>
           <div className="ad-cta"><button type="button" className="ad-button" disabled={!moved || Boolean(busy)} onClick={saveOrder}>{busy || "저장하기"}</button></div>
         </>
@@ -215,7 +207,7 @@ export default function Admin() {
                     <span className="ad-row-text">
                       <strong>{c.title}</strong>
                       <span className="ad-badges">
-                        {c.show === "none" ? <Badge>숨김</Badge> : onHome.has(c.id) ? <Badge tone="blue">대표 사례</Badge> : <Badge>목록에만</Badge>}
+                        {c.show === "none" ? <Badge>숨김</Badge> : onHome.has(c.id) ? <Badge tone="main">대표 사례</Badge> : <Badge>목록에만</Badge>}
                         {!c.body.length && <Badge tone="orange">글을 써 주세요</Badge>}
                       </span>
                     </span>

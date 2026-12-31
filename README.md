@@ -34,7 +34,7 @@ npm run preview  # 빌드 결과 확인
 | `/admin` | 사례 등록·수정·삭제 | `components/admin/`, 연결 방법은 `admin-script/README.md` |
 
 - 사례 원본은 `content/cases.json`, 사진은 `public/cases/`입니다. `/admin`에서 저장하면 이 파일이 바뀌고 자동으로 다시 배포됩니다.
-- 관리자 화면은 홈페이지와 달리 토스 디자인 시스템 값을 씁니다(`app/admin.css`).
+- 관리자 화면은 토스 디자인 시스템의 모양에 피앤엘 초록을 씁니다. 색은 `app/admin.css` 맨 위의 `--main` 값에서 바꿉니다.
 - 글이 없는 사례는 카드만 보이고 눌리지 않습니다. 글을 쓰면 "자세히 보기"가 나타납니다.
 - 사례마다 보이는 곳(`show`: home 홈과 목록 / list 목록만 / none 숨김)을 관리자에서 정합니다. 홈에는 위에서부터 8개까지 나옵니다(`lib/cases.ts`의 `HOME_COUNT`).
 - 상세 글 모양은 `components/home/CaseArticle.tsx`이고, 관리자 미리보기도 같은 것을 씁니다.

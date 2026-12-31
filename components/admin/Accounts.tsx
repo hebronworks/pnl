@@ -49,7 +49,7 @@ export default function Accounts({ token, demo, busy, ask, run, onClose }: Props
             <ul className="ad-list ad-people">
               {people.map((p) => (
                 <li key={p.id}>
-                  <div><strong>{p.id}</strong><Badge tone={p.master ? "blue" : "grey"}>{p.master ? "마스터" : "부계정"}</Badge>{p.temp && <Badge tone="orange">첫 로그인 전</Badge>}</div>
+                  <div><strong>{p.id}</strong><Badge tone={p.master ? "main" : "grey"}>{p.master ? "마스터" : "부계정"}</Badge>{p.temp && <Badge tone="orange">첫 로그인 전</Badge>}</div>
                   {!p.master && (
                     <div>
                       <button type="button" className="ad-small" disabled={busy} onClick={async () => { if (await ask({ title: "임시 비밀번호를 새로 만들까요?", text: `${p.id} 계정의 지금 비밀번호는 쓸 수 없게 돼요.`, ok: "만들기" })) send("account_reset", p.id); }}>임시 비밀번호 발급</button>
