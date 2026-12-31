@@ -15,7 +15,7 @@ const readToken = () => { try { return sessionStorage.getItem(KEY) ?? ""; } catc
 const keepToken = (t: string) => { try { if (t) sessionStorage.setItem(KEY, t); else sessionStorage.removeItem(KEY); } catch {} };
 
 type Screen = "list" | "edit" | "order" | "people" | "password";
-const FILTERS = [["all", "전체"], ["home", "홈"], ["list", "목록만"], ["none", "숨김"], ["empty", "글 없음"]] as const;
+const FILTERS = [["all", "전체"], ["home", "대표 사례"], ["list", "목록에만"], ["none", "숨김"], ["empty", "글 없음"]] as const;
 type Filter = (typeof FILTERS)[number][0];
 
 /** 성공사례 관리. 연결 주소가 없으면 저장되지 않는 연습 화면으로 열린다. */
@@ -184,7 +184,7 @@ export default function Admin() {
           <header className="ad-top"><button type="button" aria-label="뒤로" onClick={async () => { if (!moved || (await ask({ title: "바꾼 순서를 저장하지 않고 나갈까요?", ok: "나가기" }))) go("list"); }}><Icon name="back" /></button></header>
           <main className="ad-main">
             <h1>순서 바꾸기</h1>
-            <p className="ad-sub">위에 있을수록 먼저 보여요. 홈에는 위에서부터 {HOME_COUNT}개까지 나와요.</p>
+            <p className="ad-sub">위에 있을수록 먼저 보여요. 홈 첫 화면에는 대표 사례가 위에서부터 {HOME_COUNT}개까지 나와요.</p>
             <ol className="ad-list ad-order">
               {order.map((c, i) => (
                 <li key={c.id}>
@@ -215,7 +215,7 @@ export default function Admin() {
                     <span className="ad-row-text">
                       <strong>{c.title}</strong>
                       <span className="ad-badges">
-                        {c.show === "none" ? <Badge>숨김</Badge> : onHome.has(c.id) ? <Badge tone="blue">홈에 보임</Badge> : <Badge>목록에만 보임</Badge>}
+                        {c.show === "none" ? <Badge>숨김</Badge> : onHome.has(c.id) ? <Badge tone="blue">대표 사례</Badge> : <Badge>목록에만</Badge>}
                         {!c.body.length && <Badge tone="orange">글을 써 주세요</Badge>}
                       </span>
                     </span>

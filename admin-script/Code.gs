@@ -282,14 +282,17 @@ function cleanBody(nodes, image) {
       }
       if (n.type === 'hardBreak') return { type: 'hardBreak' };
       if (n.type === 'image') return { type: 'image', attrs: { src: image(text(n.attrs && n.attrs.src, 200)) } };
+      if (n.type === 'horizontalRule') return { type: 'horizontalRule' };
       var out = { type: n.type };
       if (n.type === 'heading') out.attrs = { level: n.attrs && n.attrs.level === 3 ? 3 : 2 };
       if (n.type === 'orderedList') out.attrs = { start: Math.max(1, Math.floor(Number(n.attrs && n.attrs.start) || 1)) };
-      out.content = clean(n.content, /List$/.test(n.type) ? ['listItem'] : n.type === 'listItem' ? ['paragraph', 'bulletList', 'orderedList'] : inline);
-      return out.content.length ? out : null;
+      if (n.attrs && n.attrs.textAlign === 'center' && /^(heading|paragraph)$/.test(n.type)) { out.attrs = out.attrs || {}; out.attrs.textAlign = 'center'; }
+      out.content = clean(n.content, n.type === 'blockquote' ? ['paragraph'] : /List$/.test(n.type) ? ['listItem'] : n.type === 'listItem' ? ['paragraph', 'bulletList', 'orderedList'] : inline);
+      if (out.content.length) return out;
+      return n.type === 'paragraph' && list === nodes ? { type: 'paragraph' } : null; // 글 사이의 빈 줄
     }).filter(Boolean);
   }
-  return clean(nodes, ['heading', 'paragraph', 'bulletList', 'orderedList', 'image']).filter(function (n) { return n.type !== 'image' || n.attrs.src; });
+  return clean(nodes, ['heading', 'paragraph', 'bulletList', 'orderedList', 'blockquote', 'horizontalRule', 'image']).filter(function (n) { return n.type !== 'image' || n.attrs.src; });
 }
 
 /** 지운 번호를 다시 쓰면 예전 주소가 다른 사례를 가리키므로, 쓴 적 있는 가장 큰 번호를 기억한다 */

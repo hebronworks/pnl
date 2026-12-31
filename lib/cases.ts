@@ -3,8 +3,8 @@ import { BASE } from "./style";
 
 /** 본문 한 조각. 관리자 편집기(Tiptap)의 문서 형식을 그대로 쓴다 */
 export type Node = {
-  type: "heading" | "paragraph" | "bulletList" | "orderedList" | "listItem" | "image" | "hardBreak" | "text";
-  attrs?: { src?: string; start?: number; level?: number };
+  type: "heading" | "paragraph" | "bulletList" | "orderedList" | "listItem" | "blockquote" | "horizontalRule" | "image" | "hardBreak" | "text";
+  attrs?: { src?: string; start?: number; level?: number; textAlign?: string | null };
   content?: Node[];
   text?: string;
   marks?: { type: string }[];

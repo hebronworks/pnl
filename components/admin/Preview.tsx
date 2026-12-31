@@ -40,7 +40,7 @@ export default function Preview({ item, list, onClose }: { item: Case; list: Cas
         <div className="ad-tabs">{tab("상세 글", view === "page", () => setView("page"))}{tab("홈 화면", view === "home", () => setView("home"))}</div>
         <div className="ad-tabs">{tab("PC", !phone, () => setPhone(false))}{tab("휴대폰", phone, () => setPhone(true))}</div>
       </header>
-      {missing && <p className="ad-tip">{item.show === "home" ? `홈에는 위에서부터 ${HOME_COUNT}개까지만 나와서 이 사례는 보이지 않아요. '순서 바꾸기'에서 올려 주세요.` : "홈에는 보이지 않도록 정한 사례예요."}</p>}
+      {missing && <p className="ad-tip">{item.show === "home" ? `홈 첫 화면에는 대표 사례가 위에서부터 ${HOME_COUNT}개까지만 나와서 이 사례는 보이지 않아요. '순서 바꾸기'에서 올려 주세요.` : "대표 사례가 아니라서 홈 첫 화면에는 나오지 않아요."}</p>}
       <div className="ad-screen" ref={box}>
         <iframe title="미리보기" srcDoc="<!doctype html><html lang='ko'><head></head><body></body></html>"
           style={{ width, height: k ? size.h / k : 0, transform: `scale(${k}) translateX(-50%)` }}

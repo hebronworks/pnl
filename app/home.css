@@ -165,6 +165,10 @@
 .h-body ol { list-style: decimal; }
 .h-body li { margin-top: 10px; padding-left: 4px; }
 .h-body li p { margin: 0; }
+.h-body blockquote { margin: 32px 0 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--ink); }
+.h-body blockquote p { margin: 0; font-weight: 600; color: var(--ink); }
+.h-body blockquote p + p { margin-top: 8px; }
+.h-body hr { width: 100%; height: 1px; margin: 48px 0 0; border: 0; background: #c9ced6; }
 .h-body img { display: block; max-width: 100%; height: auto; margin: 48px auto 0; }
 /* 담당 변호사 */
 .h-charge { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 80px; padding-top: 32px; border-top: 1px solid #c9ced6; }
