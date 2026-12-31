@@ -223,6 +223,8 @@
 /* ── 관리자 (/admin) ── */
 .a-page { background: #f4f5f7; }
 .a-top { display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 20px; background: var(--ink); color: #fff; font-size: 18px; }
+.a-top button + button { margin-left: 12px; }
+.a-cancel { display: block; width: 100%; margin-top: 8px; }
 .a-top button { min-height: 44px; font-size: 15px; }
 .a-main { max-width: 760px; margin: 0 auto; padding: 24px 20px 80px; font-size: 16px; }
 .a-main h1 { margin: 8px 0 20px; font-size: 28px; line-height: 38px; font-weight: 700; letter-spacing: -.03em; }

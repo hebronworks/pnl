@@ -14,11 +14,15 @@ const keepToken = (t: string) => { try { if (t) sessionStorage.setItem(KEY, t); 
 /** 성공사례 관리. 연결 주소가 없으면 저장되지 않는 연습 화면으로 열린다. */
 export default function Admin() {
   const [token, setToken] = useState("");
-  const [list, setList] = useState<Case[] | null>(DEMO ? allCases : null);
+  const [list, setList] = useState<Case[] | null>(null);
   const [editing, setEditing] = useState<Case | "new" | null>(null);
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState<{ text: string; bad?: boolean } | null>(null);
+  const [user, setUser] = useState("");
   const [password, setPassword] = useState("");
+  const [next, setNext] = useState("");
+  const [again, setAgain] = useState("");
+  const [changing, setChanging] = useState(false);
 
   async function run<T>(label: string, work: () => Promise<T>): Promise<T | undefined> {
     setBusy(label);
@@ -48,12 +52,46 @@ export default function Admin() {
   async function login(e: React.FormEvent) {
     e.preventDefault();
     await run("확인 중", async () => {
-      const r = await call({ action: "login", password });
-      keepToken(r.token!);
+      const r = DEMO ? { token: "demo", cases: allCases } : await call({ action: "login", user, password });
+      if (!DEMO) keepToken(r.token!);
       setToken(r.token!);
       setList(r.cases!);
-      setPassword("");
     });
+    setPassword("");
+  }
+
+  function logout() {
+    if (editing && !confirm("저장하지 않은 내용이 사라집니다. 로그아웃할까요?")) return;
+    if (!DEMO) call({ action: "logout", token }).catch(() => {});
+    keepToken("");
+    setToken("");
+    setList(null);
+    setEditing(null);
+    setNotice(null);
+    closePassword();
+  }
+
+  function closePassword() {
+    setChanging(false);
+    setPassword("");
+    setNext("");
+    setAgain("");
+  }
+
+  async function changePassword(e: React.FormEvent) {
+    e.preventDefault();
+    if (next.length < 10) return setNotice({ text: "새 비밀번호는 10자 이상으로 정해 주세요.", bad: true });
+    if (next !== again) return setNotice({ text: "새 비밀번호 두 칸이 서로 다릅니다.", bad: true });
+    const ok = await run("바꾸는 중", async () => {
+      if (DEMO) return true;
+      const r = await call({ action: "password", token, password, next });
+      keepToken(r.token!);
+      setToken(r.token!);
+      return true;
+    });
+    if (!ok) return;
+    closePassword();
+    setNotice({ text: DEMO ? done : "비밀번호를 바꿨습니다. 다른 기기의 로그인은 모두 풀렸습니다." });
   }
 
   async function save(item: Case, images: NewImage[]) {
@@ -95,17 +133,27 @@ export default function Admin() {
 
   return (
     <div className="site modern a-page">
-      <header className="a-top"><strong>성공사례 관리</strong>{token && <button type="button" onClick={() => { keepToken(""); setToken(""); setList(null); setEditing(null); }}>로그아웃</button>}</header>
+      <header className="a-top"><strong>성공사례 관리</strong>{token && <div>{!editing && !changing && <button type="button" onClick={() => { setChanging(true); setNotice(null); }}>비밀번호 변경</button>}<button type="button" onClick={logout}>로그아웃</button></div>}</header>
       <main className="a-main">
-        {DEMO && <p className="a-note">아직 연결 전인 연습 화면입니다. 눌러 보셔도 홈페이지는 바뀌지 않습니다.</p>}
+        {DEMO && <p className="a-note">연결 전 연습 화면입니다. 아이디와 비밀번호는 아무거나 넣으시면 되고, 저장해도 홈페이지는 바뀌지 않습니다.</p>}
         {notice && <p className="a-note" data-bad={notice.bad} role="status">{notice.text}</p>}
         {busy && <p className="a-busy" role="status">{busy}…</p>}
 
-        {!DEMO && !token ? (
+        {!token ? (
           <form className="a-login" onSubmit={login}>
             <h1>관리자 로그인</h1>
-            <label>비밀번호<input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-            <button type="submit" className="a-primary" disabled={!password || Boolean(busy)}>로그인</button>
+            <label>아이디<input name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={user} onChange={(e) => setUser(e.target.value)} /></label>
+            <label>비밀번호<input name="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+            <button type="submit" className="a-primary" disabled={!user.trim() || !password || Boolean(busy)}>로그인</button>
+          </form>
+        ) : changing ? (
+          <form className="a-login" onSubmit={changePassword}>
+            <h1>비밀번호 변경</h1>
+            <label>지금 비밀번호<input name="old" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+            <label>새 비밀번호 (10자 이상)<input name="new" type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} /></label>
+            <label>새 비밀번호 한 번 더<input name="again" type="password" autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} /></label>
+            <button type="submit" className="a-primary" disabled={!password || !next || !again || Boolean(busy)}>바꾸기</button>
+            <button type="button" className="a-cancel" onClick={() => { closePassword(); setNotice(null); }}>취소</button>
           </form>
         ) : editing ? (
           <Editor item={editing === "new" ? null : editing} busy={Boolean(busy)} onSave={save} onRemove={remove} onClose={() => { setEditing(null); setNotice(null); }} />

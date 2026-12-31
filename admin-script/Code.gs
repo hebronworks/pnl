@@ -6,7 +6,9 @@
  *
  * 스크립트 속성(프로젝트 설정)에 넣을 값
  *   GITHUB_TOKEN   : hebronworks/pnl 저장소만, Contents 읽기·쓰기 권한만 준 토큰
- *   ADMIN_PASSWORD : 관리자 비밀번호 (12자 이상)
+ *   USER_아이디     : 그 사람의 비밀번호 (10자 이상). 예) 속성 USER_pnl, 값에 비밀번호
+ *                    사람마다 하나씩 만든다. 처음 로그인하면 값이 알아볼 수 없는 암호값으로 바뀐다.
+ *                    잊어버렸으면 값을 새 비밀번호로 덮어쓰고, 그만 쓰게 하려면 속성을 지운다.
  * 문의 접수 스크립트와는 별개의 프로젝트로 만든다. 설치 방법은 admin-script/README.md
  */
 var REPO = 'hebronworks/pnl';
@@ -14,7 +16,10 @@ var BRANCH = 'main';
 var DATA = 'content/cases.json';
 var IMAGES = 'public/cases/';
 var SESSION_SEC = 21600; // 6시간
-var MAX_FAILS = 10;
+var MAX_FAILS = 5; // 아이디 하나당
+var MAX_FAILS_ALL = 30; // 아이디를 바꿔 가며 찍어 보는 경우
+var LOCK_SEC = 600;
+var MIN_PASSWORD = 10;
 var MAX_IMAGE = 4 * 1024 * 1024;
 
 function doGet() {
@@ -24,8 +29,13 @@ function doGet() {
 function doPost(e) {
   try {
     var req = JSON.parse(e.postData.contents);
-    if (req.action === 'login') return reply(login(String(req.password || '')));
-    if (!CacheService.getScriptCache().get('s:' + req.token)) return reply({ ok: false, code: 'auth', message: '다시 로그인해 주세요.' });
+    if (req.action === 'login') return reply(login(cleanId(req.user), String(req.password || '')));
+    var user = sessionUser(req.token);
+    if (!user) return reply({ ok: false, code: 'auth', message: '다시 로그인해 주세요.' });
+    if (req.action === 'logout') { CacheService.getScriptCache().remove('s:' + req.token); return reply({ ok: true }); }
+    if (req.action === 'password') return reply(changePassword(user, String(req.password || ''), String(req.next || '')));
+    // 누가 했는지는 공개 저장소에 남기지 않고 스크립트 실행 기록에만 남긴다
+    if (req.action !== 'list') console.log(user + ' ' + req.action + ' ' + (req.id || (req.item && req.item.id) || ''));
     if (req.action === 'list') return reply({ ok: true, cases: readCases(head()) });
     if (req.action === 'save') return reply(change(function (list, files) { return saveCase(list, files, req.item, req.images || []); }));
     if (req.action === 'remove') return reply(change(function (list, files) { return removeCase(list, files, Number(req.id)); }));
@@ -53,28 +63,99 @@ function prop(name) {
   return v;
 }
 
-function login(password) {
+// ── 로그인 ──
+
+function cleanId(v) {
+  var id = String(v || '').trim().toLowerCase();
+  return /^[a-z0-9._-]{2,30}$/.test(id) ? id : '';
+}
+
+function login(id, password) {
+  var user = checkPassword(id, password);
+  if (user.message) return { ok: false, message: user.message };
+  var token = Utilities.getUuid() + Utilities.getUuid();
+  CacheService.getScriptCache().put('s:' + token, id + '|' + mark(user.stored), SESSION_SEC);
+  console.log(id + ' login');
+  return { ok: true, token: token, cases: readCases(head()) };
+}
+
+/** 맞으면 { stored }, 틀리면 { message }. 아이디가 없는지 비밀번호가 틀렸는지는 알려 주지 않는다 */
+function checkPassword(id, password) {
   var cache = CacheService.getScriptCache();
+  var props = PropertiesService.getScriptProperties();
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    var fails = Number(cache.get('fails') || 0);
-    if (fails >= MAX_FAILS) return { ok: false, message: '여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.' };
-    if (digest(password) !== digest(prop('ADMIN_PASSWORD'))) {
-      cache.put('fails', String(fails + 1), 600);
-      return { ok: false, message: '비밀번호가 맞지 않습니다.' };
+    var mine = Number(cache.get('f:' + id) || 0);
+    var all = Number(cache.get('f*') || 0);
+    if (mine >= MAX_FAILS || all >= MAX_FAILS_ALL) return { message: '여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.' };
+    var stored = id ? props.getProperty('USER_' + id) : null;
+    var right = false;
+    if (stored && stored.indexOf('h1:') === 0) {
+      right = same(stored, hash(password, stored.split(':')[1]));
+    } else {
+      var made = hash(password, Utilities.getUuid()); // 없는 아이디도 같은 시간이 걸리게 한다
+      if (stored && stored.length >= MIN_PASSWORD && same(digest(stored), digest(password))) {
+        right = true;
+        stored = made;
+        props.setProperty('USER_' + id, stored);
+      }
     }
-    cache.remove('fails');
+    if (right) {
+      cache.remove('f:' + id);
+      return { stored: stored };
+    }
+    cache.put('f:' + id, String(mine + 1), LOCK_SEC);
+    cache.put('f*', String(all + 1), LOCK_SEC);
+    return { message: '아이디 또는 비밀번호가 맞지 않습니다.' };
   } finally {
     lock.releaseLock();
   }
+}
+
+/** 비밀번호를 바꾸거나 계정을 지우면 열려 있던 로그인도 모두 풀린다 */
+function sessionUser(token) {
+  if (!/^[0-9a-f-]{72}$/.test(String(token || ''))) return '';
+  var v = CacheService.getScriptCache().get('s:' + token);
+  if (!v) return '';
+  var id = v.split('|')[0];
+  var stored = PropertiesService.getScriptProperties().getProperty('USER_' + id);
+  return stored && v === id + '|' + mark(stored) ? id : '';
+}
+
+function changePassword(id, password, next) {
+  if (next.length < MIN_PASSWORD) fail('새 비밀번호는 ' + MIN_PASSWORD + '자 이상으로 정해 주세요.');
+  if (next === password) fail('지금과 다른 비밀번호로 정해 주세요.');
+  if (next.indexOf('h1:') === 0) fail('다른 비밀번호로 정해 주세요.');
+  var user = checkPassword(id, password);
+  if (user.message) return { ok: false, message: user.message.indexOf('막혔') >= 0 ? user.message : '지금 비밀번호가 맞지 않습니다.' };
+  var stored = hash(next, Utilities.getUuid());
+  PropertiesService.getScriptProperties().setProperty('USER_' + id, stored);
   var token = Utilities.getUuid() + Utilities.getUuid();
-  cache.put('s:' + token, '1', SESSION_SEC);
-  return { ok: true, token: token, cases: readCases(head()) };
+  CacheService.getScriptCache().put('s:' + token, id + '|' + mark(stored), SESSION_SEC);
+  return { ok: true, token: token };
 }
 
 function digest(text) {
   return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8));
+}
+
+/** 되돌릴 수 없는 값으로 바꾼다. 많이 반복해서 하나씩 대입해 보기 어렵게 한다 */
+function hash(password, salt) {
+  var v = salt + password;
+  for (var i = 0; i < 500; i++) v = digest(v + salt + password);
+  return 'h1:' + salt + ':' + v;
+}
+
+function mark(stored) {
+  return digest('session' + stored);
+}
+
+function same(a, b) {
+  if (a.length !== b.length) return false;
+  var diff = 0;
+  for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
 }
 
 // ── 사례 바꾸기 ──
@@ -219,6 +300,12 @@ function change(edit) {
 
 /** 편집기에서 한 번 실행해 권한을 허용하고 연결을 확인한다 */
 function 연결확인() {
-  prop('ADMIN_PASSWORD');
-  console.log('연결되었습니다. 사례 ' + readCases(head()).length + '건');
+  var all = PropertiesService.getScriptProperties().getProperties();
+  var users = Object.keys(all).filter(function (k) { return k.indexOf('USER_') === 0; });
+  if (!users.length) throw new Error('USER_아이디 속성을 하나 이상 만들어 주세요.');
+  users.forEach(function (k) {
+    if (cleanId(k.slice(5)) !== k.slice(5)) throw new Error(k + ': 아이디는 영어 소문자와 숫자 2~30자로 정해 주세요.');
+    if (all[k].length < MIN_PASSWORD) throw new Error(k + ': 비밀번호를 ' + MIN_PASSWORD + '자 이상으로 정해 주세요.');
+  });
+  console.log('연결되었습니다. 사례 ' + readCases(head()).length + '건, 계정 ' + users.length + '개');
 }
